@@ -151,10 +151,14 @@ export default function StudentsPage() {
         }
       />
 
+      {/* "This is in-memory sample data" was still here long after the screen
+          was reading and writing real student records through the API, and
+          the pointer to the content repo describes a storage model this no
+          longer uses — documents live on the private disk now. Only the
+          sentence that is still true is kept. */}
       <Caveat>
         The admin creates the student's account here; the student only logs in from the
-        website. This is in-memory sample data. Real files need a private, access-controlled
-        store, not the public content repo (see <code>Docs/ADMIN-CONTENT-MAP.md §5</code>).
+        website.
       </Caveat>
 
       <CardBox>

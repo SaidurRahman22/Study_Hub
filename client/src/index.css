@@ -788,7 +788,14 @@ a.lp-panel:hover h3,
   border-radius: 14px;
   background: var(--color-ground-3);
 }
-.lp-media > img {
+/* Descendant, not `> img`. These frames now hold a <picture> (an AVIF
+   source with the JPEG as fallback), so the image is a grandchild; a child
+   selector silently stopped matching and the pictures lost their sizing. */
+.lp-media picture,
+.lp-card-media picture {
+  display: contents;
+}
+.lp-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1197,7 +1204,10 @@ textarea.cd-input {
   overflow: hidden;
   background: var(--color-ground-3);
 }
-.lp-card-media > img {
+/* Descendant, not `> img`. These frames now hold a <picture> (an AVIF
+   source with the JPEG as fallback), so the image is a grandchild; a child
+   selector silently stopped matching and the pictures lost their sizing. */
+.lp-card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1205,8 +1215,8 @@ textarea.cd-input {
   transform: scale(1.01);
   transition: transform 520ms var(--ease-soft);
 }
-.lp-card:hover .lp-card-media > img,
-.lp-card:focus-visible .lp-card-media > img {
+.lp-card:hover .lp-card-media img,
+.lp-card:focus-visible .lp-card-media img {
   transform: scale(1.07);
 }
 

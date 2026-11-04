@@ -27,6 +27,7 @@ import StudentMessages from "./pages/StudentMessages";
 import StudentNotifications from "./pages/StudentNotifications";
 import Legal from "./pages/Legal";
 import CookieBanner from "./components/CookieBanner";
+import { useSeo } from "./lib/useSeo";
 
 function Router() {
   return (
@@ -65,6 +66,11 @@ function Router() {
 
 function Shell() {
   const [location] = useLocation();
+
+  /* Title, description, canonical and the Open Graph tags for whichever
+     route is showing. One call here covers the whole app, including the
+     portal, which this marks noindex. */
+  useSeo();
 
   /* Wouter keeps the scroll position across a route change, so opening a
    * country from halfway down the destinations grid used to land you

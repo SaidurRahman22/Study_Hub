@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Picture from "@/components/Picture";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { useCms } from "@/contexts/CmsContext";
@@ -519,20 +520,50 @@ export default function Home() {
                 y={10}
                 className="flex items-center gap-3"
               >
-                <span
-                  className="lp-media h-11 w-11 flex-none !rounded-full"
-                  aria-hidden="true"
-                >
-                  <img
-                    src={student.image}
-                    alt=""
-                    width={88}
-                    height={88}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: "50% 25%" }}
-                  />
-                </span>
+                {/* `image` is empty for every student on file, and an <img>
+                    with src="" is not a no-op: browsers resolve it to the
+                    current page and fetch the whole document again, once per
+                    card. It also showed an empty grey disc.
+                    A monogram instead, which is what the success-stories page
+                    already does and what this site's own rule requires — no
+                    face it does not own. A real photograph is still used the
+                    moment one is served from /images/. */}
+                {student.image && student.image.startsWith("/images/") ? (
+                  <span
+                    className="lp-media h-11 w-11 flex-none !rounded-full"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={student.image}
+                      alt=""
+                      width={88}
+                      height={88}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: "50% 25%" }}
+                    />
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="grid h-11 w-11 flex-none place-items-center rounded-full font-semibold"
+                    style={{
+                      background: "#e8edf5",
+                      color: "#16366b",
+                      fontFamily: "var(--font-display)",
+                      fontSize: "var(--text-small)",
+                    }}
+                  >
+                    {student.name
+                      .replace(/^(Md\.?|Mohammad|Muhammad)\s+/i, "")
+                      .split(/\s+/)
+                      .filter(Boolean)
+                      .map(w => w[0])
+                      .slice(0, 2)
+                      .join("")
+                      .toUpperCase()}
+                  </span>
+                )}
                 <span className="min-w-0">
                   <span className="lp-body block font-medium leading-tight">
                     {student.name}
@@ -800,7 +831,7 @@ function PhotoOrFlag({ src, flag }: { src?: string; flag: string }) {
     );
   }
   return (
-    <img
+    <Picture
       src={src}
       alt=""
       width={320}

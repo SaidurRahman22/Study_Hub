@@ -21,6 +21,11 @@ return [
         // through a cloudflared tunnel.
         'https://studyhub-bd.pages.dev',
         'https://studyhub.local',
+        /* Production. Both apexes are listed because the site answers on
+         * each, and an origin that is not listed here fails CORS at the
+         * browser with no server-side error to find later. */
+        'https://studyhubbd.com',
+        'https://www.studyhubbd.com',
     ],
 
     'allowed_origins_patterns' => [],

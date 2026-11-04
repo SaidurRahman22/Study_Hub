@@ -15,14 +15,38 @@
     <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
 
+    <link rel="canonical" href="https://studyhubbd.com/" />
+
+    <!--
+      These are the values a crawler that does not run JavaScript sees, and
+      the ones a link preview uses: Facebook, WhatsApp and LinkedIn read the
+      raw HTML and never execute the app, so the per-route tags that
+      lib/useSeo.ts sets are invisible to them. index.html therefore has to
+      carry a correct site-level default of its own.
+
+      og:image MUST be absolute. It was "/images/logo.png", and a relative
+      Open Graph image is simply dropped — every share of this site rendered
+      with no picture at all. It must also be a real landscape image, not a
+      logo: the card is 1.91:1 and a square logo is letterboxed or cropped.
+    -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Study Hub BD" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://studyhubbd.com/" />
     <meta property="og:title" content="Study Hub BD, study abroad from Tangail" />
     <meta
       property="og:description"
-      content="IELTS and Japanese language training, admissions, visa filing and bank support for ten countries." />
-    <meta property="og:image" content="/images/logo.png" />
+      content="A study-abroad consultancy in Tangail: IELTS preparation, university admissions, visa filing and bank support for ten countries." />
+    <meta property="og:image" content="https://studyhubbd.com/images/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Study Hub BD, study abroad consultancy in Tangail" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Study Hub BD, study abroad from Tangail" />
+    <meta
+      name="twitter:description"
+      content="A study-abroad consultancy in Tangail: IELTS preparation, university admissions, visa filing and bank support for ten countries." />
+    <meta name="twitter:image" content="https://studyhubbd.com/images/og-cover.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

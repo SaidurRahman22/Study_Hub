@@ -147,16 +147,20 @@ export default function StudentShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** One line, on every portal screen. Sign-in, the application and documents
- *  now come from the server; messages are the part still being wired. */
+/* The portal-wide "messages are still being connected, so anything you write
+ * there is not kept yet" notice used to live here.
+ *
+ * Messages were finished and verified — there is a `messages` table, a
+ * MessageController, routes on both sides, and real rows in it — but the
+ * notice stayed, so three portal screens went on telling signed-in students
+ * that their messages were being thrown away. Telling someone their message
+ * was not kept when it was is as damaging as the reverse.
+ *
+ * It renders nothing now, and is kept only so the three callers keep
+ * compiling; delete it and them together when something else is being
+ * changed on those screens. If a genuine "this part is not finished yet"
+ * banner is ever needed again, give it a prop naming what is unfinished so
+ * it cannot outlive the thing it describes. */
 export function DemoNotice() {
-  return (
-    <p className="sp-demo" style={{ marginBottom: 18 }}>
-      <Info size={15} aria-hidden="true" />
-      <span>
-        Your application and your documents are live and kept. Messages are
-        still being connected, so anything you write there is not kept yet.
-      </span>
-    </p>
-  );
+  return null;
 }

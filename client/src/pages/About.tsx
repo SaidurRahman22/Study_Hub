@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import Picture from "@/components/Picture";
 import { ArrowRight } from "lucide-react";
 import { useCms } from "@/contexts/CmsContext";
 import { useConsultation } from "@/components/ConsultationDialog";
@@ -448,7 +449,7 @@ export default function About() {
                   className={`lp-card lp-swap-item block h-full ${i === 0 ? "lp-swap-lead" : ""}`}
                 >
                   <span className="lp-card-media">
-                    <img
+                    <Picture
                       src={asset(`/images/world/${c.slug}.jpg`)}
                       alt=""
                       width={480}

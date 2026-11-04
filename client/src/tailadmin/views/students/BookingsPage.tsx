@@ -122,9 +122,15 @@ export default function BookingsPage() {
         }
       />
 
+      {/* This one is NOT stale — it is the only screen here with no backend
+          behind it. There is no bookings table, model or route, so anything
+          typed here is lost on refresh. The warning stays until Phase 5
+          lands; it was only reworded out of internal shorthand so the office
+          can act on it. */}
       <Caveat>
-        Website bookings will auto-save here and send a copy to WhatsApp once the backend is built.
-        For now this is in-memory sample data (see <code>Docs/ADMIN-CONTENT-MAP.md §5</code>).
+        Not connected yet. Bookings typed here are not saved and disappear when the
+        page is refreshed — take consultation times through the contact form or
+        WhatsApp until this screen is finished.
       </Caveat>
 
       <CardBox>

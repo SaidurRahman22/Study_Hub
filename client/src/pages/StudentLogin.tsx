@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Info } from "lucide-react";
-import {
-  DEMO_EMAIL,
-  DEMO_PASSWORD,
-  useStudent,
-} from "@/contexts/StudentContext";
+import { useStudent } from "@/contexts/StudentContext";
 import { asset } from "@/lib/asset";
 
 /* ====================================================================== *
@@ -186,21 +182,14 @@ export default function StudentLogin() {
               </button>
             </form>
 
-            <p
-              className="sp-demo"
-              style={{ marginTop: 24, alignItems: "flex-start" }}
-            >
-              <Info size={15} aria-hidden="true" style={{ marginTop: 2 }} />
-              {/* True while the API runs with DEV_OPEN_LOGIN on. Turning that
-                  off restores the real password check, and this copy, along
-                  with the whole box, goes before the site is real. */}
-              <span>
-                Development build: the password is not checked. Anything you
-                type signs you in as the demo student,{" "}
-                <strong style={{ fontWeight: 600 }}>{DEMO_EMAIL}</strong>{" "}
-                (password <strong style={{ fontWeight: 600 }}>{DEMO_PASSWORD}</strong>).
-              </span>
-            </p>
+            {/* The "the password is not checked" notice that used to sit here
+                is gone. It was rendered unconditionally, so it kept telling
+                the public that authentication was disabled long after
+                DEV_OPEN_LOGIN had been turned off — a false claim, and the
+                worst possible one to make on a sign-in screen. If an open
+                sign-in mode is ever wanted again, gate the notice on the
+                flag the API actually reports (`openLogin` in the login
+                response), never on a hardcoded block. */}
 
             <p className="sp-hint" style={{ marginTop: 18 }}>
               Not registered yet?{" "}

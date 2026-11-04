@@ -102,7 +102,12 @@ function Search() {
             ))
           ) : (
             <div className="flex items-center justify-center h-full">
-              <h1 className="text-medium font-medium text-foreground">No Components Found!</h1>
+              {/* Was "No Components Found!" in an h1 — the template's own
+                  copy, naming a concept this admin does not have, and a
+                  top-level heading inside a dropdown besides. */}
+              <p className="text-medium font-medium text-foreground">
+                Nothing matches that search.
+              </p>
             </div>
           )}
         </SimpleBar>

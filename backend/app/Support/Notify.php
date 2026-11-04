@@ -52,7 +52,19 @@ class Notify
         }
 
         try {
-            Mail::to($to)->send($mailable);
+            /* queue(), not send(): send() opens the SMTP conversation inside
+             * the web request, so every account created, document reviewed
+             * and message sent made the user wait for a third-party mail
+             * server, and a slow one turned into a slow page.
+             *
+             * Which connection handles it is a deployment decision, not a
+             * code one. QUEUE_CONNECTION=sync runs the mailable inline, so
+             * development keeps its immediate write to the log mailer and
+             * nothing about local behaviour changes. In production set it to
+             * `database` AND run `php artisan queue:work` — with `database`
+             * and no worker, mail is written to the jobs table and never
+             * sent, which is silent. */
+            Mail::to($to)->queue($mailable);
         } catch (\Throwable $e) {
             // The caller's work is already done and must not be undone.
             Log::warning('Notification email failed', [

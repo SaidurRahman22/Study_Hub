@@ -1,4 +1,5 @@
 import { Link, useRoute } from "wouter";
+import Picture from "@/components/Picture";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useConsultation } from "@/components/ConsultationDialog";
 import { Reveal, ScrollProgress } from "@/components/Reveal";
@@ -111,7 +112,7 @@ export default function Country() {
               screen of empty navy and no dominant element. */}
           <Reveal className="col-span-12 lg:col-span-6" y={20} delay={180}>
             <span className="lp-media block aspect-[4/3] w-full lg:aspect-square">
-              <img
+              <Picture
                 src={asset(`/images/country/${c.slug}.jpg`)}
                 alt={c.name}
                 width={1600}
@@ -402,7 +403,7 @@ export default function Country() {
                   className={`lp-card lp-swap-item block h-full ${i === 0 ? "lp-swap-lead" : ""}`}
                 >
                   <span className="lp-card-media">
-                    <img
+                    <Picture
                       src={asset(`/images/world/${o.slug}.jpg`)}
                       alt=""
                       width={480}

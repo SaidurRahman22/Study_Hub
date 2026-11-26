@@ -28,6 +28,10 @@ import StudentNotifications from "./pages/StudentNotifications";
 import Legal from "./pages/Legal";
 import CookieBanner from "./components/CookieBanner";
 import { useSeo } from "./lib/useSeo";
+import SitePreloader from "./components/SitePreloader";
+import StructuredData from "./components/StructuredData";
+import { useSmoothScroll } from "./lib/useSmoothScroll";
+import "lenis/dist/lenis.css";
 
 function Router() {
   return (
@@ -72,6 +76,11 @@ function Shell() {
      portal, which this marks noindex. */
   useSeo();
 
+  /* Smooth scrolling on the marketing site only. The portal and the admin
+     are tools: there, a scroll that keeps going after the reader stops is
+     friction, not polish. The hook itself declines under reduced motion. */
+  useSmoothScroll(!location.startsWith("/student"));
+
   /* Wouter keeps the scroll position across a route change, so opening a
    * country from halfway down the destinations grid used to land you
    * halfway down the country page. Jump to the top on every navigation,
@@ -81,6 +90,17 @@ function Shell() {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    /* Lenis owns the scroll position while it is running, so a bare
+     * window.scrollTo is either ignored or immediately undone by the next
+     * interpolation frame — the new page opens halfway down, which is the
+     * exact bug this effect exists to prevent. Ask Lenis when it is there,
+     * and fall through to the native call when it is not (reduced motion,
+     * the portal, or before it has started). */
+    const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+      return;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "instant" });
   }, [location]);
 
@@ -109,6 +129,14 @@ function Shell() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* Only on the marketing site, and only on the home page: the curtain
+          exists to cover the WebGL hero's first compile, and the hero only
+          lives on "/". Mounting it anywhere else would be a toll booth in
+          front of a page that has nothing expensive to hide. The portal has
+          its own branch above and never sees it. */}
+      {location === "/" && <SitePreloader />}
+      {/* Machine-readable description of the office, per route. */}
+      <StructuredData />
       <UtilityBar />
       <Header />
       <main id="main" className="flex-1">

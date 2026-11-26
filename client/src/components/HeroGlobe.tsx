@@ -156,22 +156,39 @@ export default function HeroGlobe() {
 
         if (ignore) return;
         setFellBack(stillOnly && canRender && !gaveUp);
+        /* What a VISITOR is told, which is not what a developer needs.
+         *
+         * This used to read "The scene stopped before it could draw. Open the
+         * console: the reason is logged there, prefixed [hero]." — printed on
+         * the home page of a consultancy, to prospective students, on the
+         * most common first-load path on Android. The console line still
+         * exists for us; the person reading the page gets a sentence that
+         * means something to them, and only when there is genuinely nothing
+         * to show. `gaveUp` is no longer one of those cases: the scene having
+         * chosen not to run is a quality decision, not a failure, and the
+         * hero's own still frame covers it. */
         setFailure(
           !canRender
-            ? "This browser has no WebGL2, so the globe cannot be drawn. It is usually hardware acceleration being switched off. In Chrome, Settings → System → “Use graphics acceleration when available”."
-            : gaveUp
-              ? "The scene stopped before it could draw. Open the console: the reason is logged there, prefixed [hero]."
-              : null,
+            ? "Your browser could not draw the globe — usually because hardware acceleration is switched off. Everything else on this page works normally."
+            : null,
         );
+
+        /* The curtain is waiting on this. It fires on every settled outcome,
+         * including the ones where the globe decided not to run — the point
+         * of the signal is "the expensive part is over", not "it worked". */
+        window.dispatchEvent(new CustomEvent("hero:ready"));
       } catch (err) {
         // Never throw into React, and never fail silently either: an empty
         // box looks exactly like a hero that was never built.
         console.error("[HeroGlobe] the scene did not start:", err);
         if (!ignore) {
           setFailure(
-            `The 3D scene failed to load: ${err instanceof Error ? err.message : String(err)}`,
+            "The globe could not be loaded. Everything else on this page works normally.",
           );
         }
+        // Same signal on the failure path: the curtain must never outlive
+        // the thing it is covering.
+        window.dispatchEvent(new CustomEvent("hero:ready"));
       }
     });
     chainRef.current = started;
@@ -230,6 +247,17 @@ export default function HeroGlobe() {
           {failure}
         </p>
       )}
+
+      {/* The globe now owns vertical swipes inside its own band, so a phone
+          cannot scroll the page from here. That is a deliberate trade — it
+          is the only way to tilt the globe — but it needs saying, or the
+          first thing a visitor does is swipe up, get a rotating globe
+          instead of the page moving, and conclude the site is broken.
+          Decorative to assistive tech: the globe is an enhancement and the
+          same ten destinations are a real list further down the page. */}
+      <p className="globe-draghint" aria-hidden="true">
+        Drag to spin
+      </p>
 
       <aside className="destcard" id="destCard" aria-live="polite" data-open="false">
         <button className="close" id="destClose" type="button" aria-label="Close">

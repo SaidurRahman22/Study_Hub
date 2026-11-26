@@ -93,6 +93,23 @@ export default function CookieBanner() {
     };
   }, [show]);
 
+  /* Tell the page the bar is there.
+   *
+   * The floating WhatsApp control is fixed to the same bottom-right corner
+   * and sat on top of this notice, and on a phone it also covered the
+   * "Book a consultation" heading underneath. Rather than guess a clearance
+   * in two places that would drift apart, the notice states its presence and
+   * the CSS lifts anything that has to clear it. Cleared on unmount too, so
+   * a dismissed bar cannot leave the page permanently padded. */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (show) root.dataset.cookieNotice = "open";
+    else delete root.dataset.cookieNotice;
+    return () => {
+      delete root.dataset.cookieNotice;
+    };
+  }, [show]);
+
   if (!show) return null;
 
   const close = () => setShow(false);

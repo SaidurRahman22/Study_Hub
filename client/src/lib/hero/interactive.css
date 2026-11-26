@@ -89,10 +89,21 @@
   z-index: 1;
   opacity: 0;
   transition: opacity .9s var(--ease);
-  /* Vertical page scrolling must keep working over the canvas on phones. */
   /* The whole globe answers a drag, not only the pins. */
   cursor: grab;
-  touch-action: pan-y;
+
+  /* `pan-y` was here so a phone could still scroll the page by swiping over
+   * the canvas. The cost was not obvious until you tried it: `pan-y` hands
+   * EVERY vertical gesture to the browser, so the globe could be spun left
+   * and right but never tilted up and down. Half the control was missing,
+   * and it looked like a bug rather than a decision.
+   *
+   * Only one of the two can own a vertical swipe, so the globe takes it and
+   * the page gives it up — but only inside the canvas. The canvas is a band
+   * of about 46svh with the header above it and the copy below, so there is
+   * always page to scroll from; and the hint below tells a first-time
+   * visitor the area is a control rather than a stuck screen. */
+  touch-action: none;
 }
 .globe-stage .stage canvas:active { cursor: grabbing; }
 .globe-stage .stage[data-mode="video"] canvas:active { cursor: default; }
@@ -199,8 +210,60 @@
   color: var(--ink-soft); font-size: 20px; line-height: 1;
 }
 .globe-stage .destcard .close:hover { color: var(--ink); }
+/* The card that opens when a country is picked.
+ *
+ * At full size it is a 330px panel with 26px of padding, a 28px heading and
+ * a paragraph — fine over a half-screen canvas on a desktop. On a phone the
+ * globe now lives in a band of about 46svh, and that same card, stretched
+ * edge to edge at the bottom of it, covered most of the thing it was
+ * describing: you picked a country and the globe you picked it on
+ * disappeared behind the answer.
+ *
+ * So on small screens it becomes a compact bar instead of a panel: less
+ * padding, a smaller heading, the description held to two lines, and the
+ * button still full width because it is the whole point of the card. That
+ * is roughly a third of the band rather than most of it, and the globe
+ * stays visible behind the choice the visitor just made. */
 @media (max-width: 900px) {
-  .globe-stage .destcard { right: var(--gutter); left: var(--gutter); width: auto; bottom: 24px; }
+  .globe-stage .destcard {
+    right: var(--gutter);
+    left: var(--gutter);
+    width: auto;
+    bottom: 14px;
+    padding: 13px 15px 15px;
+  }
+  .globe-stage .destcard h2 {
+    font-size: 19px;
+    margin: 0 0 4px;
+  }
+  .globe-stage .destcard p {
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin: 0 0 11px;
+    /* two lines, then an ellipsis — the full text is on the page the
+       button leads to, so truncating here loses nothing. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .globe-stage .destcard .btn {
+    padding-block: 11px;
+    min-height: 44px; /* still a comfortable tap target */
+  }
+  .globe-stage .destcard .close {
+    top: 4px;
+    right: 4px;
+  }
+}
+
+/* A short viewport — a phone in landscape, or a small window — leaves the
+   band too short for any card at all to sit inside it without burying the
+   globe. There the description goes entirely and only the name and the
+   button remain. */
+@media (max-width: 900px) and (max-height: 520px) {
+  .globe-stage .destcard p { display: none; }
+  .globe-stage .destcard { padding: 10px 12px 12px; bottom: 10px; }
 }
 
 /* ====================================================================== *
@@ -382,4 +445,48 @@ body[data-capture="true"] .globe-stage .stage video { display: none; }
   color: var(--ink, #16130f);
   font: 400 var(--text-small, 1rem) / 1.5 var(--sans);
   text-align: center;
+}
+
+/* The drag affordance.
+ *
+ * Desktop already has one: the cursor turns to a grab hand. Touch has no
+ * equivalent, and since the canvas now swallows vertical swipes the absence
+ * of a cue reads as a frozen page. Small, low-contrast, out of the way of
+ * the globe itself, and it retires once the visitor has actually dragged —
+ * a hint that stays after it has been acted on is just clutter.
+ */
+.globe-stage .globe-draghint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(15, 26, 46, 0.55);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+}
+
+/* Shown only once the scene is actually live, and only where touch is the
+   input — on a mouse the grab cursor already says it. */
+@media (hover: none) and (pointer: coarse) {
+  /* `.stage` and the hint are both children of `.globe-stage`, so the
+     sibling combinator is measured from the stage, not from the canvas —
+     the canvas is a level deeper and was never the hint's sibling. */
+  .globe-stage .stage[data-mode="canvas"] ~ .globe-draghint { opacity: 1; }
+  .globe-stage .stage[data-mode="video"] ~ .globe-draghint { opacity: 0; }
+}
+
+/* `data-touched` is set by the scene on the first pointer input. */
+.globe-stage[data-touched="true"] .globe-draghint { opacity: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-stage .globe-draghint { transition: none; }
 }

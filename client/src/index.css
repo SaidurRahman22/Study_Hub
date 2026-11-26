@@ -2092,3 +2092,256 @@ select.ct-input {
   font-size: var(--text-small);
   color: #8a1c1c;
 }
+
+/* ---------------------------------------------------------------------- *
+ *  THE OPENING                                                           *
+ *                                                                        *
+ *  A held curtain over the one unavoidable pause: the WebGL hero's first *
+ *  shader compile. See components/SitePreloader.tsx for why it exists    *
+ *  and for the rule that it always lifts.                                *
+ *                                                                        *
+ *  Everything here is transform and opacity only, so the curtain itself  *
+ *  never competes with the scene warming up behind it. Painting a bar by *
+ *  animating `width` would hand the compositor layout work during the    *
+ *  exact frames this is meant to protect.                                *
+ * ---------------------------------------------------------------------- */
+.shb-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  opacity: 1;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.shb-opening.is-lifting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shb-opening__inner {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2rem;
+  width: min(18rem, 76vw);
+}
+
+.shb-opening__mark {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  animation: shb-opening-breathe 2.4s var(--ease-in-out) infinite;
+}
+
+.shb-opening__word {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 1.0625rem;
+}
+
+/* The rail is the site's gold rule, drawn once and filled. */
+.shb-opening__rail {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.shb-opening__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-golden);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 420ms var(--ease-out);
+}
+
+.shb-opening__pct {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes shb-opening-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-4px) scale(1.03); }
+}
+
+/* The component already declines to mount under reduced motion; this is the
+   belt-and-braces for anyone who flips the setting mid-load. */
+@media (prefers-reduced-motion: reduce) {
+  .shb-opening { transition: none; }
+  .shb-opening__mark { animation: none; }
+  .shb-opening__fill { transition: none; }
+}
+
+/* ---------------------------------------------------------------------- *
+ *  THE FLOATING CONTROL, AND THE BAR IT HAS TO CLEAR                     *
+ *                                                                        *
+ *  The WhatsApp control is fixed to the bottom-right. Two things kept    *
+ *  landing underneath it: the cookie notice, which is fixed to the same  *
+ *  edge, and whatever section happened to be at the bottom of a phone    *
+ *  screen — on the home page that was the "Book a consultation" heading. *
+ *                                                                        *
+ *  The offset is declared once, here, rather than as a Tailwind value on *
+ *  the button and a guess in the banner. `--fab-gap` is the resting      *
+ *  clearance; the notice raises it by its own height while it is open.   *
+ * ---------------------------------------------------------------------- */
+:root {
+  --fab-gap: 1.25rem;
+  /* Roughly the notice's height on a phone, where it wraps to two rows.
+     Deliberately a little generous: too much clearance reads as placement,
+     too little reads as collision. */
+  --cookie-clearance: 9.5rem;
+}
+
+.shb-fab {
+  /* env() keeps it off the home indicator on a notched phone; the fallback
+     is 0 everywhere else, so this is safe on every browser. */
+  bottom: calc(var(--fab-gap) + env(safe-area-inset-bottom, 0px));
+  transition:
+    bottom 320ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+html[data-cookie-notice="open"] .shb-fab {
+  bottom: calc(var(--cookie-clearance) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --fab-gap: 1.5rem;
+    --cookie-clearance: 6.5rem;
+  }
+}
+
+/* The notice itself, made compact on a phone.
+   It wrapped to three rows at 390px — icon, text, then the button on its
+   own line — which took about a quarter of the screen and covered the
+   content it was explaining. */
+@media (max-width: 40rem) {
+  .lp-cookie-inner {
+    padding: 0.7rem var(--gutter);
+    padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .lp-cookie-text {
+    flex: 1 1 100%;
+  }
+  .lp-cookie-text p {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .lp-cookie-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .lp-cookie-actions .lp-btn {
+    flex: 1 1 auto;
+    min-height: 44px; /* stays a comfortable tap target */
+    padding: 0.55rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shb-fab { transition: none; }
+}
+
+/* The foot of the mobile hero's globe band.
+   The scene's own background and the section behind it are both the brand
+   ink, so without this the canvas ends on a visible horizontal seam. The
+   gradient runs to the same colour it sits on, which is what makes the
+   globe look like it is standing in the field rather than pasted onto it. */
+.lp-hero-fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 26, 46, 0) 0%,
+    rgba(15, 26, 46, 0.65) 55%,
+    var(--color-ink) 100%
+  );
+}
+
+/* ---------------------------------------------------------------------- *
+ *  TOUCH TARGETS                                                         *
+ *                                                                        *
+ *  Measured on a Pixel 8 against the built site: 78 interactive elements *
+ *  came in under 44px tall, nearly all of them `.lp-link` — the standing *
+ *  text links like "Every country in detail →" and the phone number in   *
+ *  the utility bar, all around 25px.                                     *
+ *                                                                        *
+ *  The distinction that matters, and the reason this is not a blanket    *
+ *  rule: WCAG 2.5.8 exempts a link INSIDE a sentence, because padding it *
+ *  out would wreck the line it sits in and the sentence itself gives it  *
+ *  room. A link that stands on its own as the next thing to do has no    *
+ *  such excuse. So the target is grown only where the link is its own    *
+ *  block, and only where the pointer is actually coarse — on a mouse     *
+ *  this would just add stray space.                                      *
+ *                                                                        *
+ *  Grown with padding and a negative margin rather than min-height, so   *
+ *  the tappable box gets bigger without the text moving: the layout      *
+ *  above and below is unchanged, which is what keeps this safe to apply  *
+ *  across every page at once.                                            *
+ * ---------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  a.lp-link:not(p a):not(li a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+  }
+
+  /* The utility bar's links DO sit in a <p>, but that paragraph is a bar of
+     controls rather than a sentence, so they are standing links wearing a
+     paragraph. Named explicitly instead of loosening the rule above. */
+  .lp-field-ink .lp-small a.lp-link {
+    min-height: 44px;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
+  }
+}
+
+/* ---------------------------------------------------------------------- *
+ *  THE OPEN MOBILE MENU IS A LIGHT SURFACE INSIDE A DARK HEADER          *
+ *                                                                        *
+ *  `.lp-on-dark` flips the header's ink to white while it floats over the *
+ *  navy hero. Correct for the bar. But the mobile dropdown is a CHILD of  *
+ *  that header and paints itself white (`--color-ground`), so it          *
+ *  inherited the flip and rendered white links on a white panel — an      *
+ *  apparently empty menu with only the gold button showing.               *
+ *                                                                        *
+ *  The flip is scoped out again here rather than removed from the header, *
+ *  because the bar genuinely is on dark; it is only this panel that is    *
+ *  not. The `#mobile-nav` id gives these the specificity to win without   *
+ *  `!important`.                                                          *
+ *                                                                        *
+ *  The lesson worth keeping: a "this subtree is on a dark field" class is *
+ *  inherited by every descendant, including ones that later decide to     *
+ *  paint themselves light. Any such descendant has to opt out explicitly. *
+ * ---------------------------------------------------------------------- */
+.lp-on-dark #mobile-nav .text-ink,
+.lp-on-dark #mobile-nav .lp-link,
+.lp-on-dark #mobile-nav .lp-body {
+  color: var(--color-ink);
+}
+
+.lp-on-dark #mobile-nav .text-ink-soft,
+.lp-on-dark #mobile-nav .lp-soft {
+  color: var(--color-ink-soft);
+}
+
+/* The hover state has to survive the reset too, or hovering a link in the
+   open panel sends it back to the inherited white. */
+.lp-on-dark #mobile-nav .text-ink:hover,
+.lp-on-dark #mobile-nav a:hover {
+  color: var(--color-gold-deep);
+}

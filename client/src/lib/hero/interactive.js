@@ -174,7 +174,15 @@ const DEFAULTS = {
   ],
   cta:     { eventName: 'destination:select', payloadKey: 'code' },
   motion:  { idleDelaySeconds: 3.5, loopSeconds: 5, parallaxStrength: 1 },
-  quality: { forceTier: 'auto', mobileVideoOnly: true, mobileBreakpoint: 768, character: false },
+  /* mobileVideoOnly was `true`: every phone got one still frame instead of
+   * the scene. That was the right call while the tier probe was timing
+   * shader compilation and declaring mid-range Androids hopeless — but it
+   * meant the majority of this site's visitors never saw the hero move.
+   * With the probe measuring steady state and the `low` rung reachable,
+   * the ladder can make that decision per device instead of a blanket
+   * no, and a phone that genuinely cannot hold it still drops to a still
+   * frame by the same route a weak laptop would. */
+  quality: { forceTier: 'auto', mobileVideoOnly: false, mobileBreakpoint: 768, character: false },
   media:   { posterUrl: '', mp4Url: '', webmUrl: '', verticalMp4Url: '' }
 };
 
@@ -198,7 +206,15 @@ const EXAMPLE_ALT = {
   ],
   cta:     { eventName: 'destination:select', payloadKey: 'code' },
   motion:  { idleDelaySeconds: 3, loopSeconds: 5, parallaxStrength: 0.8 },
-  quality: { forceTier: 'auto', mobileVideoOnly: true, mobileBreakpoint: 768, character: false },
+  /* mobileVideoOnly was `true`: every phone got one still frame instead of
+   * the scene. That was the right call while the tier probe was timing
+   * shader compilation and declaring mid-range Androids hopeless — but it
+   * meant the majority of this site's visitors never saw the hero move.
+   * With the probe measuring steady state and the `low` rung reachable,
+   * the ladder can make that decision per device instead of a blanket
+   * no, and a phone that genuinely cannot hold it still drops to a still
+   * frame by the same route a weak laptop would. */
+  quality: { forceTier: 'auto', mobileVideoOnly: false, mobileBreakpoint: 768, character: false },
   media:   { posterUrl: '', mp4Url: '', webmUrl: '', verticalMp4Url: '' }
 };
 
@@ -391,7 +407,7 @@ const TUNING = {
     pxThreshold: 6,
     msThreshold: 250,
     sensitivity: 0.0042,     // horizontal: longitude
-    pitchSensitivity: 0.0036, // vertical: latitude, mouse and pen only
+    pitchSensitivity: 0.0036, // vertical: latitude, every input including touch
     inertiaDecay: 0.94,      // per frame at 60fps, normalised below
     stopBelow: 0.00022,
     /* Far enough to look down on either pole and no further. Past 90 the
@@ -463,7 +479,13 @@ const TUNING = {
 
   capture: { fps: 60, frames: 300, width: 1920, height: 1080, vertical: [1080, 1920] },
 
-  probe: { frames: 20, stepDownMs: 28, bailOutMs: 45 }
+  /* `warmFrames` are drawn and thrown away before the clock starts: the
+   * first frames a renderer ever draws carry one-off costs (shader link,
+   * buffer upload, the first depth clear) that say nothing about what the
+   * scene costs to run. `low` sits between `medium` and giving up, so a
+   * phone that cannot hold `medium` drops a rung instead of losing the
+   * canvas. */
+  probe: { frames: 20, warmFrames: 8, stepDownMs: 28, lowMs: 45, bailOutMs: 70 }
 };
 
 /* The three tiers differ only in cost, never in layout, so the
@@ -2609,6 +2631,11 @@ let frameCounter = 0, lastRayAt = 0;
 
 function markInput() {
   sceneState.lastInput = sceneState.elapsed;
+  /* Retire the "Drag to spin" hint the moment it has been acted on. Written
+   * to the stage's own root so the CSS can do the hiding; set once, because
+   * this runs on every pointer event and touching the DOM on each one would
+   * be a write per frame during a drag. */
+  if (!root.dataset.touched) root.dataset.touched = 'true';
 }
 
 /* ---- pointer parallax, always on ------------------------------------- */
@@ -2634,14 +2661,23 @@ function onPointerMove(ev) {
       const d = dx * TUNING.drag.sensitivity;
       input.spinOffsetTarget += d;
       input.spinVelocity = d;
-      /* Latitude as well as longitude -- but on a mouse or a pen only.
-       * The canvas keeps touch-action: pan-y so a thumb can still scroll
-       * the page past the hero, and taking that away to win a second axis
-       * would trap a phone reader inside the globe. */
-      if (input.pointerType !== 'touch') {
-        input.tiltTarget = THREE.MathUtils.clamp(
-          input.tiltTarget + dy * TUNING.drag.pitchSensitivity, -PITCH_LIMIT, PITCH_LIMIT);
-      }
+      /* Latitude as well as longitude, on every input including touch.
+       *
+       * This was mouse and pen only, and the canvas carried
+       * `touch-action: pan-y` to match: the browser kept vertical gestures
+       * for scrolling, so a thumb could never have produced a tilt even if
+       * this branch had allowed one. The two were a matched pair, and the
+       * result was a globe that span left and right but could not be looked
+       * down on — on phones, which is most of the people who see it.
+       *
+       * The canvas now declares `touch-action: none` and owns the vertical
+       * swipe inside its own band, so this guard has nothing left to
+       * protect and removing it is what actually delivers the second axis.
+       * IF YOU EVER PUT `pan-y` BACK, put this condition back with it —
+       * changing one without the other silently half-breaks the control,
+       * which is exactly how it got into this state. */
+      input.tiltTarget = THREE.MathUtils.clamp(
+        input.tiltTarget + dy * TUNING.drag.pitchSensitivity, -PITCH_LIMIT, PITCH_LIMIT);
       input.recovering = false;
       input.keying = false;
     }
@@ -2963,7 +2999,25 @@ const GLOBE_WIDTH_FRACTION = 0.86;      // of frame width, in portrait
 
 function frameScene(w, h) {
   const aspect = w / h;
-  const portrait = aspect < 1.05;
+
+  /* WHERE THE COPY SITS, decided the way the CSS decides it.
+   *
+   * This used to be `aspect < 1.05` — a guess about the page layout inferred
+   * from the stage's shape. It was wrong for the mobile hero: that band is
+   * about 411x361, i.e. aspect 1.14, so a phone fell through to the DESKTOP
+   * branch and the globe was shoved right to clear a copy column that, on a
+   * phone, is above it and not beside it. Half the globe ended up off the
+   * right edge.
+   *
+   * Shape was never the question. The question is whether the headline is
+   * beside the globe or above it, and that is settled by a media query in
+   * Home.tsx, so ask the same query rather than re-deriving it. Keep this in
+   * step with the `lg:` breakpoint there. */
+  const copyIsBeside =
+    typeof matchMedia === 'function'
+      ? matchMedia('(min-width: 1024px)').matches
+      : aspect >= 1.05;
+  const portrait = !copyIsBeside;
 
   camera.fov = portrait ? TUNING.camera.fovMobile : TUNING.camera.fovDesktop;
   camera.aspect = aspect;
@@ -2972,9 +3026,22 @@ function frameScene(w, h) {
   // tall frame it is measured against the width instead: 60% of a 9:16
   // frame's height is wider than the frame, and the globe would overflow.
   const halfFov = THREE.MathUtils.degToRad(camera.fov) / 2;
+
+  /* Fit to whichever edge is tighter, not to a dimension chosen in advance.
+   *
+   * The portrait case used to dolly purely by width, which is right for a
+   * tall 9:16 frame and wrong the moment the frame is wider than it is tall:
+   * the mobile hero band is about 1.14:1, and sizing the globe to 86% of
+   * THAT width pulls the camera so close the globe runs off both edges.
+   *
+   * Taking the larger of the two distances is the same thing as fitting
+   * inside the tighter edge — further away means smaller on screen — so one
+   * expression covers a tall phone, a wide band and anything between. */
+  const distByHeight = R / (GLOBE_FRAME_FRACTION * Math.tan(halfFov));
+  const distByWidth = R / (GLOBE_WIDTH_FRACTION * Math.tan(halfFov) * aspect);
   const dist = portrait
-    ? R / (GLOBE_WIDTH_FRACTION * Math.tan(halfFov) * aspect)
-    : R / (GLOBE_FRAME_FRACTION * Math.tan(halfFov));
+    ? Math.max(distByHeight, distByWidth)
+    : distByHeight;
   camera.position.z = dist;
   camera.updateProjectionMatrix();
 
@@ -2982,10 +3049,13 @@ function frameScene(w, h) {
   const vw = vh * aspect;
 
   if (portrait) {
-    // the quiet band is the top 55%; the globe sits wholly beneath it,
-    // and still clear of the bottom edge
+    /* The stage is a band of its own now, with the copy in the column above
+     * it rather than overlaying its top half, so the globe simply takes the
+     * middle of the space it was given. The old offset pushed it down to
+     * duck under a headline that is no longer there, which left it hanging
+     * off the bottom edge of the band. */
     L.globe.position.x = 0;
-    L.globe.position.y = Math.max(-0.05 * vh - R * 1.02, -vh / 2 + R * 0.72);
+    L.globe.position.y = 0;
   } else {
     // the quiet band is the left 45%; the globe clears it and may bleed
     // a little off the right edge, which reads as deliberate
@@ -3472,6 +3542,34 @@ function wireVideo() {
 
 async function probeTier() {
   if (cfg.quality.forceTier !== 'auto') return cfg.quality.forceTier;
+
+  /* Compile the shaders BEFORE the clock starts.
+   *
+   * This probe used to time the very first frames the renderer ever drew,
+   * and those are the frames in which WebGL compiles and links every shader
+   * in the scene. On a mid-range Android that link is tens of milliseconds,
+   * so the mean came out around 51 ms, the budget bailed, and the canvas was
+   * torn down — on a device that ran the very same scene at about 7 ms once
+   * the shaders were warm. The second visit always looked fine, which is
+   * what made it so easy to miss: it only ever cost a visitor their FIRST
+   * impression, which is the one that decides whether they stay.
+   *
+   * compileAsync() does the linking up front and off the measured path; the
+   * discarded warm frames below absorb what is left (buffer upload, the
+   * first depth clear). What remains is the steady-state cost, which is the
+   * only thing worth choosing a tier on. */
+  try {
+    await renderer.compileAsync(scene, camera);
+  } catch {
+    try { renderer.compile(scene, camera); } catch { /* keep going; the warm frames still help */ }
+  }
+
+  for (let i = 0; i < TUNING.probe.warmFrames; i++) {
+    updateScene(1 / 60, true);
+    renderer.render(scene, camera);
+  }
+  renderer.getContext().finish?.();
+
   const n = TUNING.probe.frames;
   const t0 = performance.now();
   for (let i = 0; i < n; i++) {
@@ -3481,7 +3579,16 @@ async function probeTier() {
   renderer.getContext().finish?.();
   const mean = (performance.now() - t0) / n;
   console.info(`[hero] warm-up mean frame time ${mean.toFixed(2)} ms`);
-  if (mean > TUNING.probe.bailOutMs) return 'off';
+
+  /* Step down a rung before giving up. `low` was defined with the other two
+   * tiers from the start and was never reachable: the ladder ran
+   * high → medium → off, so a phone that could have held the globe at dpr 1
+   * with fewer stars got a dead canvas instead of a cheaper one. The probe
+   * runs at the high tier's pixel ratio, so a device measuring near the
+   * bail-out here is measuring its most expensive case — dropping to `low`
+   * quarters the pixels it has to push. */
+  if (mean > TUNING.probe.bailOutMs)  return 'off';
+  if (mean > TUNING.probe.lowMs)      return 'low';
   if (mean > TUNING.probe.stepDownMs) return 'medium';
   return 'high';
 }

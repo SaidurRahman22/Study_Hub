@@ -203,9 +203,14 @@ export default function Header() {
                   style={
                     location === item.href
                       ? {
-                          color: onDark
-                            ? "var(--color-golden)"
-                            : "var(--color-gold-deep)",
+                          /* Always the deep gold, never `--color-golden`.
+                           * This panel is a white surface whatever the bar
+                           * above it is doing, and gold on white measures
+                           * 2.1:1 — the one pairing this design system
+                           * bans outright. `onDark` describes the header
+                           * floating over the navy hero; it says nothing
+                           * about the ground inside this dropdown. */
+                          color: "var(--color-gold-deep)",
                         }
                       : undefined
                   }

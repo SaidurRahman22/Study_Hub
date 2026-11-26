@@ -22,7 +22,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Book a consultation with Study Hub BD on WhatsApp"
       title="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
+      className="shb-fab fixed right-5 z-50 grid h-14 w-14 place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95 sm:right-6"
       style={{
         background: "var(--color-golden)",
         color: "var(--color-ink)",

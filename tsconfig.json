@@ -13,8 +13,18 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "moduleResolution": "bundler",
-    "baseUrl": ".",
     "types": ["node", "vite/client"],
+
+    // No "baseUrl" on purpose: it is deprecated in TypeScript 6 and stops
+    // working in 7, and nothing here needed it. Since TS 4.1 "paths" works
+    // on its own, resolved relative to this file — which is what the "./"
+    // prefixes below are for, so keep them.
+    //
+    // baseUrl's other job was letting an import resolve against the project
+    // root with no mapping at all (`from "client/src/lib/x"`). Every
+    // non-relative import in client/src, shared and server was checked: they
+    // are all either one of the three aliases below or a real package, so
+    // nothing relied on it.
     "paths": {
       "@/*": ["./client/src/*"],
       "@shared/*": ["./shared/*"],

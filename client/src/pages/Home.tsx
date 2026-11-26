@@ -125,13 +125,37 @@ export default function Home() {
           the globe glows on it instead of washing out, and the header and
           utility bar above continue the same block. Everything below the
           figures strip returns to white. */}
+      {/* MOBILE AND DESKTOP ARE TWO LAYOUTS, NOT ONE SCALED DOWN.
+          Desktop: copy left, globe absolutely placed on the right half.
+          Mobile: a plain column — copy, then the globe in a band of its own.
+
+          It used to be the desktop layout at every width: the globe pinned
+          at `top-[50svh]` with the copy holding a `pb-[44svh]` spacer under
+          it. Both numbers assume the copy fits in half the screen, and on a
+          phone it does not — the headline, a five-line paragraph, two
+          buttons and a disclaimer run past 50svh, the section grows to fit
+          them, and because the globe is positioned against that taller
+          section it slides below the fold and gets cut in half. The fix is
+          not a better magic number; it is to stop positioning the globe
+          against a box whose height the copy controls. */}
       <section
-        className="lp-field-ink relative flex flex-col justify-center overflow-hidden"
-        style={{ minHeight: "min(42rem, calc(100svh - 8rem))" }}
+        className="lp-field-ink relative flex flex-col justify-center overflow-hidden lg:min-h-[min(42rem,calc(100svh-8rem))]"
         aria-labelledby="hero-title"
       >
-        <div className="lp-hero-stage pointer-events-auto absolute inset-x-0 bottom-0 top-[50svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[58%]">
+        {/* MOBILE: the globe leads, the copy answers it — the reference
+            site's arrangement, measured at 390px: its canvas is full-bleed
+            behind everything and the headline block starts at 54% of the
+            viewport, so you meet the picture first and read underneath it.
+
+            It is `order-1` rather than simply first in the DOM because the
+            desktop layout needs the copy first for reading order, and the
+            globe is decorative there. The gradient at the foot of the band
+            is what stops it looking like two stacked boxes: the navy of the
+            scene and the navy of the section are the same colour, so the
+            seam only disappears if the canvas fades into it. */}
+        <div className="lp-hero-stage pointer-events-auto order-1 relative h-[46svh] min-h-[17rem] w-full lg:order-none lg:absolute lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:min-h-0 lg:w-[58%]">
           <HeroGlobe />
+          <div className="lp-hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-24 lg:hidden" />
         </div>
 
         {/* The wrapper spans the full width so the copy keeps the page's
@@ -139,8 +163,12 @@ export default function Home() {
             clickable it swallowed every mouse press meant for the globe, so
             the globe could not be dragged at all. The frame lets pointers
             through; only the copy block itself takes them back. */}
-        <div className="lp-frame pointer-events-none relative z-10 w-full">
-          <div className="pointer-events-auto max-w-[36rem] pb-[44svh] pt-8 lg:max-w-[48%] lg:pb-0 lg:pt-0">
+        <div className="lp-frame pointer-events-none relative z-10 order-2 w-full lg:order-none">
+          {/* The copy rides up into the foot of the globe band so the two
+              read as one field rather than a picture with a caption. No
+              bottom spacer: the globe is a sibling in this column now, not
+              an absolutely-placed layer that needs room reserved for it. */}
+          <div className="pointer-events-auto -mt-6 max-w-[36rem] pb-8 lg:mt-0 lg:max-w-[48%] lg:pb-0 lg:pt-0">
             <Reveal
               as="h1"
               id="hero-title"

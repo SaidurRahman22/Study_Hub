@@ -1,7 +1,7 @@
 /**
- * The ten study destinations the hero cinematic flies to.
+ * The ten study destinations the hero globe flies to.
  *
- * This is the single source: HeroCinematic hands it to the scene through
+ * This is the single source: HeroGlobe hands it to the scene through
  * `window.__HERO_CONFIG__.destinations`, and the page renders the same array
  * as the list a visitor gets without JavaScript or WebGL. Nothing re-types it.
  *

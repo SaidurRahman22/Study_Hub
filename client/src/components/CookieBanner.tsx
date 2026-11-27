@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Cookie } from "lucide-react";
+import { useCms } from "@/contexts/CmsContext";
 import {
   getConsent,
   needsConsent,
@@ -45,6 +46,9 @@ function rememberNotice() {
 }
 
 export default function CookieBanner() {
+  const { content } = useCms();
+  /* The one-line notice, edited in the admin (Settings > Cookie notice). */
+  const noticeText = content.legal.cookieBanner.text;
   const [show, setShow] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const asksConsent = needsConsent();
@@ -65,7 +69,7 @@ export default function CookieBanner() {
   }, [asksConsent]);
 
   /* The notice is fixed to the bottom of the viewport, so on its own it lies
-   * on top of whatever the page's last screen happens to be — which is how
+   * on top of whatever the page's last screen happens to be, which is how
    * it ended up covering a heading. Measure it and have the page reserve
    * exactly that much room underneath instead. Re-measured on resize,
    * because the text wraps to two or three lines on a phone. */
@@ -149,8 +153,7 @@ export default function CookieBanner() {
             </p>
           ) : (
             <p>
-              This site sets no tracking cookies. It keeps your sign-in and your
-              theme choice on your own device, and nothing else.{" "}
+              {noticeText}{" "}
               <Link href="/cookies" className="lp-link">
                 What we store
               </Link>

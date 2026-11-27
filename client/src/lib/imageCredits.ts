@@ -2,6 +2,7 @@
  * Credits for every photograph bundled under `client/public/images`.
  *
  * Each picture was downloaded from Wikimedia Commons under a licence that permits
+ * (except the team placeholders at the end, which are Freepik stock; see there)
  * commercial use, and re-encoded to JPEG (max 1600px on the long edge, quality 82).
  * Attribution for the CC BY files is a licence condition, so these lines must stay
  * visible on any page that renders the images.
@@ -18,6 +19,8 @@ export type ImageCredit = {
   licenceUrl: string;
   sourceUrl: string; // the Commons/Openverse page, not the image file
   subject: string; // e.g. "Australia", "Tangail", "slot: classroom"
+  /** Where it came from, as printed after "via". Omitted = Wikimedia Commons. */
+  via?: string;
 };
 
 export const IMAGE_CREDITS: ImageCredit[] = [
@@ -259,6 +262,13 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   },
 
   // ----- Country page heroes (wide, 16:9) -----
+  //
+  // `/images/country/card/<slug>.jpg` are 440x550 centre crops of these same
+  // ten photographs, cut for the About hero's rails. They are the same works
+  // under the same licences, so they are not listed again: a second entry
+  // would print every credit twice in the footer for one photograph. If a
+  // crop is ever replaced with a DIFFERENT photograph, it needs its own
+  // entry here, because the attribution is a licence condition.
   {
     file: '/images/country/australia.jpg',
     title: 'Aerial panorama of South Yarra facing the Melbourne skyline. September 2023',
@@ -356,7 +366,129 @@ export const IMAGE_CREDITS: ImageCredit[] = [
       'https://commons.wikimedia.org/wiki/File:Aula_Aarhus_University_seen_from_the_university_park_in_light_snow_Aarhus_Denmark_2021.jpg',
     subject: 'country page: Denmark',
   },
+
+  // ----- Team placeholders (stock, Freepik free licence) -----
+  //
+  // STAND-INS until the client supplies photographs of the real team. These
+  // are licensed stock models, not the people named on the page. The Freepik
+  // free licence requires this attribution while they are in use; when a
+  // photo is replaced with the real person's, delete its entry here.
+  {
+    file: '/images/team/ceo.jpg',
+    title: 'Young male entrepreneur making eye contact against blue background',
+    creator: 'tonodiaz',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/young-male-entrepreneur-making-eye-contact-against-blue-background_27507782.htm',
+    subject: 'team: CEO (placeholder)',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/team/sabib.jpg',
+    title: 'Cheerful Indian man',
+    creator: 'pressfoto',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/cheerful-indian-man_5633766.htm',
+    subject: 'team: IELTS trainer (placeholder)',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/team/admissions.jpg',
+    title: 'Medium shot smiley woman with hijab',
+    creator: 'Freepik',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/medium-shot-smiley-woman-with-hijab_19003400.htm',
+    subject: 'team: admissions (placeholder)',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/team/visa.jpg',
+    title: 'Successful businessman',
+    creator: 'pressfoto',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/successful-businessman_5633754.htm',
+    subject: 'team: visa (placeholder)',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/team/counsellor.jpg',
+    title: 'Portrait of smiling Indian person posing in front of the camera',
+    creator: 'DC Studio',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/portrait-smiling-indian-person-posing-front-camera_417583914.htm',
+    subject: 'team: counsellor (placeholder)',
+    via: 'Freepik',
+  },
+
+  // ----- Contact page (stock, Freepik free licence; attribution required) -----
+  {
+    file: '/images/contact/consult.jpg',
+    title: 'Legal expert explaining document specifics to customer',
+    creator: 'pch.vector',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/legal-expert-explaining-document-specifics-customer_5890407.htm',
+    subject: 'contact: hero',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/contact/call.jpg',
+    title: 'Smiling young female manager calling client',
+    creator: 'katemangostar',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/smiling-young-female-manager-calling-client_993054.htm',
+    subject: 'contact: call us',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/contact/students.jpg',
+    title: 'Two serious fellow students studying and looking at camera',
+    creator: 'katemangostar',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/two-serious-fellow-students-studying-looking-camera_3082655.htm',
+    subject: 'contact: before you visit',
+    via: 'Freepik',
+  },
+
+  // ----- Services page (stock, Freepik free licence; attribution required) -----
+  {
+    file: '/images/services/documents.jpg',
+    title: 'Woman writing on papers at table with laptop',
+    creator: 'Freepik',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/woman-writing-papers-table-with-laptop_3850699.htm',
+    subject: 'services: document preparation',
+    via: 'Freepik',
+  },
+  {
+    file: '/images/services/career.jpg',
+    title: 'Collaborative process of Indian business men during a brainstorming meeting',
+    creator: 'ASphotofamily',
+    licence: 'Freepik free licence',
+    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
+    sourceUrl:
+      'https://www.magnific.com/free-photo/collaborative-process-indian-business-mans-brainstorming-meeting-officediverse-team-young-people-dressed-suits-cooperating-developing-common-project_29371355.htm',
+    subject: 'services: work and career',
+    via: 'Freepik',
+  },
 ];
 
-/** Every picture here comes from Wikimedia Commons. */
+/** The default source: every entry WITHOUT a `via` came from Wikimedia
+ *  Commons. The team placeholders carry `via: 'Freepik'`. */
 export const IMAGE_CREDIT_SOURCE = 'Wikimedia Commons';

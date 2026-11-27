@@ -1,0 +1,894 @@
+/* ====================================================================== *
+ *  CONTACT                                                               *
+ *                                                                        *
+ *  Imported by the components in components/contact/. Uses the house     *
+ *  tokens only, plus the shared About-page pieces it deliberately        *
+ *  reuses: the aurora and survey grid of the hero (.ab-aurora,           *
+ *  .ab-weave in index.css), the word-rise headline (.ab-w), and the arch *
+ *  frame (.ab-arch-frame in about-sections.css). The two pages are meant *
+ *  to read as one site.                                                  *
+ *                                                                        *
+ *  Same rule as everywhere: every hidden starting state is keyed on      *
+ *  [data-armed="true"] and sits inside prefers-reduced-motion:           *
+ *  no-preference. Reduced motion, or no script, gets the finished page.  *
+ * ====================================================================== */
+
+/* NEVER `margin: 0` on an element that takes a Tailwind mt-* class.
+ * Tailwind v4 puts its utilities in a cascade layer (@layer utilities) and
+ * this file is unlayered, so ANY margin here beats the utility, whatever
+ * the specificity. A blanket reset silently deleted the spacing of the
+ * status pill, the channel grid, the week strip and the checklist. Reset
+ * margin-inline and margin-bottom only; let the markup own margin-top. */
+
+/* --- live status pill -------------------------------------------------- */
+
+.ct2-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ct2-status-light {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.ct2-status-dark {
+  background: var(--color-ground);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+}
+.ct2-status-tz {
+  font-weight: 400;
+  opacity: 0.7;
+}
+.ct2-status-dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+/* green for open is the one non-brand colour on the page, and it is not
+   alone: the words "Open now" carry the meaning for anyone who cannot
+   tell the colours apart */
+.ct2-status[data-state="open"] .ct2-status-dot {
+  background: #22c55e;
+}
+.ct2-status[data-state="closed"] .ct2-status-dot {
+  background: #f59e0b;
+}
+
+/* --- hero --------------------------------------------------------------- */
+
+.ct2-channels {
+  display: grid;
+  gap: 0.75rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .ct2-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ct2-channel {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    background-color var(--dur-ui) ease,
+    border-color var(--dur-ui) ease,
+    transform var(--dur-ui) var(--ease-out);
+}
+/* a gold wash that rises from the bottom edge on hover */
+.ct2-channel::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-golden) 16%, transparent),
+    transparent 70%
+  );
+  transform: translateY(100%);
+  transition: transform 500ms var(--ease-expo);
+  pointer-events: none;
+}
+.ct2-channel:hover,
+.ct2-channel:focus-visible {
+  border-color: color-mix(in srgb, var(--color-golden) 60%, transparent);
+  transform: translateY(-3px);
+}
+.ct2-channel:hover::before,
+.ct2-channel:focus-visible::before {
+  transform: translateY(0);
+}
+.ct2-channel:focus-visible {
+  outline: 2px solid var(--color-golden);
+  outline-offset: 3px;
+}
+.ct2-channel-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-golden);
+  transition:
+    background-color var(--dur-ui) ease,
+    color var(--dur-ui) ease,
+    transform var(--dur-ui) var(--ease-out);
+}
+.ct2-channel:hover .ct2-channel-icon {
+  background: var(--color-golden);
+  color: var(--color-ink);
+  transform: rotate(-8deg);
+}
+.ct2-channel-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ct2-channel-label {
+  font-size: var(--text-small);
+  color: #a9b4c6;
+}
+.ct2-channel-value {
+  margin-top: 0.1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  overflow-wrap: break-word;
+}
+.ct2-channel-note {
+  margin-top: 0.2rem;
+  font-size: var(--text-small);
+  color: #a9b4c6;
+}
+.ct2-channel-go {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+  color: var(--color-golden);
+  opacity: 0.6;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    opacity var(--dur-ui) ease;
+}
+.ct2-channel:hover .ct2-channel-go {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.ct2-hero-media {
+  position: relative;
+  max-width: 24rem;
+  margin: 3rem auto 0;
+}
+@media (min-width: 64rem) {
+  .ct2-hero-media {
+    margin: 0 0 0 auto;
+  }
+}
+.ct2-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.ct2-float {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.ct2-float-icon {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-golden);
+  color: var(--color-ink);
+}
+.ct2-float-k {
+  font-weight: 400;
+  color: #a9b4c6;
+}
+.ct2-float-b .ct2-float-k:last-child {
+  color: var(--color-golden);
+  font-weight: 600;
+}
+
+/* --- the form ----------------------------------------------------------- */
+
+.ct2-write {
+  position: relative;
+}
+.ct2-form {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 24px;
+  background: var(--color-ground-2);
+}
+.ct2-optional {
+  font-size: var(--text-small);
+  color: var(--color-ink-mute);
+}
+/* the field rises to meet the cursor: a lift and a gold shadow on focus */
+.ct2-field .ct-input {
+  transition:
+    border-color var(--dur-hover) ease,
+    box-shadow var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+}
+.ct2-field .ct-input:focus-visible {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.3),
+    0 10px 24px -14px rgba(15, 26, 46, 0.35);
+}
+.ct2-field textarea.ct-input::placeholder {
+  color: var(--color-ink-mute);
+  opacity: 0.8;
+}
+
+.ct2-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  background: #fdeaea;
+  color: #8a1c1c;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.ct2-summary svg {
+  flex: none;
+}
+.ct2-summary p {
+  margin: 0;
+}
+/* It takes focus on a failed Send so it is announced. The ring that marks
+   that focus is kept, softened, so it reads as emphasis, not a hard box. */
+.ct2-summary:focus {
+  outline: 2px solid rgba(180, 35, 24, 0.3);
+  outline-offset: 2px;
+}
+.ct2-summary a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-summary {
+    animation: ab-panel-in 360ms var(--ease-expo) both;
+  }
+}
+
+.ct2-topics {
+  border: 0;
+  margin-inline: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ct2-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ct2-pill {
+  position: relative;
+  cursor: pointer;
+}
+/* the radio stays a real, focusable radio: visually hidden, not removed */
+.ct2-pill input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.ct2-pill span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-field-edge);
+  background: var(--color-ground);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink);
+  transition:
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease,
+    color var(--dur-hover) ease,
+    transform var(--dur-press) ease;
+}
+.ct2-pill:hover span {
+  border-color: var(--color-ink-mute);
+}
+.ct2-pill input:checked + span {
+  background: var(--color-ink-field);
+  border-color: var(--color-ink-field);
+  color: #fff;
+}
+.ct2-pill input:checked + span::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-golden);
+}
+.ct2-pill input:focus-visible + span {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+.ct2-pill:active span {
+  transform: scale(0.97);
+}
+
+.ct2-send {
+  min-height: 52px;
+}
+.ct2-spinner {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ct2-spin 0.7s linear infinite;
+}
+@keyframes ct2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ct2-done {
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 24px;
+  background:
+    radial-gradient(28rem 16rem at 90% 0%, color-mix(in srgb, var(--color-golden) 18%, transparent), transparent 70%),
+    var(--color-ink-field);
+  color: #fff;
+}
+.ct2-done-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.ct2-done-mark circle,
+.ct2-done-mark path {
+  fill: none;
+  stroke: var(--color-golden);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.ct2-done-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lead);
+  outline: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-done {
+    animation: ab-panel-in 520ms var(--ease-expo) both;
+  }
+  .ct2-done-mark circle {
+    stroke-dashoffset: 1;
+    animation: ct2-draw 700ms var(--ease-expo) 120ms forwards;
+  }
+  .ct2-done-mark path {
+    stroke-dashoffset: 1;
+    animation: ct2-draw 500ms var(--ease-expo) 650ms forwards;
+  }
+}
+@keyframes ct2-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* the aside: talk card + next steps */
+.ct2-talk {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--color-ink-field);
+  color: #fff;
+  box-shadow: 0 30px 60px -34px rgba(15, 26, 46, 0.6);
+}
+/* The file is cut to this exact 16:10 shape from the landscape original,
+   so nothing is cropped in the browser, and there is no slow zoom on it:
+   both had been trimming the top of her head. Doubled class so it beats
+   .lp-media's rounded corners regardless of stylesheet order. */
+.ct2-talk .ct2-talk-photo {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.ct2-talk .ct2-talk-photo img {
+  object-position: 50% 0%;
+}
+.ct2-talk-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+.ct2-talk-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.ct2-talk-text {
+  margin-top: 0.5rem;
+  color: #c7cfdc;
+}
+.ct2-talk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+.ct2-talk .lp-btn-quiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.ct2-talk .lp-btn-quiet:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ct2-next {
+  margin-top: 1.25rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 24px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-ground);
+}
+.ct2-next-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-ink);
+}
+.ct2-steps {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* the line that joins the three steps, drawn top to bottom on arrival */
+.ct2-steps::before {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 2px;
+  background: var(--color-golden);
+  transform-origin: 50% 0;
+  transition: transform 1100ms var(--ease-expo) 200ms;
+}
+.ct2-steps li {
+  position: relative;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  color: var(--color-ink-soft);
+  transition:
+    opacity 600ms var(--ease-expo),
+    transform 600ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 180ms + 150ms);
+}
+.ct2-step-n {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-ink-field);
+  color: var(--color-golden);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 0 0 4px var(--color-ground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-steps[data-armed="true"]:not([data-in="true"])::before {
+    transform: scaleY(0);
+  }
+  .ct2-steps[data-armed="true"]:not([data-in="true"]) li {
+    opacity: 0;
+    transform: translate3d(12px, 0, 0);
+  }
+}
+
+/* --- visit -------------------------------------------------------------- */
+
+.ct2-visit-head {
+  max-width: 44rem;
+}
+.ct2-visit-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 64rem) {
+  .ct2-visit-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+}
+
+/* one card, three groups, each with room around it */
+.ct2-info {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border-radius: 26px;
+  background: var(--color-ground);
+  box-shadow: 0 24px 50px -36px rgba(15, 26, 46, 0.45);
+}
+.ct2-info-group + .ct2-info-group {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+.ct2-info-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+.ct2-info-value {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.ct2-info-note {
+  margin: 0.85rem 0 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+.ct2-info-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto;
+}
+.ct2-info-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.ct2-info-call:hover {
+  color: var(--color-gold-deep);
+}
+
+/* the week: seven days, open or closed, today marked. No times here: the
+   hours are stated once, underneath, from the CMS. */
+.ct2-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct2-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0 0.65rem;
+  border-radius: 12px;
+  background: var(--color-ground-2);
+  transition:
+    opacity 500ms var(--ease-expo),
+    transform 500ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.ct2-day-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-ink);
+}
+.ct2-day-mark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-ink-mute);
+}
+.ct2-day[data-open] .ct2-day-mark {
+  border-color: var(--color-golden);
+  background: var(--color-golden);
+}
+.ct2-day:not([data-open]) .ct2-day-name {
+  color: var(--color-ink-mute);
+}
+.ct2-day[data-today] {
+  background: var(--color-ink-field);
+}
+.ct2-day[data-today] .ct2-day-name {
+  color: #fff;
+}
+.ct2-day[data-today]::after {
+  content: "Today";
+  position: absolute;
+  top: -0.6rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--color-golden);
+  color: var(--color-ink);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-week[data-armed="true"]:not([data-in="true"]) .ct2-day {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+.ct2-map {
+  position: relative;
+  height: clamp(20rem, 70vw, 26rem);
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--color-ground-3);
+  box-shadow: 0 30px 60px -34px rgba(15, 26, 46, 0.5);
+}
+/* beside the card on desktop, the map takes the card's height */
+@media (min-width: 64rem) {
+  .ct2-map {
+    height: auto;
+    min-height: 30rem;
+  }
+}
+.ct2-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* a pinned card over the map; pointer-events off so the map stays usable */
+.ct2-map-card {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  background: rgba(15, 26, 46, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: var(--text-small);
+  pointer-events: none;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+.ct2-map-card strong {
+  display: block;
+  font-family: var(--font-display);
+}
+.ct2-map-sub {
+  color: #c7cfdc;
+}
+.ct2-map-pin {
+  position: relative;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--color-golden);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-map-pin::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-golden);
+    animation: om-pulse 2.4s var(--ease-out) infinite;
+  }
+}
+
+/* --- before you come in ------------------------------------------------- */
+
+.ct2-bring {
+  display: grid;
+  gap: 0.75rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .ct2-bring {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ct2-bring-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-ground);
+  transition:
+    opacity 600ms var(--ease-expo),
+    transform var(--dur-ui) var(--ease-out),
+    border-color var(--dur-hover) ease,
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+.ct2-bring-item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-golden) 55%, var(--color-hairline));
+  box-shadow: 0 18px 34px -20px rgba(15, 26, 46, 0.35);
+}
+.ct2-bring-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-golden) 22%, #fff);
+  color: var(--color-ink);
+}
+.ct2-bring-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.ct2-bring-body {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-bring[data-armed="true"]:not([data-in="true"]) .ct2-bring-item {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  .ct2-bring[data-armed="true"] .ct2-bring-item {
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .ct2-bring[data-in="true"] .ct2-bring-item:hover {
+    transition-delay: 0ms;
+  }
+}
+
+.ct2-prep-media {
+  position: relative;
+}
+.ct2-prep-photo {
+  display: block;
+  aspect-ratio: 16 / 11;
+  border-radius: 26px;
+}
+.ct2-prep-badge {
+  position: absolute;
+  right: 1.25rem;
+  bottom: -1.5rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: var(--color-golden);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  box-shadow: 0 18px 40px -16px rgba(15, 26, 46, 0.5);
+}
+.ct2-prep-badge strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* --- the closing band --------------------------------------------------- */
+
+.ct2-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ct2-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 64rem) {
+  .ct2-cta-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* --- floating notes in the hero ---------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ct2-status[data-state="open"] .ct2-status-dot {
+    animation: ct2-live 2s var(--ease-soft) infinite;
+  }
+}
+@keyframes ct2-live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  60% {
+    box-shadow: 0 0 0 0.4rem rgba(34, 197, 94, 0);
+  }
+}
+
+/* Inside the info card the pill is a full-width row with softer corners,
+   so when "(Bangladesh time)" wraps it reads as a two-line note, not a
+   pill that has burst. */
+.ct2-info .ct2-status {
+  display: flex;
+  border-radius: 14px;
+  background: var(--color-ground-2);
+  border-color: transparent;
+}

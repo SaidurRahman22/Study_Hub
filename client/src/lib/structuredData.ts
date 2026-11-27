@@ -1,4 +1,5 @@
 import { SITE_URL } from "./seo";
+import { cleanSchedule, openDayNames, type OfficeSchedule } from "./officeHours";
 
 /* ====================================================================== *
  *  STRUCTURED DATA                                                       *
@@ -6,7 +7,7 @@ import { SITE_URL } from "./seo";
  *  The site had none at all. For a consultancy with one physical office  *
  *  that is the most expensive SEO gap left: without it a search engine   *
  *  has to infer from prose that this is a business, where it is, when it *
- *  opens and what it teaches — and it will mostly decline to guess. With *
+ *  opens and what it teaches, and it will mostly decline to guess. With *
  *  it, the office is eligible for a local knowledge panel, opening hours *
  *  in the result, and the course and FAQ treatments.                     *
  *                                                                        *
@@ -28,6 +29,7 @@ type ContactLike = {
   phone2?: string;
   email?: string;
   hours?: string;
+  schedule?: Partial<OfficeSchedule>;
 };
 
 /** A graph, not a pile of separate blocks: one @id per thing, referenced
@@ -36,6 +38,8 @@ type ContactLike = {
 export function siteGraph(contact: ContactLike) {
   const org = `${SITE_URL}/#organization`;
   const site = `${SITE_URL}/#website`;
+
+  const schedule = cleanSchedule(contact.schedule);
 
   const phones = [contact.phone1, contact.phone2]
     .filter(Boolean)
@@ -63,23 +67,16 @@ export function siteGraph(contact: ContactLike) {
           addressLocality: "Tangail",
           addressCountry: "BD",
         },
-        /* Saturday to Thursday, 10:00-18:00, Friday closed — the hours the
-         * Contact page prints. Stated as data rather than parsed out of the
-         * sentence, because a parser that mis-reads opening hours publishes
-         * a wrong promise. Keep the two in step by hand. */
+        /* From content.contact.schedule, the same data that drives the
+         * Contact page's live badge and week strip. Stated as data rather
+         * than parsed out of the hours sentence, because a parser that
+         * mis-reads opening hours publishes a wrong promise. */
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Saturday",
-              "Sunday",
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-            ],
-            opens: "10:00",
-            closes: "18:00",
+            dayOfWeek: openDayNames(schedule),
+            opens: schedule.opens,
+            closes: schedule.closes,
           },
         ],
         areaServed: { "@type": "Country", name: "Bangladesh" },
@@ -102,9 +99,11 @@ export function ieltsCourse() {
   return {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: "IELTS preparation",
+    /* Named as the page names it: the programme heading and the hero
+     * both say the course is taught at Speakeasy. */
+    name: "Speakeasy IELTS course",
     description:
-      "IELTS coaching for Listening, Reading, Writing and Speaking, with mock tests, run from the Study Hub BD office in Tangail.",
+      "IELTS coaching for Listening, Reading, Writing and Speaking, with a mock test, taught at Speakeasy, the in-house IELTS and English centre of Study Hub BD in Tangail.",
     url: `${SITE_URL}/ielts`,
     provider: { "@id": `${SITE_URL}/#organization` },
     /* Google requires a hasCourseInstance with a mode and schedule, or it

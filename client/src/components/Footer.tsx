@@ -114,7 +114,7 @@ export default function Footer() {
               onClick={() => openConsultation("Footer")}
               className="lp-btn mt-6 inline-flex"
             >
-              Start your application
+              {f.ctaButton}
             </button>
 
             {socials.length > 0 && (
@@ -233,7 +233,7 @@ export default function Footer() {
                   >
                     {c.licence}
                   </a>
-                  , via Wikimedia Commons
+                  , via {c.via ?? "Wikimedia Commons"}
                 </li>
               ))}
             </ul>
@@ -301,11 +301,12 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="lp-small lp-soft">{f.copyrightText}</p>
+            {/* The year in the CMS text is replaced with the current one: the
+                stored "2024" was still being printed in 2026. */}
             <p className="lp-small lp-soft">
-              Student-visa filing. We prepare and submit the file; the decision
-              rests with the embassy.
+              {f.copyrightText.replace(/\b(19|20)\d{2}\b/, String(new Date().getFullYear()))}
             </p>
+            <p className="lp-small lp-soft">{f.disclaimer}</p>
           </div>
         </div>
       </div>

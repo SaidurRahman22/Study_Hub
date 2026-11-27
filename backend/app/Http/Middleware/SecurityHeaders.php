@@ -45,7 +45,14 @@ class SecurityHeaders
         // private", which still allows a copy to be written to disk and only
         // asks that it be revalidated. Overwrite it: no-store is the one that
         // means do not keep it at all.
-        if ($request->is('api/*')) {
+        //
+        // The one exception: /api/media/* is the website's own published
+        // images (team photos, logos), public by definition and named by a
+        // random id that never changes, so they may be cached for a year.
+        // Only a successful image keeps the controller's header; an error
+        // from that path is treated like any other API reply.
+        $isPublishedImage = $request->is('api/media/*') && $response->getStatusCode() === 200;
+        if ($request->is('api/*') && ! $isPublishedImage) {
             $response->headers->set('Cache-Control', 'no-store, private');
             $response->headers->remove('Pragma');
         }

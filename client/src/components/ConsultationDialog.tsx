@@ -9,10 +9,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Check, Mail, MessageCircle, X } from "lucide-react";
+import { AlertCircle, Check, Mail, MessageCircle, X } from "lucide-react";
 import { useCms } from "@/contexts/CmsContext";
-import { phoneDisplay, phoneHref } from "@/lib/phone";
+import { phoneDisplay, phoneHref, whatsappHref } from "@/lib/phone";
 import { recordEnquiry } from "@/lib/api";
+import { useCountries } from "@/lib/countries";
 
 /* ====================================================================== *
  *  BOOK A CONSULTATION                                                   *
@@ -20,17 +21,14 @@ import { recordEnquiry } from "@/lib/api";
  *  An overlay form, in place of the Google Form the buttons used to      *
  *  hand off to.                                                          *
  *                                                                        *
- *  WHERE THE ANSWERS GO. This project has no database and no mail        *
- *  service: `api/` holds only the admin and content endpoints. A form    *
- *  that posted nowhere would be the same defect as the dead contact      *
- *  form the audit flagged, so this one does not pretend: it composes     *
- *  the enquiry and hands it to WhatsApp (the number the office already   *
- *  publishes) or to email. Both buttons say exactly what they do, the    *
- *  enquiry arrives on a real device, and no personal data is stored      *
- *  anywhere on the way.                                                  *
+ *  WHERE THE ANSWERS GO. Both buttons first record the enquiry with the *
+ *  API (`recordEnquiry`, POST /api/enquiries), so it reaches the office's *
+ *  enquiry list, then compose it and hand it to WhatsApp (the number the  *
+ *  office already publishes) or to email.                                *
  *                                                                        *
- *  Replace `submitToEndpoint` below with a real POST the day there is a  *
- *  backend; nothing else in the component has to change.                 *
+ *  The words a client may want to change (the intro, the help options,   *
+ *  the privacy note, the reply time) come from the CMS:                  *
+ *  content.consultation and content.contact.responseTime.               *
  * ====================================================================== */
 
 type Ctx = { open: (source?: string) => void; close: () => void };
@@ -46,15 +44,24 @@ export function useConsultation(): Ctx {
   return ctx;
 }
 
-const HELP_OPTIONS = [
-  "University admission",
-  "Student visa and documents",
-  "Bank support and financial documents",
-  "IELTS preparation",
-  "Japanese language",
-  "Scholarship",
-  "Something else",
-];
+/** Which help option a page's "ask about" button means. The options are
+ *  editable in the admin, so a guess is used only while that option still
+ *  exists word for word; otherwise the menu starts on "Not sure yet". */
+function helpFor(source: string, options: string[]): string {
+  const s = source.toLowerCase();
+  let guess = "";
+  if (/ielts|english|speakeasy/.test(s)) guess = "IELTS preparation";
+  else if (/japanese|jlpt/.test(s)) guess = "Japanese language";
+  else if (/scholarship/.test(s)) guess = "Scholarship";
+  else if (/bank|financ/.test(s)) guess = "Bank support and financial documents";
+  else if (/visa|sop|moi|document|ssw|titp|job|work/.test(s)) guess = "Student visa and documents";
+  else if (/admission|university|application/.test(s)) guess = "University admission";
+  return options.includes(guess) ? guess : "";
+}
+
+/** The service named in a source like "Services: Basic to IELTS". */
+const topicOf = (source: string) =>
+  /^services:\s*(.+)$/i.exec(source)?.[1]?.trim() ?? "";
 
 type Fields = {
   name: string;
@@ -72,6 +79,16 @@ const EMPTY: Fields = {
   destination: "",
   help: "",
   message: "",
+};
+
+/** How the one-line error summary names each field. */
+const FIELD_NAMES: Record<keyof Fields, string> = {
+  name: "your name",
+  phone: "your phone number",
+  email: "a valid email",
+  destination: "a destination",
+  help: "what you need help with",
+  message: "your message",
 };
 
 export function ConsultationProvider({ children }: { children: ReactNode }) {
@@ -104,9 +121,17 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
 function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
   const { content } = useCms();
   const g = content.global;
-  const destinations = content.destinations;
+  const copy = content.consultation;
+  const helpOptions = copy.helpOptions;
+  /* The destination menu lists the countries the site has a guide for. */
+  const countries = useCountries();
 
-  const [f, setF] = useState<Fields>(EMPTY);
+  /* "Ask about Basic to IELTS" should arrive as an IELTS question: the topic
+     the visitor pressed picks the matching option instead of "Not sure yet". */
+  const [f, setF] = useState<Fields>(() => ({
+    ...EMPTY,
+    help: helpFor(source, helpOptions),
+  }));
   const [touched, setTouched] = useState<
     Partial<Record<keyof Fields, boolean>>
   >({});
@@ -118,6 +143,8 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
   );
   const [submitted, setSubmitted] = useState(false);
   const [sentVia, setSentVia] = useState<"whatsapp" | "email" | null>(null);
+  /* true once the API has actually recorded the request */
+  const [recorded, setRecorded] = useState<boolean | null>(null);
 
   const panelRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
@@ -128,7 +155,7 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
     const e: Partial<Record<keyof Fields, string>> = {};
     if (!f.name.trim()) e.name = "Enter your name.";
     const digits = f.phone.replace(/\D/g, "");
-    if (!digits) e.phone = "Enter a phone number we can call you back on.";
+    if (!digits) e.phone = "Enter a phone number for the call back.";
     else if (digits.length < 10)
       e.phone = "That number looks too short. Include the full number.";
     if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()))
@@ -223,16 +250,17 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
     e.preventDefault();
     setSubmitted(true);
     if (!isValid) return; // the effect below moves focus to the summary
-    /* Save the lead BEFORE handing the visitor off. Until now this dialog —
+    /* Save the lead BEFORE handing the visitor off. Until now this dialog ,
      * the site's primary call to action, reached from the header and footer
-     * of every page — wrote nothing to the database: it composed a message
+     * of every page, wrote nothing to the database: it composed a message
      * and opened WhatsApp or a mail client, so an enquiry only existed if
      * the visitor actually completed the send on the other side, and the
      * office's own enquiry list never saw it.
      *
      * Fired without awaiting, so the window.open below still runs inside
      * this click's call stack and is not treated as a popup. */
-    recordEnquiry({
+    setRecorded(null);
+    void recordEnquiry({
       name: f.name.trim(),
       email: f.email.trim(),
       phone: f.phone.trim(),
@@ -240,13 +268,13 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
       need: f.help,
       message: f.message.trim(),
       source: source ? `consultation: ${source}` : "consultation",
-    });
+    }).then(setRecorded);
 
     const body = compose();
     if (via === "whatsapp") {
-      const number = `880${g.whatsapp.replace(/\D/g, "").replace(/^0/, "")}`;
+      // whatsappHref copes with 01..., 8801... and +880 ... alike
       window.open(
-        `https://wa.me/${number}?text=${encodeURIComponent(body)}`,
+        whatsappHref(g.whatsapp, body),
         "_blank",
         "noopener"
       );
@@ -298,8 +326,10 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
                 : "Your email program has opened with the request filled in. Press send there and we will have it."}
             </p>
             <p className="lp-small lp-soft mt-4">
-              Nothing was sent automatically. You stay in control of the
-              message. If nothing opened, call{" "}
+              {recorded
+                ? "Your request has also reached our office, so we will see it either way. "
+                : ""}
+              If nothing opened, call{" "}
               <a
                 href={phoneHref(g.phone1)}
                 className="lp-link"
@@ -329,31 +359,46 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
             <h2 id={`${uid}-title`} className="cd-title">
               Book a consultation
             </h2>
+            {topicOf(source) && (
+              <p className="cd-topic mt-2">
+                About: <strong>{topicOf(source)}</strong>
+              </p>
+            )}
             <p id={`${uid}-intro`} className="lp-body lp-soft mt-2">
-              Tell us where you want to study and we will tell you what the
-              application needs. A counsellor replies the same working day.
+              {copy.intro} A counsellor replies {content.contact.responseTime}.
             </p>
 
+            {/* One line, not a second copy of every message: each field
+                already says what is wrong under itself. The line is still
+                the focus target after a failed send, and its links jump to
+                the fields. */}
             {submitted && errorList.length > 0 && (
               <div
                 className="cd-summary"
                 role="alert"
                 tabIndex={-1}
                 ref={summaryRef}
-                aria-labelledby={`${uid}-errtitle`}
               >
-                <p id={`${uid}-errtitle`} className="font-semibold">
-                  There is a problem
-                </p>
-                <ul className="mt-1.5 space-y-1">
-                  {errorList.map(k => (
-                    <li key={k}>
-                      <a href={`#${uid}-${k}`} className="cd-summary-link">
-                        {errors[k]}
+                <AlertCircle size={16} aria-hidden="true" />
+                <span>
+                  Please fill in{" "}
+                  {errorList.map((k, i) => (
+                    <span key={k}>
+                      {i > 0 ? (i === errorList.length - 1 ? " and " : ", ") : ""}
+                      <a
+                        href={`#${uid}-${k}`}
+                        className="cd-summary-link"
+                        onClick={e => {
+                          e.preventDefault();
+                          document.getElementById(`${uid}-${k}`)?.focus();
+                        }}
+                      >
+                        {FIELD_NAMES[k]}
                       </a>
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                  .
+                </span>
               </div>
             )}
 
@@ -443,9 +488,9 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
                     onChange={set("destination")}
                   >
                     <option value="">Not decided yet</option>
-                    {destinations.map(d => (
-                      <option key={d.id} value={d.name}>
-                        {d.name}
+                    {countries.map(c => (
+                      <option key={c.slug} value={c.name}>
+                        {c.name}
                       </option>
                     ))}
                   </select>
@@ -460,7 +505,7 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
                     onChange={set("help")}
                   >
                     <option value="">Not sure yet</option>
-                    {HELP_OPTIONS.map(h => (
+                    {helpOptions.map(h => (
                       <option key={h} value={h}>
                         {h}
                       </option>
@@ -501,8 +546,7 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
               </div>
 
               <p className="lp-small lp-soft cd-note">
-                Your details go straight to the office on WhatsApp or by email.
-                Nothing is stored on this website. Prefer to talk? Call{" "}
+                {copy.privacyNote} Prefer to talk? Call{" "}
                 <a
                   href={phoneHref(g.phone1)}
                   className="lp-link"

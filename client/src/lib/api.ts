@@ -215,18 +215,18 @@ export type EnquiryInput = {
  * bad; breaking the visitor's handoff to WhatsApp because our own API was
  * down would be worse.
  */
-export function recordEnquiry(data: EnquiryInput): void {
+export function recordEnquiry(data: EnquiryInput): Promise<boolean> {
   try {
-    void fetch(`${API_URL}/enquiries`, {
+    return fetch(`${API_URL}/enquiries`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data),
       keepalive: true,
-    }).catch(() => {
-      /* the visitor is already on their way to WhatsApp */
-    });
+    })
+      .then((res) => res.ok)
+      .catch(() => false); // the visitor is already on their way to WhatsApp
   } catch {
-    /* as above */
+    return Promise.resolve(false);
   }
 }
 

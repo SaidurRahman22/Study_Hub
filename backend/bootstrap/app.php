@@ -18,6 +18,16 @@ return Application::configure(basePath: dirname(__DIR__))
             'staff' => \App\Http\Middleware\EnsureStaff::class,
         ]);
 
+        // The staff check must run BEFORE route-model binding. Otherwise a
+        // student asking for /api/enquiries/999 is told 404 ("no such row")
+        // and for /api/enquiries/1 403 ("not yours"), which lets anyone with
+        // a student account count the office's enquiries, students and saved
+        // versions one id at a time. Found by the production health matrix.
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            prepend: \App\Http\Middleware\EnsureStaff::class,
+        );
+
         // Every API response carries the same hardening headers, so a new
         // route cannot forget them.
         // Global, not group-scoped: an unauthenticated request is turned

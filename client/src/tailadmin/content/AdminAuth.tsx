@@ -152,8 +152,13 @@ export function RequireStaff({ children }: { children: ReactNode }) {
             </Button>
           </form>
 
-          {/* DEVELOPMENT ONLY. Remove this block before the admin is used for
-              anything real: it prints a working sign-in on the page. */}
+          {/* DEVELOPMENT ONLY, and now enforced: `import.meta.env.DEV` is
+              false in a production build, so Vite drops this whole block
+              from the bundle. It shipped to the live site once (2026-11-26),
+              printing the seeded staff login on the public admin page while
+              that login still worked. Those passwords have since been
+              rotated on the server; never reintroduce printed credentials. */}
+          {import.meta.env.DEV && (
           <div className="mt-6 rounded-lg border border-warning/40 bg-warning/10 p-3">
             <p className="text-xs font-semibold text-warning">
               Development sign-in
@@ -175,6 +180,7 @@ export function RequireStaff({ children }: { children: ReactNode }) {
               Fill the staff sign-in
             </button>
           </div>
+          )}
         </div>
       </div>
     );

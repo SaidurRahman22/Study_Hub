@@ -1,0 +1,729 @@
+/* ====================================================================== *
+ *  ONE COUNTRY (the template for all ten destination guides)            *
+ *                                                                        *
+ *  Imported by components/country/ and pages/Country.tsx. The hero      *
+ *  reuses the shared field (.ab-aurora/.ab-weave/.ab-strip).            *
+ *                                                                        *
+ *  House rules: no margin-top on anything with a Tailwind mt-* class;    *
+ *  entrance animations own `transform`, so hover and pointer movement   *
+ *  use `translate` / `scale`; every hidden or paused starting state is  *
+ *  inside `prefers-reduced-motion: no-preference` and keyed on           *
+ *  [data-armed="true"].                                                  *
+ * ====================================================================== */
+
+/* --- hero ------------------------------------------------------------------- */
+
+.ct-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-small);
+  color: #a9b4c6;
+}
+.ct-crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+.ct-crumbs [aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+}
+.ct-title {
+  max-width: 15ch;
+}
+.ct-lead {
+  max-width: 52ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+}
+
+.ct-stage {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.ct-photo {
+  overflow: hidden;
+  border-radius: 26px;
+  aspect-ratio: 16 / 9;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.75);
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px);
+}
+.ct-photo picture {
+  display: contents;
+}
+.ct-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ct-photo-note {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 14px;
+  background: var(--color-golden);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.6);
+}
+.ct-photo-note span {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the photograph wipes in from the right, settling from a slight zoom */
+  .ct-photo {
+    animation: ct-wipe 1100ms var(--ease-expo) both;
+    animation-delay: 250ms;
+  }
+  .ct-photo img {
+    animation: ct-settle 1600ms var(--ease-expo) both;
+    animation-delay: 250ms;
+  }
+}
+@keyframes ct-wipe {
+  from {
+    clip-path: inset(0 0 0 100% round 26px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 26px);
+  }
+}
+@keyframes ct-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+/* the strip's values are words here ("January, May and September"), not
+   single figures, so they are set smaller and always above their label */
+.ct-strip .ab-stat {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+.ct-strip .ab-stat dd {
+  min-width: 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  line-height: 1.2;
+}
+@media (max-width: 39.99rem) {
+  .ct-strip .ab-stat dd::before {
+    display: none;
+  }
+}
+
+/* --- body: the reading column and its contents list -------------------------- */
+
+.ct-body {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem);
+}
+.ct-toc {
+  padding: 1.1rem;
+  border-radius: 20px;
+  background: var(--color-ground-2);
+}
+@media (min-width: 64rem) {
+  .ct-toc {
+    position: sticky;
+    top: 6.5rem;
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+    padding: 1.25rem;
+  }
+}
+.ct-toc-k {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-gold-deep);
+}
+.ct-toc ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 0.6rem 0;
+}
+@media (min-width: 64rem) {
+  .ct-toc ol {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+.ct-toc a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-hover) ease,
+    color var(--dur-hover) ease;
+}
+.ct-toc a:hover {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+.ct-toc a:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 1px;
+}
+.ct-toc a[aria-current="location"] {
+  background: var(--color-ink-field);
+  color: #fff;
+}
+.ct-toc a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-golden);
+  transform: scaleY(0);
+  transition: transform 380ms var(--ease-expo);
+}
+.ct-toc a[aria-current="location"]::before {
+  transform: scaleY(1);
+}
+.lp-btn.ct-toc-cta {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .lp-btn.ct-toc-cta {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 1rem;
+    padding-inline: 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+.ct-sec {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+.ct-sec + .ct-sec {
+  border-top: 1px solid var(--color-hairline);
+}
+.ct-sec .lp-head {
+  max-width: 28ch;
+}
+.ct-measure {
+  max-width: 68ch;
+}
+.ct-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+/* --- overview ------------------------------------------------------------------- */
+
+.ct-glance {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.ct-glance > div:nth-child(2) {
+  grid-column: span 2;
+}
+@media (min-width: 64rem) {
+  .ct-glance {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .ct-glance > div:nth-child(2) {
+    grid-column: auto;
+  }
+}
+.ct-glance > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: var(--color-ground-2);
+}
+.ct-glance dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-gold-deep);
+}
+.ct-glance dd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+/* --- costs ---------------------------------------------------------------------- */
+
+.ct-costs {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 24px;
+  background: var(--color-ground-2);
+}
+.ct-cost-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+.ct-cost-label {
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.ct-cost-fig {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.ct-cost-total .ct-cost-label {
+  color: var(--color-ink);
+}
+.ct-track {
+  position: relative;
+  height: 0.8rem;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: var(--color-ground);
+  overflow: hidden;
+}
+.ct-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--lo);
+  width: max(var(--w), 0.6rem);
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-golden) 55%, #fff), var(--color-golden));
+  transform-origin: 0 50%;
+}
+.ct-cost-total .ct-fill {
+  background: linear-gradient(90deg, #3a4b6b, var(--color-ink-field));
+}
+.ct-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-ink-mute);
+}
+.ct-note {
+  padding: clamp(1.1rem, 2.4vw, 1.5rem);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--color-golden) 55%, var(--color-hairline));
+  background: color-mix(in srgb, var(--color-golden) 7%, var(--color-ground));
+}
+.ct-note-k {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+
+/* --- intakes ------------------------------------------------------------------------ */
+
+.ct-months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 40rem) {
+  .ct-months {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.ct-months li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 4.2rem;
+  padding: 0.4rem 0.2rem;
+  border-radius: 14px;
+  background: var(--color-ground-2);
+  color: var(--color-ink-mute);
+}
+.ct-months li[data-on] {
+  background: var(--color-ink-field);
+  color: #fff;
+  box-shadow: 0 16px 30px -18px rgba(15, 26, 46, 0.7);
+}
+.ct-month-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.ct-month-tag {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--color-golden);
+  color: var(--color-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.ct-two {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 48rem) {
+  .ct-two {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.ct-card {
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border-radius: 22px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-ground);
+}
+.ct-card-ink {
+  border-color: var(--color-ink-field);
+  background: var(--color-ink-field);
+  color: #fff;
+}
+.ct-card-ink .ct-card-title {
+  color: var(--color-golden);
+}
+.ct-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+/* --- universities --------------------------------------------------------------------- */
+
+.ct-unis {
+  display: grid;
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 40rem) {
+  .ct-unis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 80rem) {
+  .ct-unis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ct-unis > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.25rem 1.3rem;
+  border-radius: 20px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-ground);
+  transition:
+    translate var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) ease,
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+.ct-unis > li:hover {
+  translate: 0 -4px;
+  border-color: color-mix(in srgb, var(--color-golden) 60%, var(--color-hairline));
+  box-shadow: 0 24px 44px -30px rgba(15, 26, 46, 0.5);
+}
+.ct-uni-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: var(--color-ground-2);
+  color: var(--color-ink);
+  transition: background-color var(--dur-ui) ease;
+}
+.ct-unis > li:hover .ct-uni-icon {
+  background: var(--color-golden);
+}
+.ct-uni-name {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.ct-uni-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+.ct-uni-note {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+/* --- visa and work ------------------------------------------------------------------- */
+
+.ct-rules {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+.ct-rules > li {
+  display: flex;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: var(--color-ground-2);
+}
+.ct-rule-mark {
+  flex: none;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-golden);
+}
+
+/* --- life ----------------------------------------------------------------------------- */
+
+.ct-benefits {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 48rem) {
+  .ct-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ct-benefits > li {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--color-hairline);
+  line-height: 1.55;
+  transition:
+    translate var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) ease;
+}
+.ct-benefits > li:hover {
+  translate: 0 -3px;
+  background: var(--color-ground-2);
+}
+.ct-benefit-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--color-golden);
+  color: var(--color-ink);
+}
+
+/* --- next step ------------------------------------------------------------------------- */
+
+.ct-steps {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  counter-reset: ct-step;
+}
+@media (min-width: 48rem) {
+  .ct-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ct-steps > li {
+  counter-increment: ct-step;
+  padding: 1.3rem 1.3rem 1.4rem;
+  border-radius: 20px;
+  background: var(--color-ground-2);
+}
+.ct-step-n {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--color-ink-field);
+  color: var(--color-golden);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.ct-step-n::before {
+  content: counter(ct-step);
+}
+.ct-steps h3 {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.ct-steps p {
+  margin-top: 0.4rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+/* --- other destinations ------------------------------------------------------------------ */
+
+.ct-others-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.ct-others {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 64rem) {
+  .ct-others {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+.ct-other {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  background: var(--color-ground-3);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    translate var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+.ct-other:hover,
+.ct-other:focus-visible {
+  translate: 0 -4px;
+  box-shadow: 0 26px 46px -26px rgba(15, 26, 46, 0.6);
+}
+.ct-other:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 3px;
+}
+.ct-other-photo,
+.ct-other-photo picture {
+  display: contents;
+}
+.ct-other img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 800ms var(--ease-out);
+}
+.ct-other:hover img {
+  scale: 1.07;
+}
+.ct-other-tag {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(transparent, rgba(8, 14, 26, 0.9));
+}
+.ct-other-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.ct-other-line {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #d5dbe6;
+}
+@media (max-width: 29.99rem) {
+  .ct-other-line {
+    display: none;
+  }
+}
+
+/* --- scroll entrances ------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ct-fill {
+    animation: ct-grow 1100ms var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 160ms + 100ms);
+  }
+  .ct-months li[data-on] {
+    animation: ct-pop 700ms var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 150ms);
+  }
+  .ct-unis > li,
+  .ct-rules > li,
+  .ct-benefits > li {
+    animation: ct-in 600ms var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  [data-armed="true"]:not([data-in="true"]) .ct-fill,
+  [data-armed="true"]:not([data-in="true"]) .ct-months li,
+  .ct-unis[data-armed="true"]:not([data-in="true"]) > li,
+  .ct-rules[data-armed="true"]:not([data-in="true"]) > li,
+  .ct-benefits[data-armed="true"]:not([data-in="true"]) > li {
+    animation-play-state: paused;
+  }
+}
+@keyframes ct-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ct-pop {
+  from {
+    transform: scale(0.8);
+    background: var(--color-ground-2);
+    color: var(--color-ink-mute);
+  }
+}
+@keyframes ct-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}

@@ -452,3 +452,61 @@ export async function patchEnquiryStatus(
     'Could not update the status.'
   );
 }
+
+/* ---- website content ---- */
+
+export type ContentVersion = {
+  id: number;
+  saved_at: string | null;
+  saved_by: string | null;
+  note: string | null;
+};
+
+/** The saved site text, or null when nothing has been saved yet (404). */
+export async function fetchContent(): Promise<unknown | null> {
+  let res: Response;
+  try {
+    res = await call('/content');
+  } catch {
+    throw new Error('Could not reach the server to load the website text.');
+  }
+  // 204 (and 404 from an older API): nothing saved yet
+  if (res.status === 204 || res.status === 404) return null;
+  if (!res.ok) await fail(res, 'Could not load the website text.');
+  return res.json();
+}
+
+export async function saveContent(content: unknown): Promise<ContentVersion> {
+  return send<ContentVersion>(
+    '/content',
+    { method: 'PUT', body: JSON.stringify({ content }) },
+    'Could not save the website text.'
+  );
+}
+
+export async function listContentVersions(): Promise<ContentVersion[]> {
+  return send<ContentVersion[]>('/content/versions', {}, 'Could not load the save history.');
+}
+
+export async function restoreContentVersion(id: number): Promise<ContentVersion> {
+  return send<ContentVersion>(
+    `/content/versions/${id}/restore`,
+    { method: 'POST' },
+    'Could not restore that version.'
+  );
+}
+
+/** Upload a website image; returns the URL to store in the content. */
+export async function uploadSiteImage(file: File): Promise<string> {
+  const form = new FormData();
+  form.append('image', file);
+  let res: Response;
+  try {
+    res = await callForm('/content/images', form);
+  } catch {
+    throw new Error('Could not reach the server to upload the image.');
+  }
+  if (!res.ok) await fail(res, 'The image could not be uploaded.');
+  const body = (await res.json()) as { url: string };
+  return body.url;
+}

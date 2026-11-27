@@ -52,6 +52,28 @@ class BackupRestore extends Command
     {
         $scratch = 'studyhub_restore_check';
 
+        /* This whole path is MySQL-only: backtick-quoted identifiers, a
+         * CHARACTER SET clause, and a `mysql` client to load the dump. On
+         * PostgreSQL every one of those is a syntax error.
+         *
+         * It refuses rather than attempts, because the job of this command is
+         * to tell you whether a backup can be restored. A version that tried
+         * and failed for its own reasons would answer a different question
+         * and answer it wrongly — reporting an unusable backup when the
+         * backup is fine, or worse, being read as a pass. Until the pgsql
+         * path is written, "I cannot check this" is the only honest output.
+         *
+         * The pgsql equivalent is: createdb scratch; psql -d scratch -f dump;
+         * count the rows; dropdb scratch. */
+        $driver = config('database.default');
+        if (! in_array($driver, ['mysql', 'mariadb'], true)) {
+            $this->error("backup:restore --check only supports MySQL/MariaDB; this app is on '{$driver}'.");
+            $this->line('  The dump itself is still written by backup:run. To verify it by hand:');
+            $this->line("    createdb {$scratch} && psql -d {$scratch} -f <dump> && dropdb {$scratch}");
+
+            return self::FAILURE;
+        }
+
         $this->info("Verifying {$file}");
         $this->line("  into scratch database {$scratch}");
 

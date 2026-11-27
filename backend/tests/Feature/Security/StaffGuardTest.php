@@ -7,6 +7,7 @@ use App\Models\ApplicationStage;
 use App\Models\CaseNote;
 use App\Models\Document;
 use App\Models\Enquiry;
+use App\Models\SiteContent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route as RouteDefinition;
@@ -40,6 +41,8 @@ class StaffGuardTest extends TestCase
     private const PUBLIC_ON_PURPOSE = [
         'POST api/enquiries' => 'the contact form',
         'POST api/auth/login' => 'signing in',
+        'GET api/content' => 'the public site reading its own text',
+        'GET api/media/{file}' => 'the public site showing its uploaded images',
     ];
 
     /* ---------------------------------------------------------------- *
@@ -94,7 +97,7 @@ class StaffGuardTest extends TestCase
         $unguarded = [];
 
         foreach ($this->apiRoutes() as [$method, $uri, $route]) {
-            if (! preg_match('#^api/(students|enquiries|announcements)#', $uri)) {
+            if (! preg_match('#^api/(students|enquiries|announcements|content)#', $uri)) {
                 continue;
             }
             if (array_key_exists("{$method} {$uri}", self::PUBLIC_ON_PURPOSE)) {
@@ -348,6 +351,9 @@ class StaffGuardTest extends TestCase
                 'kind' => 'announcement',
                 'title' => 'Office closed Friday',
                 'body' => 'Back on Saturday.',
+            ])->id,
+            '{version}' => (string) SiteContent::create([
+                'content' => '{"global":{}}',
             ])->id,
         ];
     }

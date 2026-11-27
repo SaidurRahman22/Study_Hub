@@ -36,6 +36,8 @@ export default function Header() {
    * its ink type lands on white above a navy block. */
   const DARK_PAGES = [
     "/about",
+    "/contact",
+    "/ielts",
     "/services",
     "/success-stories",
     "/privacy",
@@ -45,10 +47,12 @@ export default function Header() {
     "/cookies",
     "/data-processing",
   ];
-  const onDark =
-    location === "/" ||
-    DARK_PAGES.includes(location) ||
-    location.startsWith("/destinations");
+  /* Navy by DEFAULT. Every public page now opens on the navy field, and
+   * an allow-list missed any route nobody thought to add: the 404 (any
+   * unknown path) shipped with a white header over a navy hero. Only the
+   * student portal, which has its own light layout, opts out. DARK_PAGES is
+   * kept as the record of which pages were checked. */
+  const onDark = !location.startsWith("/student") || DARK_PAGES.includes(location);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -105,7 +109,7 @@ export default function Header() {
         <div className="lp-frame flex h-20 items-center justify-between gap-6 md:h-24">
           <Link
             href="/"
-            className="group flex items-center gap-3"
+            className="shb-logo-link group flex items-center gap-3"
             aria-label={`${g.siteName}, home`}
           >
             <img

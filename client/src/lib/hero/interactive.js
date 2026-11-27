@@ -3454,7 +3454,7 @@ function buildPinButtons() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = m.dest.label;
-    btn.setAttribute('aria-label', `${m.dest.label} — intakes ${m.dest.intake || 'on request'}`);
+    btn.setAttribute('aria-label', `${m.dest.label}, intakes ${m.dest.intake || 'on request'}`);
     btn.addEventListener('focus', () => { markInput(); setMarkerHot(m, true); });
     btn.addEventListener('blur',  () => { if (input.selected !== m) setMarkerHot(m, false); });
     btn.addEventListener('click', () => { markInput(); selectMarker(m); });

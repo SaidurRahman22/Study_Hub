@@ -1,79 +1,131 @@
 import {
-  ItemCard,
+  ImageField,
+  newId,
+  ObjectListField,
   PageHead,
+  PublishNotice,
   Row,
   SaveBar,
   Section,
   TextAreaField,
   TextField,
 } from 'src/content/fields';
-import { useContentStore } from 'src/content/store';
 
 /* Success stories page editor. Drives content.successPage and
- * content.successStories on the public page ("/success-stories"). */
+ * content.successStories on the public page ("/success-stories"). The
+ * stories and the short testimonials also show on the Home page. */
 
 export default function SuccessPage() {
-  const { content } = useContentStore();
-  const stories = content.successStories ?? [];
-  const testimonials = content.successPage?.testimonials ?? [];
-
   return (
     <>
       <PageHead
         title="Success stories page"
-        subtitle="The page header, the student stories, the short testimonials, and the closing banner."
+        subtitle="The page header, the student stories, the short testimonials, where the students went, and the closing banner."
         previewUrl="/success-stories"
       />
 
-      <Section title="Page header" note="The headings and intro at the top of the page.">
+      <PublishNotice />
+
+      <Section title="Page header" note="The heading and intro at the top of the page.">
         <Row>
           <TextField label="Title" path="successPage.heroTitle" />
-          <TextField label="Highlighted word" path="successPage.heroHighlight" />
+          <TextField
+            label="Highlighted words"
+            path="successPage.heroHighlight"
+            hint="Shown in gold after the title."
+          />
         </Row>
         <TextAreaField label="Subtitle" path="successPage.heroSubtitle" rows={2} />
-        <Row>
-          <TextField label="Section title" path="successPage.sectionTitle" />
-          <TextField label="Section highlight" path="successPage.sectionHighlight" />
-        </Row>
       </Section>
 
       <Section
-        title={`Student stories (${stories.length})`}
-        note="Real students and their quotes. Only publish a story once the student has given permission."
+        title="Student stories"
+        note="One student at a time, with every student listed beside it as tabs. The same stories show in the Students block on the Home page. Only publish a story once the student has given permission."
       >
-        {stories.map((_, i) => (
-          <ItemCard key={i}>
-            <Row>
-              <TextField label="Name" path={`successStories[${i}].name`} />
-              <TextField label="Country" path={`successStories[${i}].country`} />
-            </Row>
-            <Row>
-              <TextField label="University" path={`successStories[${i}].university`} />
-              <TextField label="Program" path={`successStories[${i}].program`} />
-            </Row>
-            <TextAreaField label="Quote" path={`successStories[${i}].quote`} rows={2} />
-          </ItemCard>
-        ))}
+        <TextField label="Title" path="successPage.explorer.title" />
+        <TextAreaField label="Lead" path="successPage.explorer.lead" rows={2} />
+        <ObjectListField
+          label="Stories"
+          path="successStories"
+          noun="story"
+          newItem={() => ({
+            id: newId('story'),
+            name: '',
+            university: '',
+            country: '',
+            program: '',
+            year: '',
+            image: '',
+            quote: '',
+            destinationImage: '',
+          })}
+          titleOf={(s) => [s.name, s.country].filter(Boolean).join(', ')}
+          render={(base) => (
+            <>
+              <Row>
+                <TextField label="Name" path={`${base}.name`} />
+                <TextField
+                  label="Country"
+                  path={`${base}.country`}
+                  hint="Spell it as in the country list (for example Malaysia) so it links to that country's guide."
+                />
+              </Row>
+              <TextField label="University" path={`${base}.university`} />
+              <TextAreaField label="Quote" path={`${base}.quote`} rows={3} />
+              <ImageField
+                label="Student photo (optional)"
+                path={`${base}.image`}
+                ratio="1 / 1"
+                hint="The small round face beside the quote. Only add a photo the office owns and the student has agreed to; without one, the student's initials are shown."
+              />
+            </>
+          )}
+        />
       </Section>
 
-      <Section title="Short testimonials" note="The heading and the shorter quotes under it.">
+      <Section
+        title="Short testimonials"
+        note="Quotes given without a name. On this page they are the wall of quotes; on the Home page they are the quote carousel."
+      >
+        <TextField label="Title on this page" path="successPage.wall.title" />
+        <TextAreaField label="Lead on this page" path="successPage.wall.lead" rows={2} />
         <Row>
-          <TextField label="Title" path="successPage.testimonialTitle" />
-          <TextField label="Highlighted word" path="successPage.testimonialHighlight" />
+          <TextField
+            label="Title on the Home page"
+            path="successPage.testimonialTitle"
+            hint="Shown with the next box as one title over the Home quotes."
+          />
+          <TextField label="Title on the Home page, last words" path="successPage.testimonialHighlight" />
         </Row>
-        {testimonials.map((_, i) => (
-          <ItemCard key={i}>
-            <TextAreaField
-              label="Quote"
-              path={`successPage.testimonials[${i}].quote`}
-              rows={2}
-            />
-            <TextField label="Author" path={`successPage.testimonials[${i}].author`} />
-          </ItemCard>
-        ))}
+        <ObjectListField
+          label="Testimonials"
+          path="successPage.testimonials"
+          noun="testimonial"
+          newItem={() => ({ id: newId('quote'), quote: '', author: '' })}
+          titleOf={(t) => t.author || t.quote.slice(0, 50)}
+          render={(base) => (
+            <>
+              <TextAreaField label="Quote" path={`${base}.quote`} rows={3} />
+              <TextField label="Given by" path={`${base}.author`} hint='For example "IELTS Student".' />
+            </>
+          )}
+        />
       </Section>
 
-      <Section title="Closing call to action" note="The banner near the foot of the page.">
+      <Section
+        title="Where they went"
+        note="The stories grouped by country, near the foot of the page."
+      >
+        <TextField label="Title" path="successPage.went.title" />
+        <TextAreaField
+          label="Lead"
+          path="successPage.went.lead"
+          rows={2}
+          hint='{count} is replaced by the number of destinations. The linked words "compare them all." follow this text.'
+        />
+      </Section>
+
+      <Section title="Closing call to action" note="The gold banner at the foot of the page.">
         <TextField label="Title" path="successPage.ctaTitle" />
         <TextAreaField label="Subtitle" path="successPage.ctaSubtitle" rows={2} />
         <TextField label="Button" path="successPage.ctaButton" />

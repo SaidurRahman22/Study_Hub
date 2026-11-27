@@ -169,7 +169,7 @@ export default function HeroGlobe() {
          * hero's own still frame covers it. */
         setFailure(
           !canRender
-            ? "Your browser could not draw the globe — usually because hardware acceleration is switched off. Everything else on this page works normally."
+            ? "Your browser could not draw the globe, usually because hardware acceleration is switched off. Everything else on this page works normally."
             : null,
         );
 

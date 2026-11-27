@@ -1,3 +1,5 @@
+import siteContent from "../../../../content/site-content.json";
+
 /**
  * The ten study destinations the hero globe flies to.
  *
@@ -24,6 +26,14 @@ export type HeroLandmark =
   | "cathedral"
   | "spire";
 
+/** A country's intake months, from the built-in copy of content.countries
+ *  (the same data the destination pages show), so the two cannot disagree.
+ *  The built-in copy, not the admin-saved one: the globe's config is fixed
+ *  when the scene loads, before the saved content arrives. */
+function intakeOf(slug: string): string {
+  return siteContent.countries.find((c) => c.slug === slug)?.intakes ?? "";
+}
+
 export interface HeroDestination {
   /** ISO 3166-1 alpha-2, shown on the globe pin. */
   code: string;
@@ -43,16 +53,16 @@ export interface HeroDestination {
 }
 
 export const HERO_DESTINATIONS: HeroDestination[] = [
-  { code: "AU", label: "Australia",      city: "Sydney",     lat: -33.8688, lon: 151.2093, landmark: "opera-house", intake: "February and July",          href: "/destinations", order: 1,  enabled: true },
-  { code: "CA", label: "Canada",         city: "Toronto",    lat:  43.6532, lon: -79.3832, landmark: "cn-tower",    intake: "January, May and September", href: "/destinations", order: 2,  enabled: true },
-  { code: "IT", label: "Italy",          city: "Rome",       lat:  41.9028, lon:  12.4964, landmark: "colosseum",   intake: "September and February",     href: "/destinations", order: 3,  enabled: true },
-  { code: "MT", label: "Malta",          city: "Valletta",   lat:  35.8989, lon:  14.5146, landmark: "clock-tower", intake: "October and February",       href: "/destinations", order: 4,  enabled: true },
-  { code: "KR", label: "South Korea",    city: "Seoul",      lat:  37.5665, lon: 126.9780, landmark: "korean-gate", intake: "March and September",        href: "/destinations", order: 5,  enabled: true },
-  { code: "GB", label: "United Kingdom", city: "London",     lat:  51.5072, lon:  -0.1276, landmark: "big-ben",     intake: "January and September",      href: "/destinations", order: 6,  enabled: true },
-  { code: "JP", label: "Japan",          city: "Tokyo",      lat:  35.6762, lon: 139.6503, landmark: "torii",       intake: "April and October",          href: "/destinations", order: 7,  enabled: true },
-  { code: "CY", label: "Cyprus",         city: "Nicosia",    lat:  35.1856, lon:  33.3823, landmark: "dome-tower",  intake: "September and January",      href: "/destinations", order: 8,  enabled: true },
-  { code: "RU", label: "Russia",         city: "Moscow",     lat:  55.7558, lon:  37.6173, landmark: "cathedral",   intake: "September",                  href: "/destinations", order: 9,  enabled: true },
-  { code: "DK", label: "Denmark",        city: "Copenhagen", lat:  55.6761, lon:  12.5683, landmark: "spire",       intake: "August and January",         href: "/destinations", order: 10, enabled: true },
+  { code: "AU", label: "Australia",      city: "Sydney",     lat: -33.8688, lon: 151.2093, landmark: "opera-house", intake: intakeOf("australia"),        href: "/destinations", order: 1,  enabled: true },
+  { code: "CA", label: "Canada",         city: "Toronto",    lat:  43.6532, lon: -79.3832, landmark: "cn-tower",    intake: intakeOf("canada"),           href: "/destinations", order: 2,  enabled: true },
+  { code: "IT", label: "Italy",          city: "Rome",       lat:  41.9028, lon:  12.4964, landmark: "colosseum",   intake: intakeOf("italy"),            href: "/destinations", order: 3,  enabled: true },
+  { code: "MT", label: "Malta",          city: "Valletta",   lat:  35.8989, lon:  14.5146, landmark: "clock-tower", intake: intakeOf("malta"),            href: "/destinations", order: 4,  enabled: true },
+  { code: "KR", label: "South Korea",    city: "Seoul",      lat:  37.5665, lon: 126.9780, landmark: "korean-gate", intake: intakeOf("south-korea"),      href: "/destinations", order: 5,  enabled: true },
+  { code: "GB", label: "United Kingdom", city: "London",     lat:  51.5072, lon:  -0.1276, landmark: "big-ben",     intake: intakeOf("united-kingdom"),   href: "/destinations", order: 6,  enabled: true },
+  { code: "JP", label: "Japan",          city: "Tokyo",      lat:  35.6762, lon: 139.6503, landmark: "torii",       intake: intakeOf("japan"),            href: "/destinations", order: 7,  enabled: true },
+  { code: "CY", label: "Cyprus",         city: "Nicosia",    lat:  35.1856, lon:  33.3823, landmark: "dome-tower",  intake: intakeOf("cyprus"),           href: "/destinations", order: 8,  enabled: true },
+  { code: "RU", label: "Russia",         city: "Moscow",     lat:  55.7558, lon:  37.6173, landmark: "cathedral",   intake: intakeOf("russia"),           href: "/destinations", order: 9,  enabled: true },
+  { code: "DK", label: "Denmark",        city: "Copenhagen", lat:  55.6761, lon:  12.5683, landmark: "spire",       intake: intakeOf("denmark"),          href: "/destinations", order: 10, enabled: true },
 ];
 
 /** Where every arc leaves from. */

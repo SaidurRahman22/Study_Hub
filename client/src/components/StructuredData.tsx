@@ -16,7 +16,7 @@ import { seoFor } from "@/lib/seo";
  * client-side link reads the home page's graph on the IELTS page.
  *
  * It renders nothing itself: structured data is for machines, and the page
- * already says all of this to people — which is the rule that keeps it the
+ * already says all of this to people, which is the rule that keeps it the
  * right side of cloaking. */
 const TAG_ID = "shb-structured-data";
 
@@ -34,7 +34,14 @@ export default function StructuredData() {
       return;
     }
 
-    const blocks: unknown[] = [siteGraph(content.contact ?? {})];
+    const blocks: unknown[] = [siteGraph({
+      ...(content.contact ?? {}),
+      // one set of contact details, edited in Settings
+      phone1: content.global.phone1,
+      phone2: content.global.phone2,
+      email: content.global.email,
+      address: content.global.address,
+    })];
 
     if (clean === "/ielts") blocks.push(ieltsCourse());
 
@@ -42,16 +49,16 @@ export default function StructuredData() {
       blocks.push(
         breadcrumbs([
           { name: "Home", path: "/" },
-          { name: page.title.split(" — ")[0], path: clean },
+          { name: page.title.split(" | ")[0], path: clean },
         ]),
       );
     }
 
     /* The FAQ block is the one most worth having and the easiest to abuse:
-     * it only goes out when the questions are genuinely rendered on this
-     * page, read from the same content the page renders. */
-    const onPageFaq = (content as { faq?: { question?: string; answer?: string }[] }).faq;
-    if (clean === "/" && Array.isArray(onPageFaq)) {
+     * it only goes out on the page that renders the questions (IELTS), read
+     * from the same CMS items IeltsFaq.tsx shows, with the same filter. */
+    const onPageFaq = content.ielts?.faq?.items;
+    if (clean === "/ielts" && Array.isArray(onPageFaq)) {
       const items = onPageFaq
         .filter(f => f?.question && f?.answer)
         .map(f => ({ q: String(f.question), a: String(f.answer) }));

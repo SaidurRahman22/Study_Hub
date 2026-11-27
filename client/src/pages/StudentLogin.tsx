@@ -2,14 +2,23 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Info } from "lucide-react";
 import { useStudent } from "@/contexts/StudentContext";
+import Picture from "@/components/Picture";
 import { asset } from "@/lib/asset";
+import "@/styles/auth.css";
 
 /* ====================================================================== *
  *  SIGN IN                                                               *
  *                                                                        *
- *  Split screen. The navy side carries the gate into Tangail under a     *
- *  flat scrim, so the first thing a student sees is the brand rather     *
- *  than a form. The form side stays white and roomy.                     *
+ *  Restyled 2026-11-27 in the house design: the navy brand panel with    *
+ *  the same lit field the About, Contact and Services heroes stand on    *
+ *  (aurora, survey weave), the headline and the three things the portal  *
+ *  is for, and a white form side.                                        *
+ *                                                                        *
+ *  THE SIGN-IN ITSELF IS UNCHANGED. Same fields, same autocomplete       *
+ *  hints, same call to `signIn(email, password)` from StudentContext,   *
+ *  same redirect and the same error handling. Only the markup around it  *
+ *  and its classes moved. No credentials, hints or "the password is not  *
+ *  checked" notice are printed anywhere on this page.                    *
  * ====================================================================== */
 
 const POINTS = [
@@ -17,6 +26,8 @@ const POINTS = [
   "See which documents are accepted and which are still needed.",
   "Message your counsellor any time.",
 ];
+
+const fade = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 export default function StudentLogin() {
   const [, navigate] = useLocation();
@@ -51,73 +62,80 @@ export default function StudentLogin() {
 
   return (
     <div className="sp">
-      <div className="sp-auth">
-        <section
-          className="sp-auth-pitch"
-          style={
-            {
-              "--sp-auth-photo": `url(${asset("/images/tangail/shamsul-haq-toran.jpg")})`,
-            } as React.CSSProperties
-          }
-        >
-          <div className="sp-rise">
-            <img
-              src={asset("/images/logo-mark.png")}
-              alt=""
-              width={40}
-              height={40}
-            />
-            <span className="sp-auth-rule" style={{ margin: "22px 0 18px" }} />
-            <h1 className="sp-auth-head">Your application, in one place</h1>
-            <ul className="sp-auth-points" style={{ marginTop: 24 }}>
-              {POINTS.map(p => (
-                <li key={p}>
-                  <Check size={16} strokeWidth={2.5} aria-hidden="true" />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className="au">
+        {/* ---- the brand panel ---- */}
+        <section className="au-brand" aria-labelledby="au-title">
+          <span className="ab-aurora" aria-hidden="true" />
+          <span className="ab-weave" aria-hidden="true" />
 
-          <p className="sp-auth-foot">
-            Study Hub BD, GIIT Building, Mymensingh Road, Kumudini College Gate,
-            Tangail
-          </p>
+          <div className="au-brand-in">
+            <Link href="/" className="au-mark au-fade" style={fade(60)}>
+              <img
+                src={asset("/images/logo-mark.png")}
+                alt=""
+                width={40}
+                height={40}
+              />
+              <span>Study Hub BD</span>
+            </Link>
+
+            <div className="au-copy">
+              <p className="au-eyebrow au-fade" style={fade(140)}>
+                <span className="ab-pip" aria-hidden="true" />
+                Student portal
+              </p>
+              <h1 id="au-title" className="au-title au-fade" style={fade(220)}>
+                Your application, <span className="au-gold">in one place</span>
+              </h1>
+              <ul className="au-points">
+                {POINTS.map((p, i) => (
+                  <li key={p} className="au-fade" style={fade(340 + i * 90)}>
+                    <span className="au-tick" aria-hidden="true">
+                      <Check size={14} strokeWidth={3} />
+                    </span>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <figure className="au-photo au-fade" style={fade(620)}>
+              <Picture
+                src={asset("/images/slots/paperwork.jpg")}
+                alt=""
+                width={1400}
+                height={812}
+                decoding="async"
+              />
+            </figure>
+
+            <p className="au-foot au-fade" style={fade(720)}>
+              Study abroad applications, visa files and Speakeasy IELTS, from
+              one team.
+            </p>
+          </div>
         </section>
 
-        <section className="sp-auth-form">
-          <div
-            className="sp-auth-card sp-rise"
-            style={{ "--sp-delay": "80ms" } as React.CSSProperties}
-          >
-            <Link
-              href="/"
-              className="sp-hint"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 7,
-                marginBottom: 26,
-                textDecoration: "none",
-              }}
-            >
+        {/* ---- the form ---- */}
+        <section className="au-form" aria-labelledby="au-signin">
+          <div className="au-card sp-rise" style={{ "--sp-delay": "120ms" } as React.CSSProperties}>
+            <Link href="/" className="au-back">
               <ArrowLeft size={15} aria-hidden="true" />
               Back to the website
             </Link>
 
-            <h2 className="sp-auth-title">Sign in</h2>
-            <p className="sp-sub" style={{ marginBottom: 26 }}>
-              Use the email you gave the office.
-            </p>
+            <h2 id="au-signin" className="au-card-title">
+              Sign in
+            </h2>
+            <p className="au-card-sub">Use the email you gave the office.</p>
 
             <form onSubmit={onSubmit} noValidate>
               {error && (
                 <p
-                  className="sp-err"
+                  className="sp-err au-err"
                   role="alert"
                   tabIndex={-1}
                   ref={errorRef}
-                  style={{ marginBottom: 18 }}
                 >
                   <Info
                     size={15}
@@ -128,7 +146,7 @@ export default function StudentLogin() {
                 </p>
               )}
 
-              <div style={{ marginBottom: 16 }}>
+              <div className="au-field">
                 <label className="sp-label" htmlFor="sp-email">
                   Email
                 </label>
@@ -143,11 +161,11 @@ export default function StudentLogin() {
                 />
               </div>
 
-              <div style={{ marginBottom: 24 }}>
+              <div className="au-field au-field-last">
                 <label className="sp-label" htmlFor="sp-password">
                   Password
                 </label>
-                <div style={{ position: "relative" }}>
+                <div className="au-pass">
                   <input
                     id="sp-password"
                     className="sp-input"
@@ -172,34 +190,28 @@ export default function StudentLogin() {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                className="sp-btn sp-btn-primary"
-                style={{ width: "100%", minHeight: 48 }}
-              >
+              <button type="submit" className="lp-btn au-submit">
                 Sign in
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight size={17} aria-hidden="true" />
               </button>
             </form>
 
             {/* The "the password is not checked" notice that used to sit here
                 is gone. It was rendered unconditionally, so it kept telling
                 the public that authentication was disabled long after
-                DEV_OPEN_LOGIN had been turned off — a false claim, and the
+                DEV_OPEN_LOGIN had been turned off: a false claim, and the
                 worst possible one to make on a sign-in screen. If an open
                 sign-in mode is ever wanted again, gate the notice on the
                 flag the API actually reports (`openLogin` in the login
                 response), never on a hardcoded block. */}
 
-            <p className="sp-hint" style={{ marginTop: 18 }}>
-              Not registered yet?{" "}
-              <Link
-                href="/contact"
-                style={{ color: "var(--sp-ink)", fontWeight: 500 }}
-              >
+            <div className="au-help">
+              <p>Not registered yet?</p>
+              <Link href="/contact" className="au-help-link">
                 Talk to the office
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
-            </p>
+            </div>
           </div>
         </section>
       </div>

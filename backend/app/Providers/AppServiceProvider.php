@@ -86,6 +86,10 @@ class AppServiceProvider extends ServiceProvider
 
         // Everything else, as a backstop against a signed-in token being used
         // to hammer the API. High enough that ordinary use never notices.
+        // The site's text: one read per page load, so generous per address.
+        RateLimiter::for('content', fn (Request $request) => Limit::perMinute(240)
+            ->by($request->ip()));
+
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)
             ->by($request->user()?->id ?: $request->ip()));
     }

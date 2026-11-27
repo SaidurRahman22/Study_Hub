@@ -1,0 +1,97 @@
+/* ====================================================================== *
+ *  SPEAKEASY: the logo                                                   *
+ *  Imported by components/SpeakeasyLogo.tsx, so any page that shows the  *
+ *  logo gets its styles without touching index.css.                      *
+ * ====================================================================== */
+
+.se-mark {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+.se-bar {
+  fill: var(--color-ink, #0f1a2e);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.se-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  line-height: 1;
+}
+.se-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.se-logo-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.se-logo-easy {
+  color: var(--color-golden, #d4af37);
+}
+.se-logo-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.se-logo-sm .se-logo-name {
+  font-size: 1.15rem;
+}
+.se-logo-md .se-logo-name {
+  font-size: 1.6rem;
+}
+.se-logo-lg .se-logo-name {
+  font-size: 2.15rem;
+}
+.se-logo-lg .se-logo-tag {
+  font-size: 0.78rem;
+}
+
+.se-logo-dark .se-logo-name {
+  color: var(--color-ink, #0f1a2e);
+}
+.se-logo-dark .se-logo-tag {
+  color: var(--color-ink-mute, #5e6b7f);
+}
+/* On white the gold "easy" is too light to read as text (it is fine as a
+   fill on the bubble, where it is a shape, not letters). The deeper gold
+   clears 4.5:1 on white. */
+.se-logo-dark .se-logo-easy {
+  color: var(--color-gold-deep, #7d620f);
+}
+.se-logo-light .se-logo-name {
+  color: #fff;
+}
+.se-logo-light .se-logo-tag {
+  color: #a9b4c6;
+}
+
+/* The bars rise in turn, like a level meter catching a voice. Hidden
+   starting state only under no-preference, per the house rule. */
+@media (prefers-reduced-motion: no-preference) {
+  .se-mark-live .se-bar {
+    transform: scaleY(0.15);
+    animation: se-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .se-mark-live .se-bar:nth-of-type(1) {
+    animation-delay: 150ms;
+  }
+  .se-mark-live .se-bar:nth-of-type(2) {
+    animation-delay: 280ms;
+  }
+  .se-mark-live .se-bar:nth-of-type(3) {
+    animation-delay: 410ms;
+  }
+}
+@keyframes se-rise {
+  to {
+    transform: scaleY(1);
+  }
+}

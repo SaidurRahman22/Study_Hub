@@ -1,7 +1,9 @@
 import {
   GapNotice,
-  ItemCard,
+  newId,
+  ObjectListField,
   PageHead,
+  PublishNotice,
   Row,
   SaveBar,
   Section,
@@ -11,66 +13,114 @@ import {
 } from 'src/content/fields';
 import { useContentStore } from 'src/content/store';
 
-/* Services page editor. Drives content.servicesPage and content.services on the
- * public Services page ("/services"). */
+/* Services page editor. Drives content.servicesPage and content.services on
+ * the public Services page ("/services"). The services list is shared: About
+ * and Home group and count the same list. */
 
 export default function ServicesPage() {
   const { content } = useContentStore();
-  const categories = content.servicesPage?.categories ?? [];
   const services = content.services ?? [];
 
   return (
     <>
       <PageHead
         title="Services page"
-        subtitle="The page header, the service categories, the full list of services, and the closing banner."
+        subtitle="The page header, the four areas, how it works, the full list of services, Speakeasy, and the closing banner."
         previewUrl="/services"
       />
+
+      <PublishNotice />
 
       <Section title="Page header" note="The heading and intro at the top of the page.">
         <Row>
           <TextField label="Title" path="servicesPage.heroTitle" />
-          <TextField label="Highlighted word" path="servicesPage.heroHighlight" />
+          <TextField
+            label="Highlighted words"
+            path="servicesPage.heroHighlight"
+            hint="Shown in gold after the title."
+          />
         </Row>
         <TextAreaField label="Subtitle" path="servicesPage.heroSubtitle" rows={2} />
       </Section>
 
-      <Section title="Service categories" note="The grouped categories shown as cards.">
-        {categories.map((_, i) => (
-          <ItemCard key={i}>
-            <TextField label="Title" path={`servicesPage.categories[${i}].title`} />
-            <TextAreaListField
-              label="Items"
-              path={`servicesPage.categories[${i}].items`}
-              hint="One item per line."
-            />
-          </ItemCard>
-        ))}
+      <Section
+        title="Explore by area"
+        note="The block where a visitor picks an area and sees what is in it."
+      >
+        <TextField
+          label="Title"
+          path="servicesPage.explorer.title"
+          hint='Says "Four areas": change the wording if you add or remove an area.'
+        />
+        <TextAreaField label="Lead" path="servicesPage.explorer.lead" rows={2} />
+        <ObjectListField
+          label="Areas"
+          path="servicesPage.categories"
+          noun="area"
+          note="Each area is a tab. Its photo and one-line purpose are picked from words in its title (language, admission or visa, document, work or career); an area matching none of them gets a general photo."
+          newItem={() => ({ id: newId('area'), title: '', items: [] as string[] })}
+          titleOf={(c) => c.title}
+          render={(base) => (
+            <>
+              <TextField label="Title" path={`${base}.title`} />
+              <TextAreaListField label="What is included" path={`${base}.items`} hint="One item per line." />
+            </>
+          )}
+        />
       </Section>
 
       <Section
-        title={`The full list (${services.length} services)`}
-        note="Every service the office offers. This list also appears on the About page."
+        title="How it works"
+        note="The three stages lit as you scroll. The stage names and their text are in the page code."
       >
-        {services.map((_, i) => (
-          <ItemCard key={i}>
-            <TextField label="Title" path={`services[${i}].title`} />
-            <TextAreaField label="Description" path={`services[${i}].description`} rows={2} />
-          </ItemCard>
-        ))}
+        <TextField label="Title" path="servicesPage.howItWorks.title" />
+        <TextAreaField label="Lead" path="servicesPage.howItWorks.lead" rows={2} />
       </Section>
 
-      <Section title="Closing call to action" note="The banner near the foot of the page.">
+      <Section
+        title="Every service"
+        note="The full list. It shows on this page as a filterable grid, on About as the three-stage list, and on Home in the photo tiles and the service count."
+      >
+        <TextField
+          label="Title"
+          path="servicesPage.grid.title"
+          hint="{count} is replaced by the number of services."
+        />
+        <TextAreaField label="Lead" path="servicesPage.grid.lead" rows={2} />
+        <ObjectListField
+          label={`Services (${services.length})`}
+          path="services"
+          noun="service"
+          note="The stage group (Prepare, Apply, Go) and the icon are picked from words in the title, so renaming a service can move it to another group and change its icon. For example a title with IELTS, English or Japanese goes under Prepare; admission, scholarship or SOP under Apply; everything else under Go."
+          newItem={() => ({ id: newId('service'), title: '', description: '' })}
+          titleOf={(s) => s.title}
+          render={(base) => (
+            <>
+              <TextField label="Title" path={`${base}.title`} />
+              <TextAreaField label="Description" path={`${base}.description`} rows={2} />
+            </>
+          )}
+        />
+      </Section>
+
+      <Section
+        title="Speakeasy"
+        note="The navy Speakeasy block. Its figures and the trainer come from the Speakeasy section on the About page editor."
+      >
+        <TextField label="Title" path="servicesPage.speakeasy.title" />
+        <TextAreaField label="Lead" path="servicesPage.speakeasy.lead" rows={3} />
+      </Section>
+
+      <Section title="Closing call to action" note="The gold banner at the foot of the page.">
         <TextField label="Title" path="servicesPage.ctaTitle" />
         <TextAreaField label="Subtitle" path="servicesPage.ctaSubtitle" rows={2} />
         <TextField label="Button" path="servicesPage.ctaButton" />
       </Section>
 
       <GapNotice>
-        Two blocks on the Services page are written in the page code, not here: the{' '}
-        <strong>“one office, the whole journey” steps</strong> and the{' '}
-        <strong>“a look at the work” photo strip</strong>. See{' '}
-        <code>Docs/ADMIN-CONTENT-MAP.md §4B</code>.
+        Still in the page code: the three photographs in the header, the photo and one-line
+        purpose of each area, and the names and text of the three stages in &ldquo;How it
+        works&rdquo;.
       </GapNotice>
 
       <SaveBar />

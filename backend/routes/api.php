@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Api\AnnouncementController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\EnquiryController;
+use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\StudentController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +17,12 @@ Route::post('/enquiries', [EnquiryController::class, 'store'])
     ->middleware('throttle:enquiries');
 Route::post('/auth/login', [AuthController::class, 'login'])
     ->middleware('throttle:login');
+// The website's text. Every visitor's page load reads it once.
+Route::get('/content', [ContentController::class, 'show'])
+    ->middleware('throttle:content');
+// The website's uploaded images (team photos, logos), cached for a year.
+Route::get('/media/{file}', [MediaController::class, 'show'])
+    ->middleware('throttle:content');
 
 /* ---- signed in (student or staff) ---- */
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
@@ -65,6 +73,12 @@ Route::middleware(['auth:sanctum', 'staff', 'throttle:api'])->group(function () 
     Route::get('/announcements', [AnnouncementController::class, 'index']);
     Route::post('/announcements', [AnnouncementController::class, 'store']);
     Route::delete('/announcements/{announcement}', [AnnouncementController::class, 'destroy']);
+
+    // The website's text, saved from the admin. Every save is a version.
+    Route::put('/content', [ContentController::class, 'update']);
+    Route::get('/content/versions', [ContentController::class, 'versions']);
+    Route::post('/content/versions/{version}/restore', [ContentController::class, 'restore']);
+    Route::post('/content/images', [MediaController::class, 'store']);
 
     Route::post('/students/{student}/case-notes', [StudentController::class, 'addCaseNote']);
     Route::patch('/students/{student}/case-notes/{note}', [StudentController::class, 'updateCaseNote']);

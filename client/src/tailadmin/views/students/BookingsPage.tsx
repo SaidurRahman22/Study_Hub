@@ -129,7 +129,7 @@ export default function BookingsPage() {
           can act on it. */}
       <Caveat>
         Not connected yet. Bookings typed here are not saved and disappear when the
-        page is refreshed — take consultation times through the contact form or
+        page is refreshed. Take consultation times through the contact form or
         WhatsApp until this screen is finished.
       </Caveat>
 

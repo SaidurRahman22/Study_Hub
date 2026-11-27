@@ -208,9 +208,11 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
-    /* Reserve the scrollbar's width at all times, so the centred frame is
-     * not pushed 20px off true the moment the page becomes scrollable. */
-    scrollbar-gutter: stable both-edges;
+    /* Reserve the scrollbar's width at all times, so the frame does not
+     * jump the moment a page becomes scrollable. One edge only: with
+     * "both-edges", Windows' classic scrollbars left an empty white strip
+     * down the LEFT side of every dark section. */
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-background text-foreground;
@@ -588,7 +590,7 @@ a.lp-panel:hover h3,
 .lp-field-gold .lp-btn:hover {
   background: #1b2b47;
 }
-.lp-field-gold /* A row of actions, stacked on a narrow phone.
+/* A row of actions, stacked on a narrow phone.
  *
  * Wrapped, two buttons take their natural widths and land one above the
  * other at different lengths — "Enroll Now" short, "See the programme"
@@ -608,7 +610,15 @@ a.lp-panel:hover h3,
   }
 }
 
-.lp-btn-quiet {
+/* FIXED 2026-11-27. Commit 97e8b34 pasted the .lp-btn-row block (and its
+   comment) into the MIDDLE of the selector `.lp-field-gold .lp-btn-quiet`.
+   The result parsed as two different rules: `.lp-field-gold .lp-btn-row`
+   (so button rows had no gap or wrapping anywhere except on a gold band,
+   and every pair of buttons on the site sat touching) and a bare
+   `.lp-btn-quiet` (so the gold band's tinted quiet button leaked onto every
+   page). Both selectors are restored to what they were. When adding a
+   block, add it BETWEEN rules, never inside a selector. */
+.lp-field-gold .lp-btn-quiet {
   background: color-mix(in srgb, var(--color-ink) 12%, transparent);
   color: var(--color-ink);
 }
@@ -699,34 +709,82 @@ a.lp-panel:hover h3,
   outline-color: var(--color-golden);
 }
 
-/* --- buttons: one shape, flat fill ------------------------------------ */
+/* --- buttons ----------------------------------------------------------
+ *
+ * Redesigned 2026-11-27 after "everywhere these two buttons are
+ * overlapped". The overlap itself was the broken .lp-btn-row selector
+ * above; this pass makes every button behave the same way on every page:
+ *
+ *   rest    a 48px target, 12px radius, semibold display type
+ *   hover   lifts 2px onto a soft shadow in its own colour; a trailing
+ *           arrow slides forward; the primary gets one sweep of light
+ *   press   settles back down and shrinks 2%, so a tap is felt
+ *   focus   a gold ring with a gap, visible on navy, white and gold
+ *
+ * Motion lives in `transform` on the button and on its arrow only, so it
+ * never reflows a row, and all of it is dropped under reduced motion. */
 .lp-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55em;
-  border-radius: 10px;
-  padding: 0.78rem 1.4rem;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.8rem 1.45rem;
   font-family: var(--font-display);
   font-size: var(--text-body);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
-  min-height: 46px;
+  min-height: 48px;
   text-decoration: none;
+  cursor: pointer;
   background: var(--color-golden);
   color: var(--color-ink);
   transition:
-    transform var(--dur-press) var(--ease-out),
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out),
     background-color var(--dur-hover) ease,
     color var(--dur-hover) ease;
 }
-.lp-btn:hover {
-  background: #c09c22;
-  box-shadow: 0 12px 26px -14px rgba(201, 162, 39, 0.85); /* taste-skill-ignore: :hover feedback on the one action, never at rest, tinted in its own hue */
+/* the trailing arrow (an icon that is the last child and not the only one) */
+.lp-btn > svg:last-child:not(:first-child) {
+  transition: transform 260ms var(--ease-out);
 }
+.lp-btn:hover {
+  background: #c9a52f;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px rgba(201, 162, 39, 0.9); /* taste-skill-ignore: :hover feedback on the action, never at rest, tinted in its own hue */
+}
+.lp-btn:hover > svg:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+/* press only moves the button: dropping the shadow here would also drop the
+   inset edge that draws the outlined variants, so they would flash flat */
 .lp-btn:active {
-  transform: scale(0.98);
+  transform: translateY(0) scale(0.98);
+}
+.lp-btn:focus-visible {
+  outline: 2px solid var(--color-golden);
+  outline-offset: 3px;
+}
+/* one sweep of light across the primary on hover */
+.lp-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
 }
 .lp-btn.hidden {
   display: none;
@@ -737,12 +795,22 @@ a.lp-panel:hover h3,
   }
 }
 
+/* the secondary, on a light ground: drawn, not filled, so it is clearly a
+   control and clearly second to the gold beside it */
 .lp-btn-quiet {
-  background: var(--color-ground-2);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-ink) 28%, transparent);
   color: var(--color-ink);
 }
 .lp-btn-quiet:hover {
-  background: var(--color-ground-3);
+  background: var(--color-ground-2);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--color-ink) 55%, transparent),
+    0 12px 24px -16px rgba(15, 26, 46, 0.45);
+}
+.lp-btn-quiet::after,
+.lp-btn-ink::after {
+  display: none;
 }
 
 .lp-btn-ink {
@@ -751,6 +819,24 @@ a.lp-panel:hover h3,
 }
 .lp-btn-ink:hover {
   background: #1b2b47;
+  box-shadow: 0 14px 28px -14px rgba(15, 26, 46, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-btn:hover::after {
+    transform: translateX(120%);
+    transition: transform 700ms var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn,
+  .lp-btn > svg {
+    transition: none;
+  }
+  .lp-btn:hover,
+  .lp-btn:hover > svg:last-child:not(:first-child) {
+    transform: none;
+  }
 }
 
 /* --- links ------------------------------------------------------------ */
@@ -910,16 +996,25 @@ a.lp-panel:hover h3,
   place-items: center;
   padding: clamp(0.75rem, 3vw, 2rem);
   background: color-mix(in srgb, var(--color-ink) 72%, transparent);
-  overflow-y: auto;
 }
 
+/* The PANEL scrolls, never the backdrop. A panel centred inside a
+   scrolling backdrop is cut off once a failed send makes it taller than
+   the screen, with the buttons out of reach. */
 .cd-panel {
+  --cd-pad: clamp(1.25rem, 4vw, 2.5rem);
   position: relative;
   width: min(42rem, 100%);
+  max-height: calc(100dvh - 2 * clamp(0.75rem, 3vw, 2rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
   background: var(--color-ground);
   color: var(--color-ink);
   border-radius: 16px;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: var(--cd-pad);
+  padding-bottom: 0;
   box-shadow: 0 32px 80px -32px rgb(15 26 46 / 65%); /* taste-skill-ignore: a dialog genuinely floats above the page */
 }
 
@@ -949,6 +1044,18 @@ a.lp-panel:hover h3,
   letter-spacing: -0.022em;
   line-height: 1.15;
   padding-right: 3rem;
+}
+/* "About: Basic to IELTS": the service the visitor pressed, carried in */
+.cd-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-golden) 18%, transparent);
+  color: var(--color-ink);
+  font-size: var(--text-small);
 }
 
 .cd-form {
@@ -1019,12 +1126,21 @@ textarea.cd-input {
 }
 
 .cd-summary {
-  margin-top: 1.25rem;
-  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.6rem 0.85rem;
   border-radius: 10px;
   background: #fdf3f2;
   color: #91201a;
   font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.cd-summary > svg {
+  flex: none;
+  margin-top: 0.15rem;
 }
 .cd-summary:focus-visible {
   outline: 2px solid #91201a;
@@ -1045,18 +1161,41 @@ textarea.cd-input {
   }
 }
 
+/* The send buttons stay pinned to the bottom of the panel while the form
+   scrolls under them, so they are never off-screen. */
 .cd-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.25rem;
+  margin: 0.5rem calc(-1 * var(--cd-pad)) 0;
+  padding: 0.85rem var(--cd-pad) 1rem;
+  background: var(--color-ground);
+  box-shadow: 0 -1px 0 var(--color-ground-3);
+}
+/* On a phone two stacked buttons pinned would cover a sixth of the screen:
+   there they sit at the end of the form, which the panel scrolls to. */
+@media (max-width: 29.99rem) {
+  .cd-actions {
+    position: static;
+    box-shadow: none;
+    padding-top: 0.5rem;
+  }
 }
 .cd-actions .lp-btn {
   flex: 1 1 14rem;
 }
 
 .cd-note {
-  margin-top: 1rem;
+  margin-top: 0.25rem;
+  padding-bottom: var(--cd-pad);
+}
+
+/* the panel has no bottom padding (the pinned actions own it) */
+.cd-done {
+  padding-bottom: var(--cd-pad);
 }
 
 .cd-done-mark {
@@ -1466,10 +1605,22 @@ textarea.cd-input {
 }
 
 /* --- print ------------------------------------------------------------ */
+/* Phone tap targets: footer and utility links were 23px tall. */
+@media (max-width: 39.99rem) {
+  footer a.lp-link,
+  .lp-utility a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 @media print {
   .lp-cookie,
   .lp-toc,
-  .lp-progress {
+  .lp-progress,
+  header,
+  .shb-fab {
     display: none !important;
   }
   .lp-field-ink {
@@ -2209,11 +2360,74 @@ select.ct-input {
   bottom: calc(var(--fab-gap) + env(safe-area-inset-bottom, 0px));
   transition:
     bottom 320ms var(--ease-out),
-    transform 200ms var(--ease-out);
+    transform 320ms var(--ease-out),
+    opacity 240ms ease,
+    box-shadow 240ms ease;
+}
+
+/* Out of the way while reading, back the moment it might be wanted.
+   It slides off while the page scrolls DOWN (when it sat over whatever
+   card or button was passing under it) and returns on any scroll up, at
+   the top of the page, or once the reader stops. It also steps aside when
+   the footer is on screen, where the same contacts are already printed.
+   WhatsAppButton.tsx sets data-tucked; nothing is hidden without script. */
+.shb-fab[data-tucked="true"] {
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The label that unfolds beside the icon on a desktop pointer. On a phone
+   it stays an icon: there is no hover, and the label would sit over text. */
+.shb-fab-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition:
+    max-width 360ms var(--ease-out),
+    opacity 240ms ease,
+    margin 360ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .shb-fab:hover .shb-fab-label,
+  .shb-fab:focus-visible .shb-fab-label {
+    max-width: 12rem;
+    opacity: 1;
+    margin-right: 0.35rem;
+  }
+}
+.shb-fab:hover {
+  box-shadow: 0 16px 34px -14px rgba(15, 26, 46, 0.55);
+}
+.shb-fab:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 html[data-cookie-notice="open"] .shb-fab {
   bottom: calc(var(--cookie-clearance) + env(safe-area-inset-bottom, 0px));
+}
+/* On a phone the notice is taller than any fixed clearance, and the button
+   stacked above it landed on the hero text. While the notice is open on a
+   phone, the button simply waits: there is one decision on screen at a time. */
+@media (max-width: 39.99rem) {
+  html[data-cookie-notice="open"] .shb-fab {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .shb-fab {
+    height: 46px !important;
+    min-width: 46px !important;
+    padding-inline: 11px !important;
+  }
+  .shb-fab svg {
+    width: 23px;
+    height: 23px;
+  }
 }
 
 @media (min-width: 40rem) {
@@ -2253,7 +2467,8 @@ html[data-cookie-notice="open"] .shb-fab {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shb-fab { transition: none; }
+  .shb-fab,
+  .shb-fab-label { transition: none; }
 }
 
 /* The foot of the mobile hero's globe band.
@@ -2344,4 +2559,548 @@ html[data-cookie-notice="open"] .shb-fab {
 .lp-on-dark #mobile-nav .text-ink:hover,
 .lp-on-dark #mobile-nav a:hover {
   color: var(--color-gold-deep);
+}
+
+/* ====================================================================== *
+ *  THE ABOUT OPENING                                                     *
+ *                                                                        *
+ *  A navy field holding a headline that prints itself a word at a time,  *
+ *  and two rails of destination photographs running in opposite          *
+ *  directions beside it. See client/src/components/AboutHero.tsx for     *
+ *  why the subject of this hero is the work and the destinations rather  *
+ *  than the district.                                                    *
+ *                                                                        *
+ *  EVERY HIDDEN STARTING STATE IS INSIDE `no-preference`, the same rule  *
+ *  the rest of this file follows: someone who asked for reduced motion   *
+ *  is served the finished hero, not one that has to un-hide itself. The  *
+ *  rails simply stand still and read as a static column of cards.        *
+ * ====================================================================== */
+
+.ab-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ab-hero-grid {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+}
+@media (min-width: 64rem) {
+  /* A column, not a centred row: the copy and the rails take the room they
+     need and the figures strip sits on the floor underneath them. Left as
+     `align-items: center` the strip became a fourth sibling ALONGSIDE the
+     grid rather than below it. */
+  /* 9rem, not 7: the thing above this section is the utility bar AND the
+     header, which measure ~141px together. Subtracting 7rem left the hero
+     19px taller than the space it had, so the figures strip was clipped by
+     the fold on a 900px-tall window. */
+  .ab-hero {
+    min-height: min(42rem, calc(100svh - 9rem));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ab-hero-grid {
+    width: 100%;
+    flex: 1 1 auto;
+    align-content: center;
+  }
+  .ab-strip {
+    flex: none;
+  }
+}
+
+/* --- the field it sits on --------------------------------------------- */
+
+/* Two soft lights, one gold and one blue, so the navy is a lit room and
+   not a flat swatch. They are painted at low opacity and moved by
+   transform alone, so nothing here reflows. */
+.ab-aurora {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      38rem 26rem at 72% 18%,
+      color-mix(in srgb, var(--color-golden) 26%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 30rem at 12% 88%,
+      rgba(64, 116, 196, 0.3),
+      transparent 72%
+    );
+  opacity: 0.5;
+  transform: translate3d(
+    calc(var(--ab-tx, 0) * -14px),
+    calc(var(--ab-ty, 0) * -14px),
+    0
+  );
+}
+
+/* A survey grid, barely there. It gives the flat navy a sense of plane
+   behind the cards, and it is masked out at the edges so it never meets a
+   border. */
+.ab-weave {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 5.5rem 5.5rem;
+  /* prettier-ignore */
+  -webkit-mask-image: radial-gradient(70% 60% at 30% 40%, #000, transparent 75%); /* taste-skill-ignore: a mask, not a fill */
+  /* prettier-ignore */
+  mask-image: radial-gradient(70% 60% at 30% 40%, #000, transparent 75%); /* taste-skill-ignore: a mask, not a fill */
+}
+
+/* The arch, as three concentric strokes. The site's whole motif is a gate
+   you walk through; drawn in gold line at a fifth opacity it sits under
+   the headline without competing with it for attention. */
+.ab-arc {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -14%;
+  width: min(60rem, 120%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.2;
+}
+.ab-arc path {
+  stroke: var(--color-golden);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+@media (min-width: 64rem) {
+  /* Pushed down and across so its crown clears the lead paragraph. Drawn
+     through the copy it was a line crossing a sentence, which is just
+     noise; sitting under the block it is a horizon the text stands on. */
+  .ab-arc {
+    left: 30%;
+    bottom: -34%;
+    width: 46rem;
+    opacity: 0.16;
+  }
+}
+
+/* --- the copy ---------------------------------------------------------- */
+
+.ab-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ab-pip {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-golden);
+  flex: none;
+}
+
+.ab-title {
+  max-width: 15ch;
+}
+
+/* The clip box for one word. The padding and negative margin pair makes
+   the box taller than the line so descenders are not sheared off, and
+   bottom alignment keeps the baseline where the line box expects it. */
+.ab-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.ab-w-i {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* --- the figures strip ------------------------------------------------- */
+
+/* The floor of the hero, not a line inside the copy. Three cells across
+   the full frame, divided by hairlines, each number set at display size
+   over its label.
+
+   It began as a wrapping sentence under the buttons, where the third item
+   dropped onto a line of its own and the numbers were the same size as the
+   words beside them. A figure only reads as a figure when it is set as
+   one, and a strip across the foot of the field gives the hero a bottom
+   edge instead of trailing off into the next section. */
+.ab-strip {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+/* Three cells side by side need about 100px each on a 390px phone, and
+   "Services, counselling to visa" in 100px is five lines of wreckage. So
+   the narrow layout is not the wide one squeezed: it is three rows, each
+   reading as `12  Services, counselling to visa` on one line, divided by a
+   horizontal hairline instead of a vertical one. */
+.ab-strip-row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) {
+  .ab-strip-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* dt first in the markup, because that is the order a <dl> requires, and
+   the value lifted above it here, because that is the order it is read in.
+   `order` rather than column-reverse so the pair cannot get separated if a
+   fourth cell is ever added. */
+.ab-stat {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.7rem 0;
+}
+@media (min-width: 40rem) {
+  .ab-stat {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: clamp(0.9rem, 2vw, 1.35rem) 0;
+  }
+}
+.ab-stat dd {
+  order: -1;
+  margin: 0;
+  flex: none;
+  /* Wide enough for the longest value ("One"), so the three labels beside
+     them line up instead of stepping in and out by a character. */
+  min-width: 3.4ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+@media (min-width: 40rem) {
+  .ab-stat dd {
+    min-width: 0;
+    font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  }
+}
+.ab-stat dt {
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: #a9b4c6;
+  text-wrap: balance;
+}
+/* A hairline between cells, drawn on the cell rather than as a border on
+   the row, so it stops at the padding and never runs into the frame's
+   outer gutter. */
+/* The divider is drawn on the cell, not as a border on the row, so it
+   stops at the cell's padding and never runs out into the frame's gutter.
+   It is horizontal while the cells are stacked and vertical once they sit
+   side by side. */
+.ab-stat + .ab-stat {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 40rem) {
+  .ab-stat + .ab-stat {
+    border-top: 0;
+    padding-left: clamp(0.9rem, 2.4vw, 2rem);
+    margin-left: clamp(0.9rem, 2.4vw, 2rem);
+  }
+  .ab-stat + .ab-stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: clamp(0.9rem, 2vw, 1.35rem);
+    bottom: clamp(0.9rem, 2vw, 1.35rem);
+    width: 1px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  /* The gold tick that ties the strip back to the headline above it. In the
+     stacked layout the number sits beside its label, so there is no line
+     for a tick to sit on and it is left off. */
+  .ab-stat dd::before {
+    content: "";
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--color-golden);
+    margin-bottom: 0.7rem;
+  }
+}
+
+/* --- the destination rails --------------------------------------------- */
+
+/* Two rows on a phone, two columns from the lg breakpoint. Same markup
+   either way: the track's flex direction and its keyframes are what
+   change, so neither layout costs a second copy of ten photographs. */
+.ab-rails {
+  display: grid;
+  gap: 0.75rem;
+  transform: translate3d(
+    calc(var(--ab-tx, 0) * 10px),
+    calc(var(--ab-ty, 0) * 10px),
+    0
+  );
+}
+@media (min-width: 64rem) {
+  /* Capped and pushed to the outside edge. Left to fill half the page each
+     card came out ~290px wide, so barely one and a half of them fitted in
+     the rail and the thing read as two large photographs rather than
+     something travelling. Narrower columns put two and a bit in view, which
+     is what makes the movement legible. */
+  .ab-rails {
+    grid-template-columns: 1fr 1fr;
+    max-width: 30rem;
+    margin-inline-start: auto;
+  }
+}
+
+.ab-rail {
+  overflow: hidden;
+  /* prettier-ignore */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); /* taste-skill-ignore: a mask, not a fill */
+  /* prettier-ignore */
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); /* taste-skill-ignore: a mask, not a fill */
+}
+@media (min-width: 64rem) {
+  .ab-rail {
+    height: min(26rem, 48svh);
+    /* prettier-ignore */
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); /* taste-skill-ignore: a mask, not a fill */
+    /* prettier-ignore */
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); /* taste-skill-ignore: a mask, not a fill */
+  }
+  /* The second rail starts part-way down so the two are never level with
+     each other; two rails in lockstep read as one block with a seam. */
+  .ab-rail:nth-child(2) {
+    margin-top: 2.75rem;
+  }
+}
+
+.ab-rail-track {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  width: max-content;
+}
+@media (min-width: 64rem) {
+  .ab-rail-track {
+    flex-direction: column;
+    width: auto;
+  }
+}
+
+/* Hover or keyboard focus stops the rail. A moving link is a link you
+   cannot click, and someone tabbing into a card has to be able to read
+   where they have landed. */
+.ab-rail-track:hover,
+.ab-rail-track:focus-within {
+  animation-play-state: paused;
+}
+
+.ab-card {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 9.5rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+@media (min-width: 64rem) {
+  .ab-card {
+    width: auto;
+  }
+}
+/* The card holds a <picture> (an AVIF source with the JPEG under it), so
+   the image is a grandchild. A `> img` selector silently stops matching
+   here, which is the same trap the .lp-media frames hit. */
+.ab-card picture {
+  display: contents;
+}
+.ab-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--ease-out);
+}
+a.ab-card:hover,
+a.ab-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+a.ab-card:hover img,
+a.ab-card:focus-visible img {
+  transform: scale(1.07);
+}
+
+.ab-card-tag {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.6rem 0.7rem 0.6rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-family: var(--font-display);
+  color: #fff;
+  background: linear-gradient(transparent, rgba(8, 14, 26, 0.86));
+}
+
+/* --- motion ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ab-w-i {
+    transform: translate3d(0, 115%, 0);
+    animation: ab-rise 900ms var(--ease-expo) forwards;
+  }
+
+  .ab-eyebrow,
+  .ab-fade {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    animation: ab-fade-up 760ms var(--ease-expo) forwards;
+  }
+
+  .ab-pip {
+    animation: ab-pulse 2.6s var(--ease-soft) infinite;
+  }
+
+  .ab-aurora {
+    animation: ab-breathe 18s var(--ease-soft) infinite alternate;
+  }
+
+  /* Each track holds the list twice, so travelling exactly half its
+     length lands on an identical frame and the loop has no seam. */
+  .ab-rail-track {
+    animation: ab-run-x var(--ab-run, 50s) linear infinite;
+  }
+  .ab-rail-track[data-dir="rev"] {
+    animation-direction: reverse;
+  }
+
+  .ab-arc path {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: ab-draw 2400ms var(--ease-expo) forwards;
+  }
+  .ab-arc path:nth-child(2) {
+    animation-delay: 160ms;
+  }
+  .ab-arc path:nth-child(3) {
+    animation-delay: 320ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .ab-rail-track {
+    animation-name: ab-run-y;
+  }
+}
+
+@keyframes ab-rise {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes ab-fade-up {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes ab-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-golden) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 0.45rem transparent;
+  }
+}
+@keyframes ab-breathe {
+  from {
+    opacity: 0.38;
+  }
+  to {
+    opacity: 0.62;
+  }
+}
+@keyframes ab-run-x {
+  to {
+    transform: translate3d(calc(-50% - 0.375rem), 0, 0);
+  }
+}
+@keyframes ab-run-y {
+  to {
+    transform: translate3d(0, calc(-50% - 0.375rem), 0);
+  }
+}
+@keyframes ab-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ===================================================================== *
+ *  Tap areas on touch screens (QA 2026-11-27)                             *
+ *                                                                         *
+ *  Text links are 24-28px tall; a finger needs ~44px. Growing the link    *
+ *  itself would push the utility bar, footer lists and contact cells      *
+ *  apart, so the link instead gets an invisible ::before that reaches     *
+ *  10px above and below it. Layout unchanged; only the hit area grows.    *
+ *  (::after is the gold underline, so ::before is the free one.)          *
+ *  No margins here on purpose: unlayered CSS beats Tailwind's mt-*.       *
+ * ===================================================================== */
+@media (pointer: coarse) {
+  .lp-link::before,
+  .shb-logo-link::before {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+  .shb-logo-link {
+    position: relative;
+  }
+  /* a standalone link with the next section right below it, which covered
+     an invisible tap area: give the link itself a 44px height */
+  .sv-more {
+    min-height: 44px;
+  }
+  /* the footer's "Photograph credits" opener: a full-height row */
+  details > summary.lp-small {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Long headings ran to three lines on 375px phones: a touch smaller there,
+ * and balanced so the last line is never a single word. */
+@media (max-width: 25rem) {
+  :root {
+    --text-head: 1.5rem;
+    --text-display: 1.95rem;
+  }
+}
+.lp-head,
+.lp-display {
+  text-wrap: balance;
 }

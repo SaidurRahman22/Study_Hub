@@ -134,6 +134,13 @@ const SidebarContent: MenuItem[] = [
         isPro: false,
       },
       {
+        name: 'Countries',
+        icon: 'solar:flag-linear',
+        id: uniqueId(),
+        url: '/pages/countries',
+        isPro: false,
+      },
+      {
         name: 'Success stories',
         icon: 'solar:star-linear',
         id: uniqueId(),

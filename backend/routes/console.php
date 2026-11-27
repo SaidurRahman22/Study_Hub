@@ -44,3 +44,14 @@ Schedule::call(function () {
         Log::error('Backup verify: the newest backup did NOT restore.', ['file' => $newest]);
     }
 })->weeklyOn(1, '03:30')->name('backup-verify');
+
+/* Queued email, worked off once a minute instead of by an always-on worker.
+ * The site sends a handful of emails a day; a resident `queue:work` held
+ * ~63 MB of RAM around the clock and polled the database every 3 seconds
+ * for them. This starts from the scheduler's own minute tick, sends what
+ * is waiting, and exits (--stop-when-empty), so an idle site costs nothing.
+ * An email now leaves within about a minute of being queued. */
+Schedule::command('queue:work --stop-when-empty --tries=3 --max-time=50')
+    ->everyMinute()
+    ->withoutOverlapping(5)
+    ->runInBackground();

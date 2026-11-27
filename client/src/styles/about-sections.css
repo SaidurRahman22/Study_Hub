@@ -1,0 +1,1414 @@
+/* ====================================================================== *
+ *  ABOUT: Speakeasy, Meet our team, Our partners                         *
+ *                                                                        *
+ *  Imported by the three components in components/about/. Kept out of   *
+ *  index.css so the page's own system stays readable; it uses only that  *
+ *  system's tokens (--color-*, --ease-*, --dur-*, --font-*).             *
+ *                                                                        *
+ *  THE HOUSE RULE, enforced here the same way as everywhere else: every  *
+ *  hidden starting state is keyed on [data-armed="true"] (set from a     *
+ *  layout effect, so only when the script runs and IntersectionObserver  *
+ *  exists) AND sits inside prefers-reduced-motion: no-preference. A      *
+ *  reader who asked for less motion, or whose script failed, gets the    *
+ *  finished section. Never an invisible one.                             *
+ * ====================================================================== */
+
+/* --- shared: the arch frame ------------------------------------------- */
+
+/* The site's gate. A 4:5 portrait whose top is a full semicircle: the
+   horizontal radius is half the width, the vertical radius 40% of the
+   height, which on a 4:5 box is the same length, so the curve is a true
+   circle rather than an egg. */
+.ab-arch-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+}
+.ab-arch-frame picture {
+  display: contents;
+}
+.ab-arch-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 50% 50% 16px 16px / 40% 40% 16px 16px;
+  background: var(--color-ground-3);
+  transition:
+    transform 900ms var(--ease-out),
+    filter 600ms var(--ease-out),
+    clip-path 1100ms var(--ease-expo);
+}
+
+/* the gold line traced around the arch, a hair outside it */
+.ab-arch-line {
+  position: absolute;
+  inset: -9px;
+  width: calc(100% + 18px);
+  height: calc(100% + 18px);
+  overflow: visible;
+  pointer-events: none;
+}
+/* NO vector-effect: non-scaling-stroke here, although it looks like the
+   obvious choice for a stretched SVG. Chrome then measures dashes in screen
+   pixels and ignores pathLength, so the "dash 1, gap 1" that draws the line
+   became a 1px dotted line: solid-looking on the straight sides, almost
+   invisible on the curve. The frame is 4:5 drawn into a 4:5 viewBox, so the
+   scaling is near-uniform and a viewBox-unit width stays even all round. */
+.ab-arch-line path {
+  fill: none;
+  stroke: var(--color-golden);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1600ms var(--ease-expo) 250ms;
+}
+
+/* --- shared: a staggered entrance for a block's children --------------- */
+
+.ab-stagger > * {
+  transition:
+    opacity var(--dur-reveal) var(--ease-expo),
+    transform var(--dur-reveal) var(--ease-expo);
+}
+.ab-stagger > :nth-child(2) { transition-delay: 70ms; }
+.ab-stagger > :nth-child(3) { transition-delay: 140ms; }
+.ab-stagger > :nth-child(4) { transition-delay: 210ms; }
+.ab-stagger > :nth-child(5) { transition-delay: 280ms; }
+.ab-stagger > :nth-child(6) { transition-delay: 350ms; }
+.ab-stagger > :nth-child(7) { transition-delay: 420ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-armed="true"]:not([data-in="true"]) .ab-stagger > *,
+  .ab-stagger[data-armed="true"]:not([data-in="true"]) > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  /* The portrait opens upward from its sill. */
+  [data-armed="true"]:not([data-in="true"]) .ab-arch-frame img {
+    clip-path: inset(100% 0 0 0 round 0);
+  }
+  [data-armed="true"]:not([data-in="true"]) .ab-arch-line path {
+    stroke-dashoffset: 1;
+  }
+  /* The logo's bars wait for the block to arrive instead of rising while
+     it is still a screen and a half below the fold. */
+  [data-armed="true"]:not([data-in="true"]) .se-bar {
+    animation-play-state: paused;
+  }
+}
+
+/* --- shared: tilt + glare ---------------------------------------------- */
+
+.se-trainer,
+.tm-card {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-out), box-shadow 400ms var(--ease-out);
+  will-change: transform;
+}
+.se-trainer::after,
+.tm-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    26rem circle at var(--glare-x, 50%) var(--glare-y, 30%),
+    rgba(255, 255, 255, 0.1),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.se-trainer[data-tilting="true"]::after,
+.tm-card[data-tilting="true"]::after {
+  opacity: 1;
+}
+/* while tracking the pointer, the easing lives in JS; a CSS transition on
+   top would make the card lag a step behind the hand */
+.se-trainer[data-tilting="true"],
+.tm-card[data-tilting="true"] {
+  transition: box-shadow 400ms var(--ease-out);
+}
+
+/* ====================================================================== *
+ *  SPEAKEASY                                                             *
+ * ====================================================================== */
+
+.se-sec {
+  position: relative;
+  overflow: hidden;
+}
+/* one soft gold light behind the logo, so the white section has a source */
+.se-sec::before {
+  content: "";
+  position: absolute;
+  top: -12rem;
+  left: -10rem;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-golden) 14%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+.se-sec > .lp-frame {
+  position: relative;
+}
+
+.se-sub {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* the course, as figures */
+.se-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-inline: 0;
+  margin-bottom: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+.se-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1rem 0 0;
+}
+.se-fact + .se-fact {
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-hairline);
+}
+.se-fact dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+.se-fact dt {
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: var(--color-ink-mute);
+}
+@media (max-width: 39.99rem) {
+  .se-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .se-fact:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .se-fact:nth-child(n + 3) {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-hairline);
+  }
+}
+
+/* the four-skills tabs */
+.se-skills {
+  margin-top: 0.9rem;
+}
+.se-tablist {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--color-hairline);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.se-tablist::-webkit-scrollbar {
+  display: none;
+}
+/* On a phone the four tabs are a 2 x 2 grid, all in view. As a scrolling
+   row the fourth ("Speaking") sat 2px inside the edge with nothing to say
+   the row moved. The sliding underline belongs to the row layout, so in the
+   grid the selected tab is filled instead. */
+@media (max-width: 39.99rem) {
+  .se-tablist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    border-bottom: 0;
+    overflow: visible;
+  }
+  .se-tab {
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    text-align: center;
+  }
+  /* .se-tablist raises this above the base selected-tab rule further down,
+     which has the same specificity and used to win: navy text on navy. */
+  .se-tablist .se-tab[aria-selected="true"] {
+    background: var(--color-ink-field);
+    border-color: var(--color-ink-field);
+    color: #fff;
+  }
+  .se-tab-ind {
+    display: none;
+  }
+}
+.se-tab {
+  flex: none;
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-body);
+  color: var(--color-ink-mute);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--dur-hover) ease;
+}
+.se-tab:hover {
+  color: var(--color-ink);
+}
+.se-tab[aria-selected="true"] {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.se-tab:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+.se-tab-ind {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: var(--se-ind-w, 0px);
+  border-radius: 3px;
+  background: var(--color-golden);
+  transform: translateX(var(--se-ind-x, 0px));
+  transition:
+    transform 420ms var(--ease-expo),
+    width 420ms var(--ease-expo);
+}
+
+.se-panel {
+  margin-top: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+  background: var(--color-ground-2);
+}
+.se-panel:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+.se-panel-summary {
+  color: var(--color-ink);
+}
+.se-panel-points {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+.se-panel-points li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--color-ink-soft);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.se-panel-points li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 2px solid var(--color-gold-deep);
+  border-bottom: 2px solid var(--color-gold-deep);
+  transform: rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .se-panel {
+    animation: ab-panel-in 520ms var(--ease-expo) both;
+  }
+}
+@keyframes ab-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+/* course chips */
+.se-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.se-chips li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline);
+  background: #fff;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.se-chips-dark li {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* the trainer card */
+.se-trainer-wrap {
+  margin-top: 2.5rem;
+}
+@media (min-width: 64rem) {
+  .se-trainer-wrap {
+    margin-top: 0;
+  }
+}
+.se-trainer {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      30rem 18rem at 80% 0%,
+      color-mix(in srgb, var(--color-golden) 16%, transparent),
+      transparent 70%
+    ),
+    var(--color-ink-field);
+  color: #fff;
+  box-shadow: 0 30px 60px -30px rgba(15, 26, 46, 0.55);
+}
+.se-trainer .lp-meta {
+  color: var(--color-golden);
+}
+.se-trainer-photo {
+  max-width: 17rem;
+  margin: 0.75rem auto 0;
+}
+.se-trainer:hover .se-trainer-photo img {
+  transform: scale(1.03);
+}
+.se-trainer-badge {
+  position: absolute;
+  right: -0.4rem;
+  bottom: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform: translateZ(40px);
+}
+.se-trainer-body {
+  margin-top: 1.6rem;
+  transform: translateZ(24px);
+}
+.se-trainer-name {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.se-trainer-role {
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: var(--color-golden);
+}
+.se-trainer-bio {
+  margin-top: 0.9rem;
+  color: #c7cfdc;
+}
+.se-trainer .se-chips {
+  margin-top: 1.1rem;
+}
+
+/* ====================================================================== *
+ *  MEET OUR TEAM                                                         *
+ * ====================================================================== */
+
+.tm-sec {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tm-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      40rem 28rem at 85% 8%,
+      color-mix(in srgb, var(--color-golden) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 30rem at 0% 100%,
+      rgba(64, 116, 196, 0.22),
+      transparent 72%
+    );
+}
+.tm-head {
+  max-width: 44rem;
+}
+
+/* the leader */
+.tm-ceo {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  align-items: center;
+}
+@media (min-width: 64rem) {
+  .tm-ceo {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+}
+
+.tm-ceo-media {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  margin: 1.5rem auto;
+}
+.tm-orbit {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 135%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.tm-orbit circle {
+  fill: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tm-orbit-a {
+  stroke: color-mix(in srgb, var(--color-golden) 55%, transparent);
+  stroke-width: 0.6;
+  stroke-dasharray: 1.5 6;
+}
+.tm-orbit-b {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 0.4;
+  stroke-dasharray: 60 14;
+}
+.tm-ceo-photo {
+  position: relative;
+}
+.tm-ceo:hover .tm-ceo-photo img {
+  transform: scale(1.025);
+}
+.tm-ceo-tag {
+  position: absolute;
+  left: -0.75rem;
+  bottom: 1.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--color-golden);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-small);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tm-ceo-name {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.tm-ceo-role {
+  margin-top: 0.6rem;
+  color: var(--color-golden);
+  font-weight: 600;
+}
+.tm-quote {
+  position: relative;
+  margin: 2rem 0 0;
+  padding-left: 3.25rem;
+}
+.tm-quote-mark {
+  position: absolute;
+  left: -0.2rem;
+  top: -1.1rem;
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--color-golden);
+}
+.tm-quote blockquote {
+  margin: 0;
+}
+.tm-quote p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #fff;
+  max-width: 34ch;
+}
+.tm-ceo-bio {
+  margin-top: 1.5rem;
+}
+
+/* the team row */
+.tm-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* On a phone: a row you swipe, one card and the edge of the next in view,
+   which says "there are more" without a single arrow or dot. */
+@media (max-width: 39.99rem) {
+  .tm-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 76%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .tm-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .tm-item {
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 40rem) {
+  .tm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .tm-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tm-item {
+  transition:
+    opacity 700ms var(--ease-expo),
+    transform 700ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tm-grid[data-armed="true"]:not([data-in="true"]) .tm-item {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+.tm-card {
+  position: relative;
+  height: 100%;
+  padding: 1rem 1rem 1.35rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* a gold rule that sweeps across the top edge on hover */
+.tm-card::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-golden);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 500ms var(--ease-expo);
+}
+.tm-card:hover::before {
+  transform: scaleX(1);
+}
+.tm-card:hover {
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.tm-card-photo {
+  margin: 0.4rem 0.4rem 0;
+  width: auto;
+}
+.tm-card-photo img {
+  filter: saturate(0.82);
+}
+.tm-card:hover .tm-card-photo img {
+  filter: saturate(1.05);
+  transform: scale(1.04);
+}
+.tm-card-name {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.tm-card-role {
+  margin-top: 0.25rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-golden);
+}
+.tm-card-bio {
+  margin-top: 0.7rem;
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: #b8c2d2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tm-orbit-a {
+    animation: ab-spin 60s linear infinite;
+  }
+  .tm-orbit-b {
+    animation: ab-spin 90s linear infinite reverse;
+  }
+  .tm-ceo-tag {
+    animation: ab-float 6s var(--ease-soft) infinite alternate;
+  }
+}
+@keyframes ab-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ab-float {
+  to {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* ====================================================================== *
+ *  OUR PARTNERS                                                          *
+ * ====================================================================== */
+
+.pt-sec {
+  overflow: hidden;
+}
+.pt-head {
+  max-width: 44rem;
+}
+.pt-rails {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+}
+.pt-rail {
+  overflow: hidden;
+  /* prettier-ignore */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); /* taste-skill-ignore: a mask, not a fill */
+  /* prettier-ignore */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); /* taste-skill-ignore: a mask, not a fill */
+}
+.pt-track {
+  display: flex;
+  gap: 0.9rem;
+  width: max-content;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+}
+.pt-track:hover,
+.pt-track:focus-within {
+  animation-play-state: paused;
+}
+
+.pt-tile {
+  flex: none;
+}
+.pt-tile,
+.pt-tile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.pt-tile {
+  min-width: 15.5rem;
+  padding: 0.9rem 1.4rem 0.9rem 1rem;
+  border-radius: 18px;
+  border: 1px solid var(--color-hairline);
+  background: #fff;
+  transition:
+    border-color var(--dur-hover) ease,
+    box-shadow var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+}
+.pt-tile:hover {
+  border-color: color-mix(in srgb, var(--color-golden) 70%, transparent);
+  box-shadow: 0 16px 30px -18px rgba(15, 26, 46, 0.35);
+  transform: translateY(-2px);
+}
+.pt-tile-link {
+  color: inherit;
+  text-decoration: none;
+}
+.pt-tile-link:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+.pt-crest {
+  flex: none;
+  width: 2.6rem;
+  height: auto;
+}
+.pt-crest path {
+  fill: var(--color-ground-2);
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  transition: fill var(--dur-ui) ease;
+}
+.pt-crest text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  fill: var(--color-ink);
+}
+.pt-tile:hover .pt-crest path {
+  fill: color-mix(in srgb, var(--color-golden) 45%, #fff);
+}
+.pt-logo {
+  flex: none;
+  height: 2.6rem;
+  width: auto;
+  max-width: 7rem;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.85;
+  transition: filter var(--dur-ui) ease, opacity var(--dur-ui) ease;
+}
+.pt-tile:hover .pt-logo {
+  filter: none;
+  opacity: 1;
+}
+.pt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.pt-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.pt-country {
+  font-size: var(--text-small);
+  color: var(--color-ink-mute);
+  white-space: nowrap;
+}
+
+/* Each track holds its list twice; half its length plus half a gap lands
+   on an identical frame, so the loop has no seam. */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-track {
+    animation: pt-run var(--pt-run, 50s) linear infinite;
+  }
+  .pt-track[data-dir="rev"] {
+    animation-direction: reverse;
+  }
+}
+@keyframes pt-run {
+  to {
+    transform: translate3d(calc(-50% - 0.45rem), 0, 0);
+  }
+}
+/* Standing still, a clipped rail would hide half the partners for good,
+   so under reduced motion it becomes a row the reader can scroll. */
+@media (prefers-reduced-motion: reduce) {
+  .pt-rail {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ====================================================================== *
+ *  OUR SERVICES, as a three-stage journey                                *
+ * ====================================================================== */
+
+.sv-sec {
+  position: relative;
+}
+.sv-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-golden);
+  padding-bottom: 0.2rem;
+  transition:
+    gap var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) ease;
+}
+.sv-more:hover {
+  gap: 0.8rem;
+  color: var(--color-gold-deep);
+}
+.sv-photo {
+  aspect-ratio: 16 / 10;
+  margin-top: 2rem;
+}
+@media (min-width: 64rem) {
+  .sv-photo {
+    margin-top: 0;
+  }
+}
+
+/* The road: three stages side by side from lg, joined by a gold line
+   through their numbered nodes. Stacked on a phone, the line runs down
+   the left edge instead. */
+.sv-road {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  margin: 3.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-road::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  width: 2px;
+  background: linear-gradient(
+    var(--color-golden),
+    color-mix(in srgb, var(--color-golden) 25%, transparent)
+  );
+  transform-origin: 50% 0;
+  transition: transform 1400ms var(--ease-expo);
+}
+@media (min-width: 64rem) {
+  .sv-road {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .sv-road::before {
+    left: 1.4rem;
+    right: 1.4rem;
+    top: 1.4rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-golden),
+      color-mix(in srgb, var(--color-golden) 25%, transparent)
+    );
+    transform-origin: 0 50%;
+  }
+}
+
+.sv-stage {
+  position: relative;
+  padding-left: 4rem;
+}
+@media (min-width: 64rem) {
+  .sv-stage {
+    padding-left: 0;
+  }
+}
+.sv-stage-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.sv-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--color-ink-field);
+  color: var(--color-golden);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 6px var(--color-ground);
+  transition:
+    transform 600ms var(--ease-expo),
+    opacity 600ms var(--ease-expo);
+  transition-delay: calc(var(--s, 0) * 220ms + 200ms);
+}
+@media (min-width: 64rem) {
+  .sv-node {
+    position: relative;
+  }
+}
+.sv-stage-label {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+.sv-stage-title {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.sv-stage-line {
+  margin-top: 0.3rem;
+  font-size: var(--text-small);
+  color: var(--color-ink-mute);
+}
+/* Side by side, the three taglines must take the same height, or a stage
+   whose line wraps starts its cards lower than its neighbours and the
+   three columns stop reading as one row. */
+@media (min-width: 64rem) {
+  .sv-stage-line {
+    min-height: 3em;
+  }
+}
+
+.sv-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: var(--color-ground);
+  border: 1px solid var(--color-hairline);
+  overflow: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    border-color var(--dur-hover) ease,
+    opacity 700ms var(--ease-expo);
+}
+/* On a phone every pixel of card width is text width: a narrower rail
+   indent, a smaller node, a smaller icon, and the running number dropped
+   (it is decoration, and it was costing "Spoken English" its one line). */
+@media (max-width: 39.99rem) {
+  .sv-road::before {
+    left: 1.05rem;
+  }
+  .sv-stage {
+    padding-left: 3rem;
+  }
+  .sv-node {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 0.8rem;
+    box-shadow: 0 0 0 4px var(--color-ground);
+  }
+  .sv-card {
+    gap: 0.75rem;
+    padding: 0.9rem 0.95rem;
+  }
+  .sv-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 10px;
+  }
+  .sv-num {
+    display: none;
+  }
+}
+
+/* a gold bar that grows down the left edge on hover */
+.sv-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-golden);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 420ms var(--ease-expo);
+}
+.sv-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-golden) 55%, var(--color-hairline));
+  box-shadow: 0 18px 34px -20px rgba(15, 26, 46, 0.35);
+}
+.sv-card:hover::before {
+  transform: scaleY(1);
+}
+.sv-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: var(--color-ground-2);
+  color: var(--color-ink);
+  transition:
+    background-color var(--dur-ui) ease,
+    color var(--dur-ui) ease,
+    transform var(--dur-ui) var(--ease-out);
+}
+.sv-card:hover .sv-icon {
+  background: var(--color-golden);
+  color: var(--color-ink);
+  transform: rotate(-6deg) scale(1.05);
+}
+.sv-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.sv-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.sv-card-desc {
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+.sv-num {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-ink-mute);
+  opacity: 0.55;
+  transition:
+    opacity var(--dur-hover) ease,
+    color var(--dur-hover) ease;
+}
+.sv-card:hover .sv-num {
+  opacity: 1;
+  color: var(--color-gold-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-road[data-armed="true"]:not([data-in="true"])::before {
+    transform: scaleY(0);
+  }
+  .sv-road[data-armed="true"]:not([data-in="true"]) .sv-node {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  .sv-road[data-armed="true"]:not([data-in="true"]) .sv-card {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  .sv-road[data-armed="true"] .sv-card {
+    transition-delay: calc(var(--i, 0) * 55ms + 250ms);
+  }
+  /* once in, hover must answer at once, not after its entrance delay */
+  .sv-road[data-in="true"] .sv-card:hover {
+    transition-delay: 0ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .sv-road[data-armed="true"]:not([data-in="true"])::before {
+    transform: scaleX(0);
+  }
+}
+
+/* ====================================================================== *
+ *  FIND US: the route map                                                *
+ * ====================================================================== */
+
+.om-card {
+  position: relative;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      40rem 22rem at 70% 40%,
+      rgba(64, 116, 196, 0.16),
+      transparent 70%
+    ),
+    var(--color-ink-field);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -34px rgba(15, 26, 46, 0.6);
+}
+.om-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.om-chip-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-golden);
+}
+.om-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+  overflow: visible;
+}
+/* Bright enough to read as continents at a glance, still well below the
+   gold of the routes: the land is the stage, the arcs are the subject. */
+.om-land {
+  fill: none;
+  stroke: #5a7299;
+  stroke-width: 2.9;
+  stroke-linecap: round;
+}
+.om-arc {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-golden) 45%, transparent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset 1400ms var(--ease-expo),
+    stroke 400ms ease,
+    stroke-width 400ms ease;
+  transition-delay: calc(var(--d, 0) * 140ms), 0ms, 0ms;
+}
+.om-arc[data-active="true"] {
+  stroke: var(--color-golden);
+  stroke-width: 2.6;
+}
+.om-comet {
+  fill: #fff;
+  filter: drop-shadow(0 0 4px var(--color-golden));
+}
+.om-pin-dot {
+  fill: #fff;
+  transition: fill 300ms ease;
+}
+.om-pin-halo {
+  fill: var(--color-golden);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--ease-expo);
+}
+.om-pin[data-active="true"] .om-pin-dot {
+  fill: var(--color-golden);
+}
+.om-pin[data-active="true"] .om-pin-halo {
+  opacity: 0.28;
+  transform: scale(1);
+}
+.om-origin {
+  fill: var(--color-golden);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.om-ring {
+  fill: none;
+  stroke: var(--color-golden);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.om-readout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  font-size: var(--text-small);
+  color: #a9b4c6;
+  min-height: 2.9em;
+}
+.om-readout svg {
+  flex: none;
+  color: var(--color-golden);
+}
+.om-readout-to {
+  color: #fff;
+}
+.om-readout-to strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.om-readout-intake {
+  display: block;
+  color: #a9b4c6;
+}
+@media (min-width: 40rem) {
+  .om-readout-intake {
+    display: inline;
+    margin-left: 0.6rem;
+    padding-left: 0.6rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+.om-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.om-country {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-ground);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease,
+    color var(--dur-hover) ease;
+}
+.om-country[data-active="true"],
+.om-country:hover {
+  background: var(--color-ink-field);
+  border-color: var(--color-ink-field);
+  color: #fff;
+}
+.om-country:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+
+.om-copy {
+  margin-top: 2.5rem;
+}
+@media (min-width: 64rem) {
+  .om-copy {
+    margin-top: 0;
+    padding-left: 1.5rem;
+  }
+}
+.om-facts {
+  display: grid;
+  gap: 1rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--color-hairline);
+}
+.om-facts dt {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+.om-facts dd {
+  margin: 0.15rem 0 0;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .om-card[data-armed="true"]:not([data-in="true"]) .om-arc {
+    stroke-dashoffset: 1;
+  }
+  .om-ring {
+    animation: om-pulse 2.6s var(--ease-out) infinite;
+  }
+  .om-ring-2 {
+    animation-delay: 1.3s;
+  }
+  .om-chip-dot {
+    animation: ab-dot-pulse 2.6s var(--ease-soft) infinite;
+  }
+  .om-readout-to {
+    animation: ab-panel-in 480ms var(--ease-expo) both;
+  }
+}
+@keyframes om-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+@keyframes ab-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-golden) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 0.4rem transparent;
+  }
+}

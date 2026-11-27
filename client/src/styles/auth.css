@@ -1,0 +1,266 @@
+/* ====================================================================== *
+ *  STUDENT SIGN-IN                                                       *
+ *                                                                        *
+ *  Imported by pages/StudentLogin.tsx. The page lives inside the portal  *
+ *  (`.sp`, no site header or footer), so it borrows only the shared hero *
+ *  field (.ab-aurora, .ab-weave, .ab-pip) and the site button (.lp-btn), *
+ *  and keeps the portal's own inputs (.sp-input, .sp-label, .sp-eye).    *
+ *                                                                        *
+ *  Every entrance is a CSS animation inside no-preference, so with       *
+ *  reduced motion the finished page simply renders.                      *
+ * ====================================================================== */
+
+.au {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #fff;
+}
+@media (min-width: 940px) {
+  .au {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+/* --- the brand panel --------------------------------------------------------- */
+
+.au-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-ink-field, #0f1a2e);
+  color: #fff;
+}
+.au-brand-in {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  height: 100%;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem);
+}
+@media (min-width: 940px) {
+  .au-brand-in {
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+}
+.au-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  align-self: flex-start;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  border-radius: 10px;
+}
+.au-mark img {
+  width: 40px;
+  height: 40px;
+}
+.au-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-small, 1rem);
+  font-weight: 600;
+  color: var(--color-golden, #d4af37);
+}
+.au-title {
+  margin-top: 0.9rem;
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.au-gold {
+  color: var(--color-golden, #d4af37);
+}
+.au-points {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  max-width: 44ch;
+}
+.au-points li {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #c9d3e2;
+}
+.au-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: var(--color-golden, #d4af37);
+  color: #0f1a2e;
+}
+.au-photo {
+  display: none;
+  margin: 0;
+  max-width: 30rem;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 1400 / 812;
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+@media (min-width: 940px) {
+  .au-photo {
+    display: block;
+  }
+}
+.au-photo picture {
+  display: contents;
+}
+.au-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.au-foot {
+  font-size: 0.875rem;
+  color: #93a3ba;
+  max-width: 46ch;
+}
+/* On a phone the panel is a short masthead, so the form is on the first
+   screen: the three points and the foot line wait for the wide layout. */
+@media (max-width: 939.98px) {
+  .au-points,
+  .au-foot {
+    display: none;
+  }
+  .au-brand-in {
+    gap: 1.25rem;
+  }
+}
+
+/* --- the form side ---------------------------------------------------------------- */
+
+.au-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem) clamp(5rem, 8vw, 4rem);
+  background:
+    radial-gradient(32rem 22rem at 100% 0%, color-mix(in srgb, #d4af37 9%, transparent), transparent 70%),
+    #fff;
+}
+.au-card {
+  width: 100%;
+  max-width: 25rem;
+}
+.au-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--sp-mute, #4a5568);
+  text-decoration: none;
+  transition: color 180ms ease, gap 180ms ease;
+}
+.au-back:hover {
+  color: var(--sp-ink, #0f1a2e);
+  gap: 0.65rem;
+}
+.au-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--sp-ink, #0f1a2e);
+}
+.au-card-sub {
+  margin-top: 0.4rem;
+  margin-bottom: 1.75rem;
+  font-size: 1rem;
+  color: var(--sp-mute, #4a5568);
+}
+.au-err {
+  margin-bottom: 1.1rem;
+}
+.au-field {
+  margin-bottom: 1rem;
+}
+.au-field-last {
+  margin-bottom: 1.5rem;
+}
+.au-pass {
+  position: relative;
+}
+.lp-btn.au-submit {
+  width: 100%;
+}
+.au-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sp-line, #e4e9f0);
+  font-size: 0.95rem;
+  color: var(--sp-mute, #4a5568);
+}
+.au-help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--sp-ink, #0f1a2e);
+  text-decoration: none;
+  transition: gap 180ms ease, color 180ms ease;
+}
+.au-help-link:hover {
+  gap: 0.55rem;
+  color: var(--color-gold-deep, #7d620f);
+}
+
+/* --- entrances ----------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .au-fade {
+    animation: au-rise 760ms var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  }
+  .au-brand .ab-pip {
+    animation: ab-pulse 2.6s var(--ease-soft) infinite;
+  }
+  .au-brand .ab-aurora {
+    animation: ab-breathe 18s var(--ease-soft) infinite alternate;
+  }
+}
+@keyframes au-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* the show-password button was 38px square: below the 44px phone target */
+.sp-eye {
+  min-width: 44px;
+  min-height: 44px;
+}

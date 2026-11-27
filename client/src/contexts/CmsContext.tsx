@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import defaultContent from "../../../content/site-content.json";
+import { mergeContent } from "@/lib/mergeContent";
 
 export type SiteContent = typeof defaultContent;
 
@@ -22,13 +23,16 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
     fetch("/api/content")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
+        // 204: nothing saved in the admin yet, the built-in copy stands
+        return res.status === 204 ? null : res.json();
       })
-      .then((data: SiteContent) => {
-        if (!cancelled) setContent(data);
+      .then((data: unknown) => {
+        // The admin's saved copy wins; the built-in copy fills any key the
+        // saved one does not have yet (a section added after the last save).
+        if (!cancelled && data) setContent(mergeContent(defaultContent, data));
       })
       .catch(() => {
-        // Silently fall back to build-time default content
+        // 404 until the admin first saves: the built-in copy is the content.
       })
       .finally(() => {
         if (!cancelled) setLoading(false);

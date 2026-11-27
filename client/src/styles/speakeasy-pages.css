@@ -1,0 +1,78 @@
+/* ====================================================================== *
+ *  SPEAKEASY ON THE PAGES                                                *
+ *  How the IELTS and Services pages place the Speakeasy logo and mark.  *
+ *  The logo's own styles live in speakeasy.css (imported by the logo     *
+ *  component); this file only lays out the things around it.            *
+ * ====================================================================== */
+
+/* --- IELTS hero: the logo signs the left column ----------------------- */
+.sp-hero-logo {
+  margin-bottom: 1.75rem;
+}
+
+/* --- Services: the mark in place of the gold bullet ------------------- *
+ *  One fixed slot per row, as wide as the mark, so the text starts at    *
+ *  the same place on every row of the card. The bullet keeps its own     *
+ *  top margin and is centred in the slot; the mark, being taller, sits   *
+ *  a touch higher so it reads on the first line of the item.             */
+.sp-marker {
+  flex: none;
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.sp-marker > .se-mark {
+  margin-top: 0.1em;
+}
+
+/* --- Services: "Taught at Speakeasy" at the foot of a service card ---- */
+.sp-taught {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* --- Services: the band that says what Speakeasy is ------------------- *
+ *  A white surface on the grey section, like the cards above it. Logo,   *
+ *  sentence and link in one row on a wide screen; stacked on a phone.    */
+.sp-band {
+  display: grid;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border-radius: 14px;
+  background: var(--color-ground);
+}
+.sp-band-text {
+  margin: 0;
+}
+.sp-band-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  font-weight: 600;
+}
+@media (min-width: 64rem) {
+  .sp-band {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .sp-band-link {
+    justify-self: end;
+  }
+}
+
+/* The logo's bars rise on mount. Inside a Reveal that is still below the
+ * fold, hold them at the start until the Reveal arrives, so the rise is
+ * seen rather than spent off screen. Only a pause, never a hidden state,
+ * and only where motion is allowed, per the house rule. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-reveal[data-observed="true"]:not(.is-in) .se-mark-live .se-bar {
+    animation-play-state: paused;
+  }
+}

@@ -1,31 +1,25 @@
 import CardBox from 'src/components/shared/CardBox';
-import { EmptyState, ScreenHead, Caveat } from 'src/content/ui';
+import { EmptyState, ScreenHead } from 'src/content/ui';
 
-/* Media library, a placeholder until the image API is wired. Uploading,
- * browsing and removing images needs the signed-in session, which lands in the
- * same phase as saving (see ADMIN-CONTENT-MAP.md §5). */
+/* Images are uploaded where they are used (every photo field in the page
+ * editors has an Upload button), so this screen explains that rather than
+ * offering a second, disconnected place to manage them. */
 
 export default function MediaPage() {
   return (
     <>
       <ScreenHead
         title="Media library"
-        subtitle="Browse and upload the photographs used across the site."
+        subtitle="Where the site's photos and logos are changed."
       />
 
       <CardBox>
         <EmptyState
           icon="solar:gallery-wide-linear"
-          title="Image management arrives with the save wiring"
-          note="Uploading, browsing and removing images runs through the admin image API, which needs the signed-in session. It is wired in the same phase as saving."
+          title="Upload images right where they are used"
+          note="Open the page editor that shows the photo (for example About for the team, Countries for a country's photos, Success stories for a student's photo) and press Upload image beside it. Large photos are resized automatically and location data is removed. Save and publish to put it live."
         />
       </CardBox>
-
-      <Caveat>
-        Student photos and the destination and Tangail photographs live in{' '}
-        <code>/images</code>. Until this is wired, images are added by placing files there.
-        See <code>Docs/ADMIN-CONTENT-MAP.md §5</code>.
-      </Caveat>
     </>
   );
 }

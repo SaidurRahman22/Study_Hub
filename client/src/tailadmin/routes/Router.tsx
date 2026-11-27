@@ -24,6 +24,7 @@ const HomePage = Loadable(lazy(() => import('../views/content/HomePage')));
 const AboutPage = Loadable(lazy(() => import('../views/content/AboutPage')));
 const ServicesPage = Loadable(lazy(() => import('../views/content/ServicesPage')));
 const DestinationsPage = Loadable(lazy(() => import('../views/content/DestinationsPage')));
+const CountriesPage = Loadable(lazy(() => import('../views/content/CountriesPage')));
 const SuccessPage = Loadable(lazy(() => import('../views/content/SuccessPage')));
 const IeltsPage = Loadable(lazy(() => import('../views/content/IeltsPage')));
 const ContactPage = Loadable(lazy(() => import('../views/content/ContactPage')));
@@ -59,6 +60,7 @@ const Router = [
       { path: '/pages/about', element: <AboutPage /> },
       { path: '/pages/services', element: <ServicesPage /> },
       { path: '/pages/destinations', element: <DestinationsPage /> },
+      { path: '/pages/countries', element: <CountriesPage /> },
       { path: '/pages/success', element: <SuccessPage /> },
       { path: '/pages/ielts', element: <IeltsPage /> },
       { path: '/pages/contact', element: <ContactPage /> },

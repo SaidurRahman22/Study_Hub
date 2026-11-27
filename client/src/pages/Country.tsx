@@ -1,33 +1,56 @@
 import { Link, useRoute } from "wouter";
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import Picture from "@/components/Picture";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useCms } from "@/contexts/CmsContext";
 import { useConsultation } from "@/components/ConsultationDialog";
 import { Reveal, ScrollProgress } from "@/components/Reveal";
-import { COUNTRIES, getCountry } from "@/lib/countries";
+import { countWord, getCountry, useCountries } from "@/lib/countries";
 import { asset } from "@/lib/asset";
+import { whatsappHref } from "@/lib/phone";
+import { placeName } from "@/components/destinations/countryFacts";
+import CountryHero from "@/components/country/CountryHero";
+import {
+  CostSection,
+  IntakeSection,
+  LifeSection,
+  UniversitySection,
+  VisaSection,
+} from "@/components/country/CountrySections";
+import { useActiveSection } from "@/components/country/useActiveSection";
+import "@/styles/country.css";
 
 /* ====================================================================== *
- *  ONE COUNTRY                                                           *
+ *  ONE COUNTRY (the template for all ten)                                *
  *                                                                        *
- *  Opened from a card on /destinations. The shape follows the reference  *
- *  site's country bands (a positioning line, quick facts, then the       *
- *  detail), but kept to the landing page's own type, colour and motion.  *
+ *  Rebuilt 2026-11-27 as a guide someone can scan: the navy hero with    *
+ *  the search it answers as its headline ("Study in Canada from          *
+ *  Bangladesh"), then a reading column with an "On this page" list that  *
+ *  follows the reader on a desktop, and the sections in the order a      *
+ *  student decides: cost, intakes, universities, the visa, daily life,   *
+ *  and the next step.                                                    *
  *                                                                        *
- *  Every figure on this page is indicative. The cost panel says so in    *
- *  as many words rather than leaving a student to assume otherwise.      *
+ *  Every figure is indicative and every fact comes from content.countries*
+ *  (checked against official sources; last reviewed November 2026).     *
  * ====================================================================== */
 
-const money = (n: number, currency: string) =>
-  new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(n);
+const TOC = [
+  { id: "overview", label: "Overview" },
+  { id: "costs", label: "Costs" },
+  { id: "intakes", label: "Intakes and the degree" },
+  { id: "universities", label: "Universities" },
+  { id: "visa", label: "Visa and work rights" },
+  { id: "life", label: "Student life" },
+  { id: "next", label: "Your next step" },
+];
 
 export default function Country() {
   const [, params] = useRoute("/destinations/:slug");
   const { open: openConsultation } = useConsultation();
-  const country = params?.slug ? getCountry(params.slug) : undefined;
+  const { content } = useCms();
+  const COUNTRIES = useCountries();
+  const page = content.countryPage;
+  const country = params?.slug ? getCountry(params.slug, COUNTRIES) : undefined;
+  const active = useActiveSection(TOC.map((t) => t.id));
 
   if (!country) {
     return (
@@ -50,374 +73,161 @@ export default function Country() {
   }
 
   const c = country;
-  const others = COUNTRIES.filter(x => x.slug !== c.slug).slice(0, 4);
-
-  const facts: [string, string][] = [
-    ["Capital", c.capital],
-    ["Taught in", c.language],
-    ["Intakes", c.intakes],
-    [
-      "Tuition a year",
-      `${money(c.cost.tuitionLow, c.cost.currency)}-${money(c.cost.tuitionHigh, c.cost.currency)}`,
-    ],
-  ];
+  const name = placeName(c);
+  const at = COUNTRIES.findIndex((x) => x.slug === c.slug);
+  const others = [1, 2, 3, 4]
+    .filter((n) => n < COUNTRIES.length)
+    .map((n) => COUNTRIES[(at + n) % COUNTRIES.length]);
+  const book = () => openConsultation(`Country: ${c.name}`);
+  /** "{country}" in the template copy is this country's name. */
+  const fill = (text: string) => text.replaceAll("{country}", name);
 
   return (
     <div className="lp">
       <ScrollProgress />
 
-      {/* ---- hero ---- */}
-      <section className="lp-field-ink" aria-labelledby="country-title">
-        <div className="lp-frame lp-grid items-center py-12 md:py-16">
-          <div className="col-span-12 lg:col-span-6">
-            <Reveal y={8}>
-              <Link
-                href="/destinations"
-                className="lp-link lp-small inline-flex items-center gap-2"
-              >
-                <ArrowLeft size={14} aria-hidden="true" />
-                All destinations
-              </Link>
-            </Reveal>
+      <CountryHero c={c} onBook={book} />
 
-            <Reveal as="p" className="lp-meta mt-7" y={10} delay={50}>
-              {c.tagline}
-            </Reveal>
-            <Reveal
-              as="h1"
-              id="country-title"
-              className="lp-display mt-3"
-              y={18}
-              delay={100}
-            >
-              Study in {c.name}
-            </Reveal>
-            <Reveal as="p" className="lp-lead lp-soft mt-5" delay={160}>
-              {c.summary}
-            </Reveal>
-            <Reveal className="mt-8" delay={220}>
-              <button
-                type="button"
-                className="lp-btn"
-                onClick={() => openConsultation(`Country: ${c.name}`)}
-              >
-                Book a consultation
-                <ArrowRight size={17} aria-hidden="true" />
-              </button>
-            </Reveal>
-          </div>
-
-          {/* The country's own photograph belongs on the first screen, not
-              below it: left under the fold it gave the hero a third of a
-              screen of empty navy and no dominant element. */}
-          <Reveal className="col-span-12 lg:col-span-6" y={20} delay={180}>
-            <span className="lp-media block aspect-[4/3] w-full lg:aspect-square">
-              <Picture
-                src={asset(`/images/country/${c.slug}.jpg`)}
-                alt={c.name}
-                width={1600}
-                height={1200}
-                decoding="async"
-                className="lp-drift"
-              />
-            </span>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---- quick facts ---- */}
-      <section className="lp-section" aria-labelledby="facts-title">
-        <div className="lp-frame">
-          <h2 id="facts-title" className="sr-only">
-            {c.name} at a glance
-          </h2>
-          <dl className="lp-swap grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {facts.map(([k, v], i) => (
-              <Reveal key={k} delay={i * 60} y={12}>
-                <div
-                  className={`lp-panel lp-swap-item h-full ${i === 0 ? "lp-swap-lead" : ""}`}
-                >
-                  <dt className="lp-meta">{k}</dt>
-                  <dd className="lp-body mt-2 font-medium">{v}</dd>
-                </div>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ---- life and study ---- */}
-      <section
-        className="lp-section lp-field-step"
-        aria-labelledby="life-title"
-      >
-        <div className="lp-frame lp-grid items-start">
-          <div className="col-span-12 lg:col-span-4">
-            <Reveal
-              as="h2"
-              id="life-title"
-              className="lp-head mt-3"
-              y={14}
-              delay={50}
-            >
-              Life and study in {c.name}
-            </Reveal>
-          </div>
-          <div className="col-span-12 grid gap-3 sm:grid-cols-2 lg:col-span-8">
-            <Reveal delay={60}>
-              <div className="lp-panel lp-panel-plain h-full">
-                <h3
-                  className="lp-gold font-semibold"
-                  style={{ fontSize: "var(--text-body)" }}
-                >
-                  Culture and daily life
-                </h3>
-                <p className="lp-body lp-soft mt-3">{c.culture}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={130}>
-              <div className="lp-panel lp-panel-plain h-full">
-                <h3
-                  className="lp-gold font-semibold"
-                  style={{ fontSize: "var(--text-body)" }}
-                >
-                  How the education system works
-                </h3>
-                <p className="lp-body lp-soft mt-3">{c.educationSystem}</p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ---- universities ---- */}
-      <section className="lp-section" aria-labelledby="unis-title">
-        <div className="lp-frame">
-          <Reveal
-            as="h2"
-            id="unis-title"
-            className="lp-head mt-3"
-            y={14}
-            delay={50}
-          >
-            Universities students ask about
-          </Reveal>
-          <Reveal
-            as="p"
-            className="lp-body lp-soft mt-4 max-w-[56ch]"
-            delay={100}
-          >
-            A few of the institutions that come up most often. Which one fits
-            depends on your results, your subject and your budget. That is what
-            the counselling session is for.
-          </Reveal>
-
-          <ul className="lp-swap mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {c.universities.map((u, i) => (
-              <Reveal as="li" key={u.name} delay={Math.min(i, 5) * 55} y={12}>
-                <div
-                  className={`lp-panel lp-swap-item h-full ${i === 0 ? "lp-swap-lead" : ""}`}
-                >
-                  <h3
-                    className="font-semibold"
-                    style={{ fontSize: "var(--text-body)" }}
+      <div className="lp-frame lp-grid ct-body">
+        {/* ---- on this page ---- */}
+        <aside className="col-span-12 lg:col-span-3" aria-label="On this page">
+          <nav className="ct-toc">
+            <p className="ct-toc-k">On this page</p>
+            <ol>
+              {TOC.map((t) => (
+                <li key={t.id}>
+                  <a
+                    href={`#${t.id}`}
+                    aria-current={active === t.id ? "location" : undefined}
                   >
-                    {u.name}
-                  </h3>
-                  <p className="lp-small lp-gold mt-1">{u.city}</p>
-                  {u.note && <p className="lp-body lp-soft mt-2">{u.note}</p>}
-                </div>
-              </Reveal>
-            ))}
-          </ul>
+                    {t.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <button type="button" className="lp-btn ct-toc-cta" onClick={book}>
+              Ask about {name}
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </nav>
+        </aside>
+
+        {/* ---- the guide ---- */}
+        <div className="col-span-12 lg:col-span-9 lg:pl-8 ct-main">
+          <section id="overview" className="ct-sec" aria-labelledby="ct-overview">
+            <p className="lp-meta">Overview</p>
+            <h2 id="ct-overview" className="lp-head mt-3">
+              Studying in {name} at a glance
+            </h2>
+            <p className="lp-lead ct-measure mt-5">{c.summary}</p>
+            <dl className="ct-glance mt-8">
+              <div>
+                <dt>Capital</dt>
+                <dd>{c.capital}</dd>
+              </div>
+              <div>
+                <dt>Taught in</dt>
+                <dd>{c.language}</dd>
+              </div>
+              <div>
+                <dt>Intakes</dt>
+                <dd>{c.intakes}</dd>
+              </div>
+              <div>
+                <dt>Fees quoted in</dt>
+                <dd>{c.cost.currency}</dd>
+              </div>
+            </dl>
+          </section>
+          <CostSection c={c} />
+          <IntakeSection c={c} />
+          <UniversitySection c={c} note={page.universitiesNote} />
+          <VisaSection c={c} note={page.visaNote} />
+          <LifeSection c={c} />
+
+          <section id="next" className="ct-sec" aria-labelledby="ct-next">
+            <p className="lp-meta">Your next step</p>
+            <h2 id="ct-next" className="lp-head mt-3">
+              Start your application to {name}
+            </h2>
+            <ol className="ct-steps mt-8">
+              {page.nextSteps.map((s, i) => (
+                <li key={i}>
+                  <span className="ct-step-n" aria-hidden="true" />
+                  <h3>{fill(s.title)}</h3>
+                  <p>{fill(s.body)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
-      </section>
+      </div>
 
-      {/* ---- what it opens up ---- */}
-      {/* Three rhythms rather than two bullet lists: the job market as an
-          editorial lead, the visa rules as a reference card whose rows
-          answer on hover, and the upsides as cards that lift. The rules
-          are long and factual, so they keep a light ground and a real
-          reading measure instead of being squeezed into a column. */}
-      <section
-        className="lp-section lp-field-step"
-        aria-labelledby="opps-title"
-      >
-        <div className="lp-frame">
-          <div className="max-w-[60rem]">
-            <Reveal
-              as="h2"
-              id="opps-title"
-              className="lp-head mt-3"
-              y={14}
-              delay={50}
-            >
-              What a degree there opens up
-            </Reveal>
-            <Reveal
-              as="p"
-              className="lp-sub lp-soft mt-5 max-w-[52ch]"
-              delay={100}
-            >
-              {c.economy}
-            </Reveal>
-          </div>
-
-          {/* the rules, set as a reference card */}
-          <Reveal className="mt-10" delay={60} y={16}>
-            <div className="lp-facts">
-              <div className="lp-facts-head">
-                <h3 className="lp-facts-title">Work and residency</h3>
-                <span className="lp-small lp-soft">
-                  {c.opportunities.length} things to know
-                </span>
-              </div>
-              <ul>
-                {c.opportunities.map(o => (
-                  <li key={o} className="lp-fact">
-                    <span className="lp-rule lp-fact-mark" aria-hidden="true" />
-                    <p className="lp-body">{o}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          {/* the upsides, as cards that answer the pointer */}
-          <Reveal className="mt-10" delay={80} y={14}>
-            <h3 className="lp-facts-title">Why students pick it</h3>
-          </Reveal>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {c.benefits.map((b, i) => (
-              <Reveal as="li" key={b} delay={Math.min(i, 4) * 60} y={14}>
-                <div className="lp-panel lp-panel-plain lp-panel-hover h-full">
-                  <span className="lp-rule" aria-hidden="true" />
-                  <p className="lp-body mt-4">{b}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---- what it costs ---- */}
-      <section className="lp-section" aria-labelledby="cost-title">
-        <div className="lp-frame">
-          <Reveal
-            as="h2"
-            id="cost-title"
-            className="lp-head mt-3"
-            y={14}
-            delay={50}
-          >
-            What a year costs
-          </Reveal>
-
-          <div className="mt-10 grid gap-3 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4" y={14} delay={60}>
-              <div className="lp-panel lp-panel-ink h-full">
-                <p className="lp-meta">Tuition a year</p>
-                <p
-                  className="mt-2 font-semibold"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "var(--text-head)",
-                  }}
-                >
-                  {money(c.cost.tuitionLow, c.cost.currency)} -{" "}
-                  {money(c.cost.tuitionHigh, c.cost.currency)}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal className="lg:col-span-4" y={14} delay={120}>
-              <div className="lp-panel h-full">
-                <p className="lp-meta">Living a year</p>
-                <p
-                  className="mt-2 font-semibold"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "var(--text-head)",
-                  }}
-                >
-                  {money(c.cost.livingLow, c.cost.currency)} -{" "}
-                  {money(c.cost.livingHigh, c.cost.currency)}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal className="lg:col-span-4" y={14} delay={180}>
-              <div className="lp-panel h-full">
-                <p className="lp-meta">Read this first</p>
-                <p className="lp-body lp-soft mt-2">{c.cost.note}</p>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal
-            as="p"
-            className="lp-small lp-soft mt-5 max-w-[70ch]"
-            delay={240}
-          >
-            These are indicative bands, not quotations. Tuition differs by
-            course and institution, and living costs differ sharply between
-            cities. Confirm the figure with the institution before you budget on
-            it. We will do that with you.
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---- close + the other countries ---- */}
+      {/* ---- close ---- */}
       <section className="lp-field-gold" aria-labelledby="country-cta">
         <div className="lp-frame flex flex-wrap items-center justify-between gap-6 py-14">
           <div>
             <Reveal as="h2" id="country-cta" className="lp-head" y={14}>
-              Thinking about {c.name}?
+              {fill(page.ctaTitle)}
             </Reveal>
             <Reveal as="p" className="lp-body mt-3 max-w-[52ch]" delay={70}>
-              Tell us your results and we will tell you which institutions are
-              realistic and what the file needs.
+              {fill(page.ctaSubtitle)}
             </Reveal>
           </div>
           <Reveal delay={130}>
-            <button
-              type="button"
-              className="lp-btn"
-              onClick={() => openConsultation(`Country: ${c.name}`)}
-            >
-              Book a consultation
-              <ArrowRight size={17} aria-hidden="true" />
-            </button>
+            <div className="lp-btn-row">
+              <button type="button" className="lp-btn" onClick={book}>
+                Book a consultation
+                <ArrowRight size={17} aria-hidden="true" />
+              </button>
+              <a
+                href={whatsappHref(
+                  content.global.whatsapp,
+                  `Hello! I would like to study in ${name}. Can you help?`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lp-btn lp-btn-quiet"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                WhatsApp
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
 
+      {/* ---- other destinations ---- */}
       <section className="lp-section" aria-labelledby="others-title">
         <div className="lp-frame">
-          <Reveal as="h2" id="others-title" className="lp-sub" y={12}>
-            Other destinations
-          </Reveal>
-          <ul className="lp-swap mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="ct-others-head">
+            <Reveal as="h2" id="others-title" className="lp-head" y={12}>
+              Other study destinations
+            </Reveal>
+            <Reveal delay={60}>
+              <Link href="/destinations" className="lp-link inline-flex items-center gap-2 font-semibold">
+                Compare all {countWord(COUNTRIES.length)}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
+          <ul className="ct-others mt-8">
             {others.map((o, i) => (
-              <Reveal as="li" key={o.slug} delay={i * 50} y={12}>
-                <Link
-                  href={`/destinations/${o.slug}`}
-                  className={`lp-card lp-swap-item block h-full ${i === 0 ? "lp-swap-lead" : ""}`}
-                >
-                  <span className="lp-card-media">
+              <Reveal as="li" key={o.slug} delay={i * 60} y={14}>
+                <Link href={`/destinations/${o.slug}`} className="ct-other">
+                  <span className="ct-other-photo">
                     <Picture
-                      src={asset(`/images/world/${o.slug}.jpg`)}
+                      src={asset(o.cardPhoto)}
                       alt=""
-                      width={480}
-                      height={320}
+                      width={440}
+                      height={550}
                       loading="lazy"
                       decoding="async"
                     />
                   </span>
-                  <span className="lp-card-body">
-                    <span className="lp-card-title">{o.name}</span>
-                    <span className="lp-small lp-card-more mt-2 inline-flex items-center gap-1.5">
-                      Explore
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </span>
+                  <span className="ct-other-tag">
+                    <span className="ct-other-name">Study in {placeName(o)}</span>
+                    <span className="ct-other-line">{o.tagline}</span>
                   </span>
                 </Link>
               </Reveal>

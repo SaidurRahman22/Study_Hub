@@ -36,3 +36,14 @@ export function phoneHref(raw: string): string {
   const n = national(raw);
   return n ? `tel:+880${n}` : "";
 }
+
+/** A WhatsApp chat link: `https://wa.me/8801623935872?text=...`.
+ *  wa.me wants the full international number, digits only, no plus. Built on
+ *  the same `national()` as the dial string, so a number stored either way
+ *  cannot end up with the country code twice. */
+export function whatsappHref(raw: string, message?: string): string {
+  const n = national(raw);
+  if (!n) return "";
+  const text = message ? `?text=${encodeURIComponent(message)}` : "";
+  return `https://wa.me/880${n}${text}`;
+}

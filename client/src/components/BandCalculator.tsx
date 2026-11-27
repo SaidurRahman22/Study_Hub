@@ -115,7 +115,7 @@ export default function BandCalculator({ target = 7, tone = "ink" }: Props) {
           {band(overall)}
         </div>
         <div className="bc-meaning">
-          <p className="bc-descriptor">{DESCRIPTOR[overall] ?? "—"}</p>
+          <p className="bc-descriptor">{DESCRIPTOR[overall] ?? ""}</p>
           <p className="bc-verdict" aria-live="polite">
             {hitsTarget
               ? `That is at or above band ${band(target)}.`

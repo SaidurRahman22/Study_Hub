@@ -91,7 +91,7 @@ export default function ServicesPage() {
           label={`Services (${services.length})`}
           path="services"
           noun="service"
-          note="The stage group (Prepare, Apply, Go) and the icon are picked from words in the title, so renaming a service can move it to another group and change its icon. For example a title with IELTS, English or Japanese goes under Prepare; admission, scholarship or SOP under Apply; everything else under Go."
+          note="The stage group (Prepare, Apply, Go) and the icon are picked from words in the title, so renaming a service can move it to another group and change its icon. For example a title with IELTS, English or language goes under Prepare; admission, scholarship or SOP under Apply; everything else under Go."
           newItem={() => ({ id: newId('service'), title: '', description: '' })}
           titleOf={(s) => s.title}
           render={(base) => (

@@ -14,8 +14,8 @@ import {
 } from 'src/content/fields';
 import { useContentStore } from 'src/content/store';
 
-/* IELTS course page editor. Drives content.ielts and content.japanese on the
- * public page ("/ielts"). The Speakeasy block on that page (the four papers'
+/* IELTS course page editor. Drives content.ielts on the public page
+ * ("/ielts"). The Speakeasy block on that page (the four papers'
  * practice points and the trainer) is edited with About. */
 
 export default function IeltsPage() {
@@ -26,7 +26,7 @@ export default function IeltsPage() {
     <>
       <PageHead
         title="IELTS course page"
-        subtitle="The hero, the course facts, the four papers, the reasons to enrol, the Japanese courses, the questions, and the closing banner."
+        subtitle="The hero, the course facts, the four papers, the reasons to enrol, the questions, and the closing banner."
         previewUrl="/ielts"
       />
 
@@ -35,8 +35,7 @@ export default function IeltsPage() {
       <div className="mb-6 rounded-lg border border-ld p-4 text-sm text-muted-foreground">
         This page also shows the Speakeasy block: the summary and practice points for each
         paper, and the trainer with his photo. Edit those in the Speakeasy section of the About
-        page editor; the change shows on About, Home and Services too. The Japanese courses
-        block further down is edited here.
+        page editor; the change shows on About, Home and Services too.
       </div>
 
       <Section title="Hero" note="The top of the page, with the band calculator.">
@@ -118,36 +117,6 @@ export default function IeltsPage() {
           render={(base) => (
             <>
               <TextField label="Title" path={`${base}.title`} />
-              <TextAreaField label="Description" path={`${base}.description`} rows={2} />
-            </>
-          )}
-        />
-      </Section>
-
-      <Section
-        title="Japanese courses"
-        note="The Japanese block near the foot of the page. It is hidden if it has no features and no levels."
-      >
-        <TextField label="Title" path="japanese.programTitle" />
-        <TextAreaField label="Text" path="japanese.programDescription" rows={3} />
-        <TextAreaListField
-          label="Features"
-          path="japanese.courseFeatures"
-          hint="One per line. The tick list under the text."
-        />
-        <ObjectListField
-          label="Levels"
-          path="japanese.levels"
-          noun="level"
-          note="The list under the photo."
-          newItem={() => ({ id: newId('level'), level: '', duration: '', description: '' })}
-          titleOf={(l) => [l.level, l.duration].filter(Boolean).join(', ')}
-          render={(base) => (
-            <>
-              <Row>
-                <TextField label="Level" path={`${base}.level`} hint='For example "N5".' />
-                <TextField label="Length" path={`${base}.duration`} hint='For example "4 weeks".' />
-              </Row>
               <TextAreaField label="Description" path={`${base}.description`} rows={2} />
             </>
           )}

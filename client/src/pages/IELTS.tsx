@@ -9,7 +9,6 @@ import CourseMonth from "@/components/ielts/CourseMonth";
 import PaperExplorer from "@/components/ielts/PaperExplorer";
 import { TestVersions, BandOpens } from "@/components/ielts/TestVersions";
 import SpeakeasyTrainer from "@/components/ielts/SpeakeasyTrainer";
-import JapaneseCourse, { type JapaneseContent } from "@/components/ielts/JapaneseCourse";
 import IeltsFaq from "@/components/ielts/IeltsFaq";
 import "@/styles/ielts.css";
 
@@ -26,8 +25,7 @@ import "@/styles/ielts.css";
  *    4. Academic or General Training, the expensive decision;            *
  *    5. Speakeasy and its trainer, from the same CMS block as About;     *
  *    6. where the band is read, linking into the country guides;         *
- *    7. Japanese language preparation, when the CMS has it;              *
- *    8. questions, and a closing band to enrol.                          *
+ *    7. questions, and a closing band to enrol.                          *
  *                                                                        *
  *  The agency's copy comes from the CMS; facts about the test itself are *
  *  hard-coded on purpose, because the format belongs to the test's       *
@@ -99,11 +97,6 @@ export default function IELTS() {
       <SpeakeasyTrainer content={content.about.speakeasy} why={ielts.whyChooseUs ?? []} />
 
       <BandOpens />
-
-      <JapaneseCourse
-        content={(content as { japanese?: JapaneseContent }).japanese}
-        onAsk={() => openConsultation("Japanese language")}
-      />
 
       <IeltsFaq content={ielts.faq} />
 

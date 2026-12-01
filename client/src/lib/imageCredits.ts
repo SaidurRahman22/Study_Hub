@@ -189,15 +189,6 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     subject: 'slot: classroom',
   },
   {
-    file: '/images/slots/japanese-signage.jpg',
-    title: 'Takanawa Gateway Station Signage',
-    creator: 'Real Estate Japan',
-    licence: 'CC BY 2.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Takanawa_Gateway_Station_Signage.jpg',
-    subject: 'slot: Japanese signage',
-  },
-  {
     file: '/images/slots/passport-stamps.jpg',
     title: 'Open passport showing border stamps',
     creator: 'Unsplash contributor',

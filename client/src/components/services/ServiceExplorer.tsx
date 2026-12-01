@@ -32,7 +32,7 @@ const EXTRAS: { match: RegExp; image: string; alt: string; line: string }[] = [
     match: /language|ielts|english/i,
     image: "/images/slots/answer-sheet.jpg",
     alt: "A student writing answers on an exam paper",
-    line: "IELTS, Spoken English and Kids English at Speakeasy, our in-house centre, plus Japanese language preparation.",
+    line: "IELTS, Spoken English and Kids English at Speakeasy, our in-house centre.",
   },
   {
     match: /admission|visa/i,

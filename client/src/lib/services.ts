@@ -7,7 +7,6 @@ import {
   CircleCheck,
   FilePen,
   Landmark,
-  Languages,
   MessagesSquare,
   Plane,
   School,
@@ -30,7 +29,7 @@ import {
 
 export type StageKey = "prepare" | "apply" | "go";
 
-const PREPARE = /ielts|english|japanese|language|jlpt/i;
+const PREPARE = /ielts|english|language/i;
 const APPLY = /admission|scholarship|sop|moi|statement|motivation|profile|application/i;
 
 export function stageOf(title: string): StageKey {
@@ -39,8 +38,8 @@ export function stageOf(title: string): StageKey {
   return "go";
 }
 
-/** Speakeasy is the in-house IELTS and English centre. Japanese is NOT
- *  matched: nothing published says the centre teaches it. */
+/** Speakeasy is the in-house IELTS and English centre: only those two
+ *  words are matched, so nothing it is not published to teach is claimed. */
 export const AT_SPEAKEASY = /\b(ielts|english)\b/i;
 export const taughtAtSpeakeasy = (text: string) => AT_SPEAKEASY.test(text);
 
@@ -51,7 +50,6 @@ const ICONS: [RegExp, Icon][] = [
   [/ielts/i, BookOpenCheck],
   [/kids/i, Sparkles],
   [/spoken|english/i, MessagesSquare],
-  [/japanese|jlpt/i, Languages],
   [/admission/i, School],
   [/scholarship/i, Award],
   [/sop|moi|statement|motivation/i, FilePen],

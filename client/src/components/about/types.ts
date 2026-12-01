@@ -48,9 +48,30 @@ export type Partner = {
   url?: string;
 };
 
+/** A named company Study Hub BD actually works with, shown as a large card
+ *  above the destination list. Only a real, agreed relationship goes here. */
+export type FeaturedPartner = {
+  name: string;
+  /** What they do for the office, shown as the card's label,
+   *  e.g. "Technical partner". */
+  role: string;
+  url?: string;
+  blurb: string;
+  /** Logo for a light background (dark ink). */
+  logo?: string;
+  /** Light version of the logo, for the card's navy stage. */
+  logoOnDark?: string;
+  /** Optional "#RRGGBB": tints the light behind the logo. */
+  brandColor?: string;
+};
+
 export type PartnersContent = {
   eyebrow: string;
   title: string;
   lead: string;
   items: Partner[];
+  /** Optional: the real partners that lead the section. */
+  featured?: FeaturedPartner[];
+  /** Optional: one line under the title when featured partners show. */
+  featuredLead?: string;
 };

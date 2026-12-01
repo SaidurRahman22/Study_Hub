@@ -51,7 +51,6 @@ function helpFor(source: string, options: string[]): string {
   const s = source.toLowerCase();
   let guess = "";
   if (/ielts|english|speakeasy/.test(s)) guess = "IELTS preparation";
-  else if (/japanese|jlpt/.test(s)) guess = "Japanese language";
   else if (/scholarship/.test(s)) guess = "Scholarship";
   else if (/bank|financ/.test(s)) guess = "Bank support and financial documents";
   else if (/visa|sop|moi|document|ssw|titp|job|work/.test(s)) guess = "Student visa and documents";

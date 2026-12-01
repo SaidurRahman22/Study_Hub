@@ -295,12 +295,15 @@ export function ImageField({
   path,
   hint,
   ratio = '4 / 3',
+  fit = 'cover',
 }: {
   label: string;
   path: string;
   hint?: string;
   /** the shape the site shows it at, for the preview */
   ratio?: string;
+  /** 'contain' for logos and wordmarks, which a cover crop cuts off */
+  fit?: 'cover' | 'contain';
 }) {
   const { read, update } = useContentStore();
   const value = (read(path) as string) ?? '';
@@ -334,7 +337,7 @@ export function ImageField({
           style={{ aspectRatio: ratio }}
         >
           {value ? (
-            <img src={value} alt="" className="h-full w-full object-cover" />
+            <img src={value} alt="" className={`h-full w-full ${fit === 'contain' ? 'object-contain p-2' : 'object-cover'}`} />
           ) : (
             <div className="grid h-full place-items-center text-xs text-muted-foreground">
               No image

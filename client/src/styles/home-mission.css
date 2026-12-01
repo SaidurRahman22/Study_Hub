@@ -1,0 +1,452 @@
+/* ====================================================================== *
+ *  HOME: WHAT WE HOLD TO (components/home/WhyUs.tsx, WhatWeHoldTo)       *
+ *                                                                        *
+ *  1. The mission card: an inset navy panel on the white ground. A short *
+ *     headline whose last words get a gold underline, then the promises  *
+ *     as steps on one gold line that ends in the brand's arch.           *
+ *     Vertical on a phone, horizontal from 48rem.                        *
+ *  2. The values: light, arch-badged cards, 3 to 6 of them.              *
+ *                                                                        *
+ *  Motion: every hidden starting state lives inside                      *
+ *  prefers-reduced-motion: no-preference AND [data-armed="true"]         *
+ *  :not([data-in="true"]) (see about/useInView.ts), so without JS,       *
+ *  without IntersectionObserver or with reduced motion the finished      *
+ *  section is what renders. Entrances use the separate `translate` /     *
+ *  `scale` properties so they never fight a transform elsewhere.         *
+ *  No rule here sets `margin: 0` (it would kill Tailwind mt-*).          *
+ * ====================================================================== */
+
+/* --- 1. the mission card ---------------------------------------------- */
+
+.hm-ms {
+  --node: 3rem;
+  --end-w: 1.75rem;
+  --end-h: 2.1rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(18px, 2.4vw, 28px);
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(
+      48rem 30rem at 88% 30%,
+      rgba(255, 255, 255, 0.05),
+      transparent 65%
+    ),
+    var(--color-ink-field);
+  color: #fff;
+}
+
+/* the doorway the road runs into (wide screens only): its feet stand on
+   the line, so the last step ends at the arch, the seat abroad. On a
+   phone the road is vertical and ends in the small arch instead. */
+.hm-ms-arch {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .hm-ms-arch {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - var(--node) / 2);
+    width: clamp(10rem, 15vw, 14rem);
+    height: clamp(12rem, 18vw, 16.8rem);
+    fill: none;
+    stroke: var(--color-golden);
+    stroke-width: 0.3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+  .hm-ms-end {
+    display: none;
+  }
+  .hm-ms-road .hm-ms-steps {
+    padding-right: 0;
+  }
+}
+
+.hm-ms .hm-ms-k {
+  color: var(--color-golden);
+}
+
+.hm-ms-head {
+  padding-top: 0.85rem;
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.15rem + 3.5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: balance;
+}
+/* each word rises out of its own clip, once */
+.hm-ms-w {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hm-ms-wi {
+  display: inline-block;
+  translate: 0 0;
+}
+/* the destination: a gold underline drawn under the last words */
+.hm-ms-mark {
+  background-image: linear-gradient(var(--color-golden), var(--color-golden));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.075em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* --- the road: steps on one line --------------------------------------- */
+
+.hm-ms-road {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.hm-ms-steps {
+  display: grid;
+  gap: 1.75rem;
+  padding-left: 0;
+  list-style: none;
+  padding-bottom: calc(var(--end-h) + 1rem);
+}
+.hm-ms-step {
+  position: relative;
+  min-height: var(--node);
+  padding-left: calc(var(--node) + 1.1rem);
+}
+.hm-ms-node {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  background: var(--color-ink-field);
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-golden),
+    0 0 0 6px var(--color-ink-field);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-golden);
+}
+.hm-ms-step-text {
+  padding-top: 0.6rem;
+}
+.hm-ms-step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: #fff;
+  text-wrap: balance;
+}
+.hm-ms-step-body {
+  padding-top: 0.55rem;
+  max-width: 34ch;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: #b4bfd0;
+}
+
+/* the line, vertical on a phone: node centre to the arch's crown */
+.hm-ms-line {
+  position: absolute;
+  left: calc(var(--node) / 2 - 1px);
+  top: calc(var(--node) / 2);
+  bottom: calc(var(--end-h) - 0.2rem);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.hm-ms-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-golden);
+  transform-origin: 50% 0;
+  scale: 1 1;
+}
+.hm-ms-end {
+  position: absolute;
+  left: calc(var(--node) / 2 - var(--end-w) / 2);
+  bottom: 0;
+  width: var(--end-w);
+  height: var(--end-h);
+  fill: var(--color-ink-field);
+  stroke: var(--color-golden);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (min-width: 48rem) {
+  .hm-ms-steps {
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-bottom: 0;
+    padding-right: calc(var(--end-w) + 1rem);
+  }
+  .hm-ms-step {
+    padding-left: 0;
+    padding-top: calc(var(--node) + 1.35rem);
+  }
+  .hm-ms-step-text {
+    padding-top: 0;
+  }
+  /* horizontal: from the first node's centre, through the doorway */
+  .hm-ms-line {
+    left: calc(var(--node) / 2);
+    right: 0;
+    top: calc(var(--node) / 2 - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .hm-ms-fill {
+    transform-origin: 0 50%;
+  }
+  .hm-ms-end {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: calc(var(--node) / 2 - var(--end-h) + 1px);
+  }
+}
+
+/* --- 2. the values ------------------------------------------------------ */
+
+.hm-ms-vals-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+.hm-ms-vals-title {
+  font-size: var(--text-head);
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+.hm-ms-vals {
+  display: grid;
+  gap: 1rem;
+  padding-left: 0;
+  list-style: none;
+  padding-top: 1.5rem;
+}
+@media (min-width: 40rem) {
+  .hm-ms-vals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .hm-ms-vals {
+    gap: 1.25rem;
+  }
+  .hm-ms-vals[data-count="3"],
+  .hm-ms-vals[data-count="5"],
+  .hm-ms-vals[data-count="6"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 75rem) {
+  .hm-ms-vals[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hm-ms-val {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+  border-radius: 18px;
+  padding: clamp(1.4rem, 2.4vw, 1.9rem);
+  background: var(--color-ground-2);
+  translate: 0 0;
+  transition:
+    translate 250ms var(--ease-out),
+    background-color 250ms ease,
+    box-shadow 250ms ease;
+}
+.hm-ms-val-badge {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 2.6rem;
+  height: 3.15rem;
+  padding-bottom: 0.45rem;
+}
+.hm-ms-val-arch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-golden);
+  stroke-width: 1.75px;
+  transition: stroke-width 250ms ease;
+}
+.hm-ms-val-n {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-gold-deep);
+}
+.hm-ms-val-title {
+  font-size: var(--text-lead);
+  line-height: 1.22;
+  color: var(--color-ink);
+}
+.hm-ms-val-body {
+  grid-column: 1 / -1;
+  padding-top: 0.9rem;
+}
+/* from two columns up the badge sits above the title, card-like */
+@media (min-width: 40rem) {
+  .hm-ms-val {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+  }
+  .hm-ms-val-title {
+    padding-top: 1.25rem;
+  }
+  .hm-ms-val-body {
+    padding-top: 0.55rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-ms-val:hover {
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--color-hairline),
+      0 22px 44px -28px rgba(15, 26, 46, 0.45);
+  }
+  .hm-ms-val:hover .hm-ms-val-arch {
+    stroke-width: 2.75px;
+  }
+}
+
+/* --- entrance ----------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the card settles in */
+  .hm-ms[data-armed="true"] {
+    transition:
+      opacity 700ms var(--ease-out),
+      translate 900ms var(--ease-expo);
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  /* the doorway draws itself */
+  .hm-ms[data-armed="true"] .hm-ms-arch {
+    transition: stroke-dashoffset 1300ms var(--ease-in-out) 1750ms;
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-arch {
+    stroke-dashoffset: 1;
+  }
+
+  /* headline words rise, one after another */
+  .hm-ms[data-armed="true"] .hm-ms-wi {
+    transition: translate 850ms var(--ease-expo)
+      calc(180ms + var(--i, 0) * 45ms);
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-wi {
+    translate: 0 110%;
+  }
+
+  /* then the destination is underlined */
+  .hm-ms[data-armed="true"] .hm-ms-mark {
+    transition: background-size 900ms var(--ease-in-out)
+      calc(450ms + var(--words, 8) * 45ms);
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-mark {
+    background-size: 0% 0.075em;
+  }
+
+  /* the road draws from the first step to the arch ... */
+  .hm-ms[data-armed="true"] .hm-ms-fill {
+    transition: scale 1500ms var(--ease-in-out) 750ms;
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-fill {
+    scale: 1 0;
+  }
+
+  /* ... and each step arrives as the line reaches it */
+  .hm-ms[data-armed="true"] .hm-ms-node {
+    transition:
+      opacity 400ms var(--ease-out),
+      scale 600ms var(--ease-expo);
+    transition-delay: calc(750ms + var(--i, 0) * 1300ms / var(--n, 3));
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-node {
+    opacity: 0;
+    scale: 0.7;
+  }
+  .hm-ms[data-armed="true"] .hm-ms-step-text {
+    transition:
+      opacity 600ms var(--ease-out),
+      translate 800ms var(--ease-expo);
+    transition-delay: calc(870ms + var(--i, 0) * 1300ms / var(--n, 3));
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-step-text {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  .hm-ms[data-armed="true"] .hm-ms-end {
+    transition:
+      opacity 500ms var(--ease-out),
+      translate 700ms var(--ease-expo);
+    transition-delay: 1950ms;
+  }
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-end {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  /* values: a short stagger. `transform` carries the entrance and
+     `translate` the hover lift, so the two never share a transition. */
+  .hm-ms-vals[data-armed="true"] > .hm-ms-val {
+    transition:
+      opacity 650ms var(--ease-out) calc(var(--i, 0) * 80ms),
+      transform 750ms var(--ease-expo) calc(var(--i, 0) * 80ms),
+      translate 250ms var(--ease-out),
+      background-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+  .hm-ms-vals[data-armed="true"]:not([data-in="true"]) > .hm-ms-val {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* horizontal road: it grows sideways, not downwards */
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+  .hm-ms[data-armed="true"]:not([data-in="true"]) .hm-ms-fill {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .hm-ms-val:hover {
+    translate: 0 -4px;
+  }
+}

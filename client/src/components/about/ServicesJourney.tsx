@@ -35,10 +35,9 @@ const STAGES: {
     key: "prepare",
     label: "Prepare",
     title: "Language and test preparation",
-    // Not "all taught at Speakeasy": Japanese sits in this stage and is not
-    // confirmed as a Speakeasy course (the centre is published as "IELTS
-    // and English"). Say only what is published.
-    line: "IELTS and English at Speakeasy, our in-house centre, plus Japanese language preparation.",
+    // The centre is published as "IELTS and English". Say only what is
+    // published.
+    line: "IELTS and English at Speakeasy, our in-house centre.",
   },
   {
     key: "apply",

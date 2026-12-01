@@ -173,9 +173,6 @@
   aspect-ratio: 3 / 2;
   background: var(--color-ground-3);
 }
-.ie-photo-jp {
-  aspect-ratio: 1200 / 812;
-}
 .ie-photo picture {
   display: contents;
 }
@@ -869,55 +866,6 @@
   }
 }
 
-/* --- Japanese ------------------------------------------------------------------ */
-
-.ie-levels {
-  display: grid;
-  gap: 0.75rem;
-  list-style: none;
-  padding: 0;
-}
-@media (min-width: 40rem) {
-  .ie-levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.ie-levels li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 0.2rem 0.75rem;
-  padding: 1rem 1.1rem;
-  border-radius: 18px;
-  background: var(--color-ground-2);
-  transition:
-    background-color var(--dur-ui) ease,
-    translate var(--dur-ui) var(--ease-out);
-}
-.ie-levels li:hover {
-  background: var(--color-ground-3);
-  translate: 0 -2px;
-}
-.ie-level-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.3rem;
-}
-.ie-level-time {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: var(--color-ink-field);
-  color: var(--color-golden);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.ie-level-desc {
-  grid-column: 1 / -1;
-  font-size: var(--text-small);
-  line-height: 1.45;
-  color: var(--color-ink-soft);
-}
-
 /* --- questions ----------------------------------------------------------------- */
 
 .ie-faq {
@@ -1012,8 +960,7 @@
     animation-delay: calc(var(--i, 0) * 85ms + 250ms);
   }
   .ie-versions > li,
-  .ie-places > li,
-  .ie-levels > li {
+  .ie-places > li {
     animation: ie-in 620ms var(--ease-expo) both;
     animation-delay: calc(var(--i, 0) * 90ms + 80ms);
   }
@@ -1024,7 +971,6 @@
   [data-armed="true"]:not([data-in="true"]) .ie-mock,
   [data-armed="true"]:not([data-in="true"]) .ie-versions > li,
   [data-armed="true"]:not([data-in="true"]) .ie-places > li,
-  [data-armed="true"]:not([data-in="true"]) .ie-levels > li,
   [data-armed="true"]:not([data-in="true"]) .ie-bar-seg {
     animation-play-state: paused;
   }

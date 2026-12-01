@@ -207,9 +207,80 @@ export default function AboutPage() {
               <ImageField
                 label="Logo (optional)"
                 path={`${base}.logo`}
+                  fit="contain"
                 ratio="3 / 2"
                 hint="Shown instead of the monogram. A logo on a transparent background (PNG) looks best; uploads keep the transparency."
               />
+            </>
+          )}
+        />
+      </Section>
+
+      <Section
+        title="Featured partners"
+        note="Real companies the office works with, shown as large cards at the top of Our partners. With at least one here, the partner tiles above drop to one quieter row, headed by the Small heading and Lead. With the list empty, the section is unchanged."
+      >
+        <TextAreaField
+          label="Line beside the title (featured partners only)"
+          path="about.partners.featuredLead"
+          rows={2}
+          hint="Shown only when there is at least one featured partner. Leave empty for none."
+        />
+        <ObjectListField
+          label="Featured partners"
+          path="about.partners.featured"
+          noun="featured partner"
+          newItem={() => ({
+            name: '',
+            role: '',
+            url: '',
+            blurb: '',
+            logo: '',
+            logoOnDark: '',
+            brandColor: '',
+          })}
+          titleOf={(p) => [p.name, p.role].filter(Boolean).join(', ')}
+          render={(base) => (
+            <>
+              <Row>
+                <TextField label="Name" path={`${base}.name`} />
+                <TextField
+                  label="Role"
+                  path={`${base}.role`}
+                  placeholder="Technical partner"
+                  hint="The label on the card, e.g. Technical partner, IELTS training partner."
+                />
+              </Row>
+              <Row>
+                <TextField
+                  label="Website"
+                  path={`${base}.url`}
+                  placeholder="https://"
+                />
+                <TextField
+                  label="Brand colour (optional)"
+                  path={`${base}.brandColor`}
+                  placeholder="#RRGGBB"
+                  hint="Tints the soft light behind the logo. Leave empty for gold."
+                />
+              </Row>
+              <TextAreaField label="Blurb" path={`${base}.blurb`} rows={3} />
+              <Row>
+                <ImageField
+                  label="Logo"
+                  path={`${base}.logo`}
+                  fit="contain"
+                  ratio="3 / 2"
+                  hint="Dark ink on a transparent background (SVG or PNG). Used if there is no light version."
+                />
+                <ImageField
+                  label="Logo on dark"
+                  path={`${base}.logoOnDark`}
+                  fit="contain"
+                  ratio="3 / 2"
+                  hint="A light version for dark backgrounds: the card shows the logo on navy."
+                />
+              </Row>
             </>
           )}
         />
@@ -251,9 +322,33 @@ export default function AboutPage() {
 
       <Section
         title="Mission"
-        note="Shown on the Home page only, as the large statement under 'Our mission'."
+        note="The navy 'Our mission' card on the Home page: a short headline, then the promises as numbered steps joined by a gold line."
       >
-        <TextAreaField label="Mission" path="about.mission" rows={3} />
+        <TextField
+          label="Headline"
+          path="about.missionHeadline"
+          hint="Keep it to 6 to 10 words. The last few words get the gold underline automatically."
+        />
+        <ObjectListField
+          label="Steps"
+          path="about.missionPillars"
+          noun="step"
+          note="2 to 4 steps work best; 3 is the design. Each is a short title and one line."
+          newItem={() => ({ title: '', body: '' })}
+          titleOf={(p) => String(p.title || '')}
+          render={(base) => (
+            <>
+              <TextField label="Title" path={`${base}.title`} />
+              <TextAreaField label="One line" path={`${base}.body`} rows={2} />
+            </>
+          )}
+        />
+        <TextAreaField
+          label="Full mission sentence (for reference)"
+          path="about.mission"
+          rows={3}
+          hint="Not shown on the site any more; kept as the long form of the headline and steps above."
+        />
       </Section>
 
       <Section

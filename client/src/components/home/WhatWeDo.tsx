@@ -47,7 +47,7 @@ const STAGES: {
     key: "prepare",
     label: "Prepare",
     title: "IELTS and language training",
-    body: "IELTS and Spoken English at Speakeasy, our in-house centre, plus Japanese language preparation. Trained for the score your offer asks for.",
+    body: "IELTS and Spoken English at Speakeasy, our in-house centre. Trained for the score your offer asks for.",
     photo: "/images/home/do-prepare.jpg",
     alt: "A student filling in an exam answer sheet with a pencil",
     href: "/ielts",

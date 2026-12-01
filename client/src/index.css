@@ -292,8 +292,8 @@
  *  Consequence of declaring the brand tokens above: `text-golden` on the
  *  other eight pages now renders gold instead of falling back to the
  *  inherited ink, and on their light grounds the brand gold is 2.1:1.
- *  Outside the landing page it therefore takes the deeper tone. Two
- *  buttons (IELTS, Japanese) put white on a gold fill at 1.9:1; a gold
+ *  Outside the landing page it therefore takes the deeper tone. A
+ *  button (IELTS) put white on a gold fill at 1.9:1; a gold
  *  fill carries the ink instead.
  * ---------------------------------------------------------------------- */
 .text-golden,

@@ -976,6 +976,424 @@
   }
 }
 
+/* --- featured partners: the real ones, leading the section ------------- */
+
+.pf-head {
+  display: grid;
+  gap: 0.9rem 3rem;
+}
+.pf-title {
+  margin-top: 0.4rem;
+}
+/* Wide: the rule and title stacked on the left, the line on the right
+   with its last line on the title's baseline row. */
+@media (min-width: 64rem) {
+  .pf-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "rule lead"
+      "title lead";
+    grid-template-rows: auto auto;
+    align-content: end;
+  }
+  .pf-head .lp-rule {
+    grid-area: rule;
+    align-self: end;
+  }
+  .pf-title {
+    grid-area: title;
+  }
+  .pf-lead {
+    grid-area: lead;
+    align-self: end;
+  }
+}
+
+.pf-grid {
+  display: grid;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 60rem) {
+  .pf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-grid[data-count="1"] {
+    grid-template-columns: minmax(0, 40rem);
+  }
+}
+.pf-item {
+  display: flex;
+  transition:
+    opacity 900ms var(--ease-expo),
+    translate 900ms var(--ease-expo);
+  transition-delay: calc(var(--pf-i, 0) * 140ms);
+}
+
+.pf-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--color-hairline);
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(15, 26, 46, 0.03),
+    0 34px 60px -44px rgba(15, 26, 46, 0.4);
+  transition:
+    translate 500ms var(--ease-out),
+    box-shadow 400ms var(--ease-out),
+    border-color var(--dur-ui) ease;
+}
+/* Hover lifts the card a little; no 3D tilt and no pointer glare, unlike
+   the team cards: a tilted card rasterises its text soft, and a white
+   glare greyed the blurb. The light lives on the navy stage (below). */
+.pf-card:hover {
+  border-color: color-mix(in srgb, var(--color-golden) 55%, transparent);
+  box-shadow:
+    0 1px 0 rgba(15, 26, 46, 0.03),
+    0 44px 70px -42px rgba(15, 26, 46, 0.5);
+}
+
+/* the stage: navy, lit from below, with the gate standing on its sill */
+.pf-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: clamp(2.25rem, 4vw, 3rem) clamp(1rem, 3vw, 1.5rem) 0;
+  /* gold from the sill, and a breath of the partner's own colour behind
+     the logo (--pf-accent, from brandColor; gold when there is none) */
+  background:
+    radial-gradient(
+      13rem 7.5rem at 50% 70%,
+      color-mix(in srgb, var(--pf-accent, var(--color-golden)) 15%, transparent),
+      transparent 75%
+    ),
+    radial-gradient(
+      26rem 15rem at 50% 100%,
+      color-mix(in srgb, var(--color-golden) 18%, transparent),
+      transparent 70%
+    ),
+    var(--color-ink-field);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-golden) 45%, transparent);
+}
+.pf-stage[data-tone="light"] {
+  background:
+    radial-gradient(
+      26rem 15rem at 50% 100%,
+      color-mix(in srgb, var(--color-golden) 16%, transparent),
+      transparent 70%
+    ),
+    var(--color-ground-2);
+}
+.pf-gate {
+  position: relative;
+  width: min(100%, 21rem);
+}
+/* Tablet: one card per row is too wide to stand on end, so the stage
+   moves to the left and the gate stands on its sill at the bottom. */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .pf-card {
+    flex-direction: row;
+  }
+  .pf-stage {
+    flex: 0 0 48%;
+    align-items: flex-end;
+    padding-inline: 0.85rem;
+    border-bottom: 0;
+    border-right: 1px solid color-mix(in srgb, var(--color-golden) 45%, transparent);
+  }
+}
+.pf-arch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pf-arch-fill {
+  fill: rgba(255, 255, 255, 0.05);
+  transition: fill var(--dur-ui) ease;
+}
+.pf-stage[data-tone="light"] .pf-arch-fill {
+  fill: #fff;
+}
+/* viewBox-unit strokes, no non-scaling-stroke: see .ab-arch-line above */
+.pf-arch-line,
+.pf-arch-echo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.pf-arch-line {
+  stroke: var(--color-golden);
+  stroke-width: 1.25;
+  transition: stroke-dashoffset 1700ms var(--ease-expo) 250ms;
+}
+.pf-arch-echo {
+  stroke: color-mix(in srgb, var(--color-golden) 38%, transparent);
+  stroke-width: 0.6;
+  transition: stroke-dashoffset 2000ms var(--ease-expo) 450ms;
+}
+.pf-card:hover .pf-stage[data-tone="dark"] .pf-arch-fill {
+  fill: rgba(255, 255, 255, 0.08);
+}
+.pf-logo-wrap {
+  position: absolute;
+  left: 50%;
+  /* Seated low, around the springing line (y 96 of 132), where the
+     doorway is at its full width: 74% of the gate clears the gold line
+     at the logo's top corners, and stays wide enough (220px and up) for
+     bandeasy's "powered by leaf" line, which is lost below ~200px. */
+  bottom: 9%;
+  width: 74%;
+  height: 36%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 800ms var(--ease-expo) 700ms,
+    translate 900ms var(--ease-expo) 700ms;
+}
+.pf-logo-wrap picture {
+  display: contents;
+}
+.pf-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: scale 600ms var(--ease-out);
+}
+.pf-card:hover .pf-logo {
+  scale: 1.035;
+}
+.pf-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+}
+.pf-stage[data-tone="light"] .pf-wordmark {
+  color: var(--color-ink);
+}
+.pf-num {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.35rem;
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.62);
+}
+.pf-stage[data-tone="light"] .pf-num {
+  color: var(--color-ink-mute);
+}
+/* one pass of light over the stage on hover (motion only, see below) */
+.pf-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 -60%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.09) 50%,
+    transparent 62%
+  );
+  translate: -55% 0;
+  opacity: 0;
+}
+
+.pf-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.6vw, 2.1rem) clamp(1.4rem, 2.8vw, 2.25rem)
+    clamp(1.4rem, 2.4vw, 1.9rem);
+}
+.pf-role {
+  margin-inline: 0;
+  margin-bottom: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-gold-deep);
+}
+.pf-role span {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.6rem;
+}
+.pf-role span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-golden);
+  transform-origin: 0 50%;
+  transition:
+    scale 900ms var(--ease-expo) 500ms,
+    width 500ms var(--ease-out);
+}
+.pf-card:hover .pf-role span::after {
+  width: 100%;
+}
+.pf-name {
+  margin-top: 0.85rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.35rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+.pf-blurb {
+  margin-top: 0.75rem;
+  margin-inline: 0;
+  margin-bottom: 0;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  max-width: 54ch;
+}
+.pf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+}
+.pf-visit {
+  min-height: 48px;
+}
+.pf-host {
+  font-size: var(--text-small);
+  color: var(--color-ink-mute);
+  letter-spacing: 0.01em;
+}
+
+/* the destination list, once real partners lead: smaller and quieter */
+.pt-net-head {
+  display: grid;
+  gap: 0.5rem 3rem;
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--color-hairline);
+}
+@media (min-width: 64rem) {
+  .pt-net-head {
+    /* same columns as the head above, so both lines share a left edge */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+.pt-net-title {
+  margin-inline: 0;
+  margin-bottom: 0;
+  font-size: var(--text-lead);
+  color: var(--color-ink);
+}
+.pt-net-lead {
+  margin-inline: 0;
+  margin-bottom: 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  max-width: 56ch;
+}
+.pt-rails-quiet {
+  margin-top: 1.5rem;
+}
+.pt-rails-quiet .pt-tile {
+  min-width: 0;
+  gap: 0.7rem;
+  padding: 0.6rem 1.1rem 0.6rem 0.75rem;
+  border-radius: 14px;
+  background: var(--color-ground-2);
+  border-color: transparent;
+}
+.pt-rails-quiet .pt-tile:hover {
+  background: #fff;
+  border-color: color-mix(in srgb, var(--color-golden) 60%, transparent);
+}
+.pt-rails-quiet .pt-crest {
+  width: 1.9rem;
+}
+.pt-rails-quiet .pt-crest path {
+  fill: #fff;
+  stroke-width: 2.25;
+}
+.pt-rails-quiet .pt-name {
+  font-size: var(--text-small);
+}
+.pt-rails-quiet .pt-country {
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the card rises (on the <li>, with `translate`, so the card's own
+     hover lift never fights it) */
+  .pf-item[data-armed="true"]:not([data-in="true"]) {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  /* the gate is traced, then the logo settles into it */
+  .pf-item[data-armed="true"]:not([data-in="true"]) .pf-arch-line,
+  .pf-item[data-armed="true"]:not([data-in="true"]) .pf-arch-echo {
+    stroke-dashoffset: 1;
+  }
+  .pf-item[data-armed="true"]:not([data-in="true"]) .pf-logo-wrap {
+    opacity: 0;
+    translate: -50% 14px;
+  }
+  /* and the rule draws under the role */
+  .pf-item[data-armed="true"]:not([data-in="true"]) .pf-role span::after {
+    scale: 0 1;
+  }
+  .pf-card:hover {
+    translate: 0 -4px;
+  }
+  .pf-card:hover .pf-stage::after {
+    translate: 55% 0;
+    opacity: 1;
+    transition:
+      translate 1200ms var(--ease-out),
+      opacity 250ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-card,
+  .pf-logo,
+  .pf-role span::after {
+    transition: none;
+  }
+  .pf-card:hover .pf-logo {
+    scale: none;
+  }
+}
+
 /* ====================================================================== *
  *  OUR SERVICES, as a three-stage journey                                *
  * ====================================================================== */

@@ -76,11 +76,10 @@
         },
         {
           "title": "Language and test preparation",
-          "body": "If your offer needs an IELTS score, you train for it at Speakeasy, in the same office. Japanese language preparation is available too.",
+          "body": "If your offer needs an IELTS score, you train for it at Speakeasy, in the same office.",
           "items": [
             "IELTS preparation and mock tests",
-            "Spoken English",
-            "Japanese language"
+            "Spoken English"
           ]
         },
         {
@@ -195,7 +194,7 @@
         "role": "Lead IELTS Trainer, Speakeasy",
         "photo": "/images/team/samin-yeaser-sabib.jpg",
         "thumb": "/images/home/sabib-face.jpg",
-        "bio": "Sabib leads the IELTS classes at Speakeasy. He teaches all four parts of the test, marks every Writing task with detailed feedback, and runs Speaking practice in the format of the real exam. Between classes, he is the teacher students come to with a question.",
+        "bio": "Sabib leads the IELTS classes at Speakeasy. He holds an overall band score of 8.5 in IELTS, is TEFL certified, and has taught IELTS and English in Dhaka. He is also the founder and CEO of Leaf IELTS & Spoken. At Speakeasy he teaches all four parts of the test, marks every Writing task with detailed feedback, and runs Speaking practice in the format of the real exam.",
         "teaches": [
           "IELTS",
           "Spoken English",
@@ -216,16 +215,22 @@
       },
       "members": [
         {
+          "name": "Deen Muhammed",
+          "role": "COO",
+          "photo": "/images/team/deen-muhammed.jpg",
+          "bio": "Runs the day-to-day operations of Study Hub BD, so every student's file moves smoothly from the first consultation to the visa."
+        },
+        {
           "name": "Syed Samin Yeaser Sabib",
           "role": "Lead IELTS Trainer, Speakeasy",
           "photo": "/images/team/samin-yeaser-sabib.jpg",
-          "bio": "Teaches all four parts of the IELTS test at Speakeasy and marks every Writing task with detailed feedback."
+          "bio": "IELTS band 8.5 and TEFL certified, with teaching experience in Dhaka. Founder and CEO of Leaf IELTS & Spoken, and lead IELTS trainer at Speakeasy."
         },
         {
           "name": "Mehedi Hasan Rudro",
-          "role": "Student Counsellor",
+          "role": "Manager",
           "photo": "/images/team/mehedi-hasan-rudro.jpg",
-          "bio": "The first person most students meet: course, country and budget, talked through honestly before any decision."
+          "bio": "Manages the Study Hub BD office and the team that handles each student's file."
         }
       ]
     },
@@ -233,6 +238,27 @@
       "eyebrow": "Where our students study",
       "title": "Our partners",
       "lead": "Universities, colleges and language schools across the countries we advise on, each one a place our counsellors can speak about honestly.",
+      "featuredLead": "Two companies we work with closely: one builds the tools you use on this site, the other prepares our students for IELTS.",
+      "featured": [
+        {
+          "name": "Envenox",
+          "role": "Technical partner",
+          "url": "https://envenox.com",
+          "blurb": "A software development and security firm that builds and runs the Study Hub BD website and the online tools students use.",
+          "logo": "/images/partners/envenox.svg",
+          "logoOnDark": "/images/partners/envenox-light.svg",
+          "brandColor": "#E11D2E"
+        },
+        {
+          "name": "bandeasy",
+          "role": "IELTS training partner",
+          "url": "https://bandeasy.org",
+          "blurb": "Prepares Study Hub BD students for IELTS Academic and General Training with practice built on the official test format and band descriptors.",
+          "logo": "/images/partners/bandeasy.png",
+          "logoOnDark": "/images/partners/bandeasy-light.png",
+          "brandColor": "#8C52FF"
+        }
+      ],
       "items": [
         {
           "name": "Universities and colleges",
@@ -277,13 +303,6 @@
           "url": ""
         },
         {
-          "name": "Japanese language schools",
-          "country": "Japan",
-          "mark": "JP",
-          "logo": "",
-          "url": ""
-        },
-        {
           "name": "Private universities",
           "country": "Cyprus",
           "mark": "CY",
@@ -312,6 +331,21 @@
       "lead": "{count} services in three stages: language training at Speakeasy, admissions and documents, then the visa and the money behind it. One team carries your file through all of them."
     },
     "mission": "To take students all the way from their first question to a university seat abroad: honest counselling first, an application we prepare ourselves, and a visa file we are willing to stand behind.",
+    "missionHeadline": "From your first question to a university seat abroad.",
+    "missionPillars": [
+      {
+        "title": "Honest counselling first",
+        "body": "Before anything is filed, you hear plainly what fits your results and your budget."
+      },
+      {
+        "title": "An application we prepare ourselves",
+        "body": "Your university application is written and assembled here, in our own office."
+      },
+      {
+        "title": "A visa file we stand behind",
+        "body": "We only send a visa file we are willing to put our own name to."
+      }
+    ],
     "vision": "To be the consultancy families in Tangail recommend to one another: known for telling a student the truth about their chances, their budget and their timeline before anyone pays a fee.",
     "valuesTitle": "What we hold to",
     "values": [
@@ -403,7 +437,6 @@
         "title": "Language Training",
         "items": [
           "IELTS Preparation & Mock Tests at Speakeasy",
-          "Japanese Language (N5 to Advanced)",
           "Spoken English at Speakeasy",
           "Kids English at Speakeasy"
         ]
@@ -468,11 +501,6 @@
       "id": "5",
       "title": "MOI, SOP, Assistance",
       "description": "Professional help with Motivation Letter and Statement of Purpose."
-    },
-    {
-      "id": "6",
-      "title": "Japanese Language",
-      "description": "JLPT, N5, N4, and JFT A2 courses with certified instructors."
     },
     {
       "id": "7",
@@ -1827,11 +1855,6 @@
         "author": "IELTS Student"
       },
       {
-        "id": "3",
-        "quote": "Japanese language classes were engaging and effective. The teachers made learning fun and practical. I'm now working in Japan!",
-        "author": "Japanese Language Student"
-      },
-      {
         "id": "4",
         "quote": "From visa documentation to bank support, every step was handled with care and expertise. Study Hub BD is the best!",
         "author": "Visa Applicant"
@@ -1958,122 +1981,6 @@
     },
     "ctaButton": ""
   },
-  "japanese": {
-    "hero": {
-      "badge": "Language Training",
-      "title": "Learn",
-      "titleHighlight": "Japanese",
-      "titleSuffix": "Like Never Before",
-      "description": "Master Japanese from N5 to advanced levels with our certified instructors and comprehensive curriculum.",
-      "ctaButton": "Enroll Now"
-    },
-    "courseStats": {
-      "classes": "16",
-      "perWeek": "4",
-      "support": "∞"
-    },
-    "courseFeatures": [
-      "One month, 16 classes",
-      "4 classes per week",
-      "Small batch sizes",
-      "Teacher's support"
-    ],
-    "programTitle": "Japanese language courses",
-    "programDescription": "We also offer Japanese language preparation for students heading to Japan. Classes are planned around the level you need and the date you need it by.",
-    "levels": [
-      {
-        "id": "1",
-        "level": "N5",
-        "duration": "4 weeks",
-        "description": "Beginner level - Basic Japanese for everyday conversations"
-      },
-      {
-        "id": "2",
-        "level": "N4",
-        "duration": "4 weeks",
-        "description": "Elementary level - Intermediate Japanese communication"
-      },
-      {
-        "id": "3",
-        "level": "JFT A2",
-        "duration": "4 weeks",
-        "description": "Pre-intermediate level - Practical Japanese for work and travel"
-      },
-      {
-        "id": "4",
-        "level": "Advanced",
-        "duration": "6 weeks",
-        "description": "Business and professional Japanese communication"
-      }
-    ],
-    "curriculum": [
-      {
-        "id": "1",
-        "title": "Hiragana & Katakana",
-        "description": "Master Japanese writing systems"
-      },
-      {
-        "id": "2",
-        "title": "Kanji",
-        "description": "Learn essential kanji characters"
-      },
-      {
-        "id": "3",
-        "title": "Grammar",
-        "description": "Comprehensive grammar structures and patterns"
-      },
-      {
-        "id": "4",
-        "title": "Conversation",
-        "description": "Real-world dialogue and speaking practice"
-      },
-      {
-        "id": "5",
-        "title": "Listening",
-        "description": "Comprehension of native speakers"
-      },
-      {
-        "id": "6",
-        "title": "Cultural Context",
-        "description": "Understanding Japanese culture and etiquette"
-      }
-    ],
-    "whyChooseUs": [
-      {
-        "id": "1",
-        "title": "Native Instructors",
-        "description": "Learn from certified native Japanese speakers."
-      },
-      {
-        "id": "2",
-        "title": "Structured Curriculum",
-        "description": "Follow JLPT standards and international guidelines."
-      },
-      {
-        "id": "3",
-        "title": "Interactive Classes",
-        "description": "Engaging lessons with real-world applications."
-      },
-      {
-        "id": "4",
-        "title": "Cultural Immersion",
-        "description": "Learn language in cultural context."
-      },
-      {
-        "id": "5",
-        "title": "Certificate Programs",
-        "description": "Recognized certifications upon completion."
-      },
-      {
-        "id": "6",
-        "title": "Career Support",
-        "description": "Guidance for Japanese job opportunities."
-      }
-    ],
-    "ctaTitle": "Start Your Japanese Learning Journey Today",
-    "ctaSubtitle": "Join our next batch and become fluent in Japanese with expert guidance.",
-    "ctaButton": ""
-  },
   "destinationsPage": {
     "heroTitle": "Study abroad in",
     "heroHighlight": "sixteen countries",
@@ -2169,10 +2076,6 @@
           "label": "IELTS at Speakeasy"
         },
         {
-          "value": "Japanese Language",
-          "label": "Japanese"
-        },
-        {
           "value": "Admission Support",
           "label": "University admission"
         },
@@ -2231,7 +2134,6 @@
       "Student visa and documents",
       "Bank support and financial documents",
       "IELTS preparation",
-      "Japanese language",
       "Scholarship",
       "Something else"
     ],
@@ -2333,7 +2235,7 @@
               "Police clearance certificates",
               "Visa application forms, appointment details and decision letters",
               "Notes of our counselling sessions with you, and our messages with you",
-              "Enrolment, attendance and results for IELTS, Spoken English or Japanese classes with us",
+              "Enrolment, attendance and results for IELTS or Spoken English classes with us",
               "Records of what you paid and when"
             ]
           },
@@ -2381,7 +2283,7 @@
                   "Our contract with you, and your explicit consent for health and police records"
                 ],
                 [
-                  "Run IELTS, Spoken English and Japanese classes",
+                  "Run IELTS and Spoken English classes",
                   "Enrolment details, attendance and class results",
                   "Our contract with you"
                 ],
@@ -2493,7 +2395,7 @@
                   "Kept longer only if tax law requires it"
                 ],
                 [
-                  "IELTS, Spoken English and Japanese course records",
+                  "IELTS and Spoken English course records",
                   "3 years from the end of your course",
                   "Deleted"
                 ],
@@ -2588,7 +2490,7 @@
               "Counselling on which course and which country suit you",
               "Shortlisting universities and preparing and submitting applications",
               "Helping you write your statement of purpose and motivation letters",
-              "IELTS, Spoken English and Japanese language training, taught in-house",
+              "IELTS and Spoken English training, taught in-house",
               "Preparing and filing your student visa application",
               "Preparing bank and financial documents for the application",
               "Guidance on scholarships you may be eligible for"
@@ -2650,7 +2552,7 @@
             "id": "language-training",
             "heading": "Language training",
             "body": [
-              "Our IELTS, Spoken English and Japanese classes are taught at our own centre, on the schedule given to you when you enrol.",
+              "Our IELTS and Spoken English classes are taught at our own centre, on the schedule given to you when you enrol.",
               "Your result depends on your own preparation and attendance. We do not guarantee a band score or a language level, and no honest trainer does. If you miss classes, we are not able to repeat them for you individually.",
               "We may change a timetable, a classroom or a trainer if we have to. We will tell you in advance where we can."
             ]
@@ -3087,7 +2989,7 @@
                 [
                   "Language training",
                   "Enrolment, attendance and assessment records",
-                  "Deliver IELTS, Spoken English and Japanese courses",
+                  "Deliver IELTS and Spoken English courses",
                   "Performance of the contract with the student",
                   "3 years from course end"
                 ],

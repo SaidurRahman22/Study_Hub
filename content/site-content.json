@@ -191,10 +191,10 @@
         }
       ],
       "trainer": {
-        "name": "Sabib",
+        "name": "Syed Samin Yeaser Sabib",
         "role": "Lead IELTS Trainer, Speakeasy",
-        "photo": "/images/team/sabib.jpg",
-        "thumb": "/images/home/trainer-face.jpg",
+        "photo": "/images/team/samin-yeaser-sabib.jpg",
+        "thumb": "/images/home/sabib-face.jpg",
         "bio": "Sabib leads the IELTS classes at Speakeasy. He teaches all four parts of the test, marks every Writing task with detailed feedback, and runs Speaking practice in the format of the real exam. Between classes, he is the teacher students come to with a question.",
         "teaches": [
           "IELTS",
@@ -210,33 +210,21 @@
       "ceo": {
         "name": "Amirul Islam",
         "role": "Founder and CEO",
-        "photo": "/images/team/ceo.jpg",
+        "photo": "/images/team/amirul-islam.jpg",
         "quote": "Every student deserves the honest answer about their chances, their budget and their timeline before they pay anyone anything.",
         "bio": "Amirul founded Study Hub BD to give students one place they can trust with the whole journey abroad. He leads the counselling, admissions and visa work, and holds the office to one rule: a student hears the truth first, and the paperwork follows."
       },
       "members": [
         {
-          "name": "Sabib",
+          "name": "Syed Samin Yeaser Sabib",
           "role": "Lead IELTS Trainer, Speakeasy",
-          "photo": "/images/team/sabib.jpg",
+          "photo": "/images/team/samin-yeaser-sabib.jpg",
           "bio": "Teaches all four parts of the IELTS test at Speakeasy and marks every Writing task with detailed feedback."
         },
         {
-          "name": "Nusrat Jahan",
-          "role": "Head of Admissions",
-          "photo": "/images/team/admissions.jpg",
-          "bio": "Shortlists the universities, prepares each application and follows it through until an offer arrives."
-        },
-        {
-          "name": "Tanvir Hossain",
-          "role": "Visa and Documentation Lead",
-          "photo": "/images/team/visa.jpg",
-          "bio": "Builds the visa file, from the bank papers to the statement of purpose, and checks it before anything is submitted."
-        },
-        {
-          "name": "Farhana Akter",
+          "name": "Mehedi Hasan Rudro",
           "role": "Student Counsellor",
-          "photo": "/images/team/counsellor.jpg",
+          "photo": "/images/team/mehedi-hasan-rudro.jpg",
           "bio": "The first person most students meet: course, country and budget, talked through honestly before any decision."
         }
       ]

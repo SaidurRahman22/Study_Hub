@@ -23,10 +23,17 @@ import "@/styles/about-sections.css";
  *  is text half the audience never reads. Hover adds lift and light, and *
  *  takes nothing away when it is absent.                                 *
  *                                                                        *
- *  PLACEHOLDERS: names, photos and bios are stand-ins from stock until   *
- *  the client supplies the real team. They live in site-content.json     *
- *  under about.team; replace the photo files in /images/team/ (keep the  *
- *  4:5 crop) and the names in the JSON, and nothing else changes.        *
+ *  REAL PEOPLE: the CEO and every member are the client's own staff,   *
+ *  with their own photographs (no stock, so no credit line). They live   *
+ *  in site-content.json under about.team and are edited from the admin   *
+ *  About page. A new photo goes in /images/team/ as a 4:5 JPEG with an   *
+ *  .avif beside it, under the person's own file name.                    *
+ *                                                                        *
+ *  THE GRID FOLLOWS THE HEAD COUNT. Four or more members sit in a row of *
+ *  four portrait cards. One or two would leave that row half empty, so   *
+ *  they switch to wide cards, photo beside the words, two to a row on a  *
+ *  desktop and stacked on a phone, where a swipe row of two would hide   *
+ *  half the team for no gain. Three keep the portrait cards, three wide. *
  * ====================================================================== */
 
 function ArchLine() {
@@ -124,9 +131,11 @@ function Member({ person, index }: { person: Person; index: number }) {
           />
           <ArchLine />
         </div>
-        <h3 className="tm-card-name">{person.name}</h3>
-        <p className="tm-card-role">{person.role}</p>
-        <p className="tm-card-bio">{person.bio}</p>
+        <div className="tm-card-text">
+          <h3 className="tm-card-name">{person.name}</h3>
+          <p className="tm-card-role">{person.role}</p>
+          <p className="tm-card-bio">{person.bio}</p>
+        </div>
       </article>
     </li>
   );
@@ -163,6 +172,7 @@ export default function TeamSection({ content }: { content: TeamContent }) {
           ref={grid.ref}
           {...grid.stateProps}
           className="tm-grid"
+          data-count={Math.min(content.members.length, 4)}
           aria-label="The team"
         >
           {content.members.map((m, i) => (

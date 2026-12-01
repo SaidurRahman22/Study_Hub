@@ -120,7 +120,7 @@ export default function AboutPage() {
           label="Portrait"
           path="about.speakeasy.trainer.photo"
           ratio="4 / 5"
-          hint="The tall portrait on About and the Services page. Upload a portrait (taller than wide)."
+          hint="The tall portrait on the About, Services and IELTS pages. Upload a portrait (taller than wide)."
         />
         <ImageField
           label="Small round photo"
@@ -138,7 +138,7 @@ export default function AboutPage() {
 
       <Section
         title="Meet our team"
-        note="The team block on About. The names and photos there now are placeholders until the real team is added."
+        note="The team block on About: the founder first, then the member cards. The trainer above also appears here as a member, so a change to his name or photo goes in both places."
       >
         <TextField label="Small heading" path="about.team.eyebrow" />
         <TextField label="Title" path="about.team.title" />
@@ -157,7 +157,7 @@ export default function AboutPage() {
           label="Team members"
           path="about.team.members"
           noun="member"
-          note="The cards under the founder, in this order."
+          note="The cards under the founder, in this order. One or two members show as wide cards, photo beside the words; three or more as a row of portrait cards."
           newItem={() => ({ name: '', role: '', photo: '', bio: '' })}
           titleOf={(m) => [m.name, m.role].filter(Boolean).join(', ')}
           render={(base) => (

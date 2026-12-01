@@ -2,7 +2,7 @@
  * Credits for every photograph bundled under `client/public/images`.
  *
  * Each picture was downloaded from Wikimedia Commons under a licence that permits
- * (except the team placeholders at the end, which are Freepik stock; see there)
+ * (except the entries marked `via: 'Freepik'`, which are Freepik stock)
  * commercial use, and re-encoded to JPEG (max 1600px on the long edge, quality 82).
  * Attribution for the CC BY files is a licence condition, so these lines must stay
  * visible on any page that renders the images.
@@ -367,68 +367,6 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     subject: 'country page: Denmark',
   },
 
-  // ----- Team placeholders (stock, Freepik free licence) -----
-  //
-  // STAND-INS until the client supplies photographs of the real team. These
-  // are licensed stock models, not the people named on the page. The Freepik
-  // free licence requires this attribution while they are in use; when a
-  // photo is replaced with the real person's, delete its entry here.
-  {
-    file: '/images/team/ceo.jpg',
-    title: 'Young male entrepreneur making eye contact against blue background',
-    creator: 'tonodiaz',
-    licence: 'Freepik free licence',
-    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
-    sourceUrl:
-      'https://www.magnific.com/free-photo/young-male-entrepreneur-making-eye-contact-against-blue-background_27507782.htm',
-    subject: 'team: CEO (placeholder)',
-    via: 'Freepik',
-  },
-  {
-    file: '/images/team/sabib.jpg',
-    title: 'Cheerful Indian man',
-    creator: 'pressfoto',
-    licence: 'Freepik free licence',
-    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
-    sourceUrl:
-      'https://www.magnific.com/free-photo/cheerful-indian-man_5633766.htm',
-    subject: 'team: IELTS trainer (placeholder)',
-    via: 'Freepik',
-  },
-  {
-    file: '/images/team/admissions.jpg',
-    title: 'Medium shot smiley woman with hijab',
-    creator: 'Freepik',
-    licence: 'Freepik free licence',
-    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
-    sourceUrl:
-      'https://www.magnific.com/free-photo/medium-shot-smiley-woman-with-hijab_19003400.htm',
-    subject: 'team: admissions (placeholder)',
-    via: 'Freepik',
-  },
-  {
-    file: '/images/team/visa.jpg',
-    title: 'Successful businessman',
-    creator: 'pressfoto',
-    licence: 'Freepik free licence',
-    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
-    sourceUrl:
-      'https://www.magnific.com/free-photo/successful-businessman_5633754.htm',
-    subject: 'team: visa (placeholder)',
-    via: 'Freepik',
-  },
-  {
-    file: '/images/team/counsellor.jpg',
-    title: 'Portrait of smiling Indian person posing in front of the camera',
-    creator: 'DC Studio',
-    licence: 'Freepik free licence',
-    licenceUrl: 'https://www.magnific.com/legal/terms-of-use',
-    sourceUrl:
-      'https://www.magnific.com/free-photo/portrait-smiling-indian-person-posing-front-camera_417583914.htm',
-    subject: 'team: counsellor (placeholder)',
-    via: 'Freepik',
-  },
-
   // ----- Contact page (stock, Freepik free licence; attribution required) -----
   {
     file: '/images/contact/consult.jpg',
@@ -707,5 +645,5 @@ export const IMAGE_CREDITS: ImageCredit[] = [
 ];
 
 /** The default source: every entry WITHOUT a `via` came from Wikimedia
- *  Commons. The team placeholders carry `via: 'Freepik'`. */
+ *  Commons. The Freepik stock entries carry `via: 'Freepik'`. */
 export const IMAGE_CREDIT_SOURCE = 'Wikimedia Commons';

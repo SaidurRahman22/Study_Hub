@@ -115,7 +115,15 @@ export function normalizeCountries(list: unknown): Country[] {
       cardPhoto: item.cardPhoto || base.cardPhoto,
     });
   }
-  return out.length ? out : COUNTRIES;
+  if (!out.length) return COUNTRIES;
+  /* A country the code ships but the saved list lacks was added after the
+   * admin last saved (the admin cannot remove one: each slug is a route).
+   * Show it from the built-in copy rather than hide a page the sitemap,
+   * the menus and the globe all point to. */
+  for (const c of COUNTRIES) {
+    if (!out.some((o) => o.slug === c.slug)) out.push(c);
+  }
+  return out;
 }
 
 /** The countries as the admin last saved them (or the built-in copy). */

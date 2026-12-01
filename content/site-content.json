@@ -26,9 +26,9 @@
       "badge": "Study abroad consultancy",
       "title": "Study abroad,",
       "titleHighlight": "start to finish",
-      "description": "Course and country advice, university applications, IELTS at Speakeasy, the visa file and the bank papers. One team takes you from your first question to a university in one of ten countries.",
+      "description": "Course and country advice, university applications, IELTS at Speakeasy, the visa file and the bank papers. One team takes you from your first question to a university in one of sixteen countries.",
       "ctaButton": "Start your application",
-      "learnMoreButton": "See the ten countries",
+      "learnMoreButton": "See all sixteen countries",
       "disclaimer": "We prepare and file the application. The decision rests with the university and the embassy.",
       "stats": [
         {
@@ -54,7 +54,7 @@
     "destinationsSection": {
       "title": "Where our students",
       "titleHighlight": "go",
-      "subtitle": "Ten countries, with the intakes we file for."
+      "subtitle": "Sixteen countries, with the intakes we file for."
     },
     "speakeasyBand": {
       "title": "IELTS at Speakeasy, under the same roof",
@@ -339,7 +339,7 @@
       },
       {
         "id": "3",
-        "title": "Ten countries, not one",
+        "title": "Sixteen countries, not one",
         "description": "We are not tied to a single destination, so the recommendation can follow your results and your budget."
       },
       {
@@ -1334,6 +1334,409 @@
       },
       "photo": "/images/country/denmark.jpg",
       "cardPhoto": "/images/country/card/denmark.jpg"
+    },
+    {
+      "slug": "germany",
+      "name": "Germany",
+      "flag": "🇩🇪",
+      "capital": "Berlin",
+      "language": "German, with English-taught programmes mostly at master's level",
+      "tagline": "No tuition at most public universities, but German opens the jobs",
+      "summary": "Germany is one of the five most popular study destinations for Bangladeshi students, mainly because most public universities charge no tuition, even to students from outside the EU. The exceptions matter: Baden-Württemberg charges non-EU students EUR 1,500 a semester, and some Bavarian universities such as TUM set their own fees. Every student must show EUR 11,904 for the first year, usually in a blocked account. The visa route from Dhaka changed recently: applications now start on the online Consular Services Portal, and an admission letter is needed before you can register.",
+      "culture": "Winters are grey and cold rather than extreme, with temperatures around freezing for weeks at a time, and summers are mild. Daily life in a university city can be managed in English at first, but forms, landlords, doctors and most part-time jobs work in German. Large Turkish and Arab communities mean halal meat and groceries are easy to find in Berlin, Munich, Frankfurt and other big cities, and much harder in small towns. Finding a room is the hardest part of arriving: student halls have waiting lists, and private rents in Munich, Berlin, Frankfurt and Hamburg are high.",
+      "educationSystem": "A bachelor's degree takes three to three and a half years and a master's one to two years. There are two kinds of public institution: research universities, and universities of applied sciences, which teach more practically and include placements. Most bachelor's degrees are taught in German, while English-taught options are concentrated at master's level and can be searched in the DAAD International Programmes database. A Bangladeshi HSC alone is usually not treated as equivalent to the German Abitur, so bachelor's applicants generally need a one-year Studienkolleg foundation course and its final exam, or prior university study at home; check your case in the DAAD admission database and with uni-assist before applying. Private universities must be state-recognised (staatlich anerkannt) for their degrees to count.",
+      "universities": [
+        {
+          "name": "Technical University of Munich (TUM)",
+          "city": "Munich",
+          "note": "Engineering, sciences and medicine; charges non-EU students EUR 2,000 to 6,000 a semester"
+        },
+        {
+          "name": "RWTH Aachen University",
+          "city": "Aachen",
+          "note": "One of Germany's largest technical universities, known for mechanical and electrical engineering"
+        },
+        {
+          "name": "Heidelberg University",
+          "city": "Heidelberg",
+          "note": "Germany's oldest university, founded in 1386; Baden-Württemberg's EUR 1,500 semester fee applies"
+        },
+        {
+          "name": "TU Dresden",
+          "city": "Dresden",
+          "note": "Large technical university in Saxony covering engineering, sciences, medicine and humanities"
+        },
+        {
+          "name": "Freie Universität Berlin",
+          "city": "Berlin",
+          "note": "Broad research university in the capital, strong in the humanities, social and natural sciences"
+        },
+        {
+          "name": "Rhine-Waal University of Applied Sciences",
+          "city": "Kleve",
+          "note": "Applied sciences university where around three quarters of programmes are taught in English"
+        }
+      ],
+      "opportunities": [
+        "Students from outside the EU may work 140 full days or 280 half days a year, or alternatively up to 20 hours a week during term, a choice added by the Skilled Immigration Act from March 2024. Compulsory internships do not count towards the limit, and student assistant jobs at the university are treated separately but must be reported to the immigration office. Confirm the current rule with your local Ausländerbehörde before taking a second job.",
+        "After graduating in Germany you can receive a residence permit of up to 18 months to look for work that matches your qualification, and during that time you may take any kind of job. You must show that you can support yourself while you search.",
+        "The EU Blue Card requires a gross salary of at least EUR 50,700 a year in 2026, or EUR 45,934.20 in shortage occupations and for graduates whose degree is less than three years old. The thresholds are reset every year, so check the figure for the year you apply.",
+        "The German Embassy in Dhaka has moved student visas to the online Consular Services Portal. Only applicants with a valid admission letter can register; documents are uploaded online, then submitted with biometrics at VFS. The old appointment waiting list has been closed, with its last appointments set for December 2026, and those still waiting must re-register on the portal. Waiting times have been long, so register as soon as the admission letter arrives and check the embassy website for the current timeline."
+      ],
+      "benefits": [
+        "Most public universities charge no tuition to anyone, including students from outside the EU; you pay only a semester contribution, which usually includes a regional public transport ticket.",
+        "The 18-month job-search permit allows any kind of work while you look for a graduate job.",
+        "Recent graduates qualify for the EU Blue Card at the lower salary threshold, which shortens the route from student to skilled worker.",
+        "Universities of applied sciences offer practical degrees with built-in placements, which help with the first job in Germany."
+      ],
+      "economy": "Germany's official skilled-immigration portal lists shortages in engineering, IT, healthcare and skilled trades, and these are where international graduates are most often hired. English is enough in parts of IT, research and some international firms, but most jobs, including most part-time work during study, expect German at B1 to B2 or better. Manufacturing has been under pressure in recent years, so engineering graduates should not assume an easy start. Students who learn German during the degree have a much wider choice of employers.",
+      "intakes": "October and April",
+      "cost": {
+        "tuitionLow": 300,
+        "tuitionHigh": 12000,
+        "livingLow": 11904,
+        "livingHigh": 15500,
+        "currency": "EUR",
+        "note": "Indicative only. Most public universities charge no tuition; the low figure is two semester contributions, which range from about EUR 150 to 400 a semester depending on the university. The high figure is a TUM master's programme at EUR 6,000 a semester; Baden-Württemberg charges non-EU students EUR 1,500 a semester, and private universities charge considerably more. For the visa you must show EUR 11,904 for the first year (EUR 992 a month), usually in a blocked account, as the German Embassy in Dhaka sets out for 2026; a BAföG reform under discussion could raise this figure from 2027. Living costs depend on rent: a room in student halls is far cheaper than a shared flat in Munich, where DAAD figures put a room at around EUR 790 a month. Health insurance is a separate monthly cost. Confirm fees with the university."
+      },
+      "photo": "/images/country/germany.jpg",
+      "cardPhoto": "/images/country/card/germany.jpg"
+    },
+    {
+      "slug": "france",
+      "name": "France",
+      "flag": "🇫🇷",
+      "capital": "Paris",
+      "language": "French, with English-taught programmes mainly at master's level and in business and engineering schools",
+      "tagline": "Public fees still low, but waivers are being cut back",
+      "summary": "France attracts students with public university fees that remain low by international standards, a large choice of English-taught master's programmes and a one-year job-search permit after a master's. Two rules changed in 2026. From the 2026-27 year, a decree of 19 May 2026 caps how many non-EU students a university may exempt from the higher international fees of EUR 2,902 a year for a bachelor's and EUR 3,950 for a master's, so most new students should now expect to pay them. And from 1 August 2026, visa applicants must show EUR 877.50 a month for living costs instead of EUR 615. Bangladeshi applicants apply through Campus France's Études en France procedure, including an interview in Dhaka, before the visa.",
+      "culture": "Paris and the north have mild summers and grey, damp winters; the south around Marseille and Montpellier is sunnier and warmer, and Grenoble and Strasbourg have colder winters. Paris has an established Bangladeshi community, and halal butchers and restaurants are easy to find in every large city. The hard parts are the French language and the paperwork: opening a bank account, renting, validating the residence permit online and dealing with the prefecture all happen in French, and rooms in Paris are scarce and expensive. Outside the business and engineering schools, campus life is less organised than in the UK or the US, so students need to be self-directed.",
+      "educationSystem": "French higher education follows the European pattern: a licence (bachelor's) takes three years, a master's two years and a doctorate usually three. Public universities award national degrees and teach mostly in French, so bachelor's applicants usually need French at around B2; English-taught programmes are mostly at master's level and in the grandes écoles, the selective engineering and business schools. Private schools are not all equal: check whether the school is recognised by the state and whether the programme leads to a national degree or carries the grade de master, rather than a school-only certificate. From Bangladesh, applications for most programmes go through Campus France's Études en France platform, followed by a Campus France interview at its office in the Alliance Française de Dhaka, and only then the visa application at VFS.",
+      "universities": [
+        {
+          "name": "Sorbonne Université",
+          "city": "Paris",
+          "note": "Arts, humanities, sciences and medicine in central Paris; most teaching is in French"
+        },
+        {
+          "name": "Université Paris-Saclay",
+          "city": "Gif-sur-Yvette",
+          "note": "Science, engineering and medicine cluster south of Paris, with many research-led master's programmes"
+        },
+        {
+          "name": "Université Grenoble Alpes",
+          "city": "Grenoble",
+          "note": "Science, engineering and technology in an Alpine city with a large research presence"
+        },
+        {
+          "name": "Université de Strasbourg",
+          "city": "Strasbourg",
+          "note": "Broad research university in the city that hosts the European Parliament"
+        },
+        {
+          "name": "Aix-Marseille Université",
+          "city": "Marseille",
+          "note": "One of France's largest universities, with campuses across Marseille and Aix-en-Provence"
+        },
+        {
+          "name": "INSA Lyon",
+          "city": "Lyon",
+          "note": "Public engineering school with a five-year integrated engineering degree, taught mainly in French"
+        }
+      ],
+      "opportunities": [
+        "Students from outside the EU may work up to 964 hours a year, which is 60 percent of the legal working year, counted from the date the residence permit is issued or validated. Going over the limit can lead to the permit being withdrawn or not renewed. No separate work authorisation is needed below that limit.",
+        "Graduates with a French master's, a licence professionnelle or an equivalent degree can apply for a one-year residence permit to look for work or start a company, often still called the APS. During that year they may work; to keep a job, it must relate to their studies and pay at least the salary set by the authorities, shown on service-public.gouv.fr as EUR 2,846.02 gross a month on 1 December 2026. The permit cannot be renewed, and graduates who have left France can apply for it up to four years after their degree. Moving on to a salaried or talent permit depends on the job and salary.",
+        "Decree 2026-385 of 19 May 2026 limits fee waivers for non-EU students at public universities to 30 percent of eligible students in 2026-27, 25 percent in 2027-28 and 20 percent after that. Students already exempted in 2025-26 keep their waiver until the end of their degree at the same university. Ask each university in writing whether you will pay the international fee before accepting an offer.",
+        "The living-cost requirement for a student visa rose from EUR 615 to EUR 877.50 a month on 1 August 2026, under decree 2026-526, which indexes the figure to the minimum wage, so it will move when the minimum wage changes. Since 1 July 2026, non-EU students on a study permit can claim state housing aid (APL) only if they hold a CROUS needs-based grant, have paid work, or are on an apprenticeship or professional training contract. Check both rules on France-Visas and service-public.gouv.fr when you apply."
+      ],
+      "benefits": [
+        "Even at the international rate, a public university master's costs EUR 3,950 a year in 2026-27, far below comparable fees in the UK or the USA, and doctoral students pay the national rate.",
+        "The 964-hour work allowance is generous by European standards and is counted over a year, so students can work more in holidays and less during exams.",
+        "A one-year post-study permit after a master's, which graduates can claim up to four years after the degree, gives time to find a job.",
+        "A French residence permit allows short trips within the Schengen area, and students who work alongside their studies can still apply for state housing aid from the CAF."
+      ],
+      "economy": "Most graduate jobs for international students are in the Paris region, in IT, engineering, finance, consulting and research, with further hubs in Lyon, Toulouse (aerospace) and Grenoble (technology). French is the working language in most companies, so graduates without professional French are largely limited to technology roles, research labs and multinationals. Business and engineering school graduates benefit from compulsory internships and alumni networks, which is a large part of what their higher fees pay for.",
+      "intakes": "September, and January at some schools",
+      "cost": {
+        "tuitionLow": 2902,
+        "tuitionHigh": 18000,
+        "livingLow": 10530,
+        "livingHigh": 16200,
+        "currency": "EUR",
+        "note": "Indicative only. The low figure is the international fee for a public university bachelor's in 2026-27; a master's is EUR 3,950, and a student who still receives a waiver pays the national rate of EUR 178 or EUR 255. Every student also pays the CVEC campus contribution of EUR 105 a year. Private schools, particularly business schools, usually charge about EUR 6,000 to 18,000 a year or more. For the visa you must show EUR 877.50 a month (about EUR 10,530 for twelve months) from 1 August 2026, which is the low living figure. Paris costs considerably more than the regions: Campus France estimates around EUR 1,350 a month in Paris against about EUR 940 elsewhere, mainly because of rent, and a room in a CROUS student residence is the cheapest option. Confirm the fee with the institution."
+      },
+      "photo": "/images/country/france.jpg",
+      "cardPhoto": "/images/country/card/france.jpg"
+    },
+    {
+      "slug": "finland",
+      "name": "Finland",
+      "flag": "🇫🇮",
+      "capital": "Helsinki",
+      "language": "Finnish and Swedish; English-taught degrees are available but charge non-EU students tuition",
+      "tagline": "English-taught degrees, a two-year job search, a tight job market",
+      "summary": "Finland offers English-taught degrees at state-funded universities, a study permit that covers the whole degree, and a two-year permit to look for work after graduating. Tuition for non-EU students on English-taught programmes typically runs from EUR 9,000 to 20,000 a year, and most universities offer partial or full tuition scholarships. Since 8 January 2026, graduates of a Finnish university bachelor's, master's or doctorate have a faster route to permanent residence, but the job market is weak: unemployment was 9.8 percent in the third quarter of 2026. Bangladeshi applicants have no Finnish embassy at home and prove their identity in New Delhi.",
+      "culture": "Winters are long, cold and dark: in late December Helsinki gets under six hours of daylight, and further north much less, while summers are short with very long days. The Bangladeshi community is small and concentrated in the Helsinki region, so students should not expect the support network of London or Toronto. Halal meat is sold in specialist shops in Helsinki, Espoo, Tampere and Turku but is scarce in smaller towns. Finns tend to be reserved at first, and the darkness in winter is the adjustment most international students mention; English is widely spoken, but social life and most jobs run in Finnish.",
+      "educationSystem": "Finland has two kinds of state-funded institution. Universities offer research-based degrees: a bachelor's takes three years and a master's two. Universities of applied sciences offer practical, work-oriented bachelor's degrees of three and a half to four and a half years, and their master's degrees normally require relevant work experience after the bachelor's. Programmes taught in Finnish or Swedish and all doctoral programmes are free; English-taught bachelor's and master's programmes charge non-EU students tuition. Applications go through the national Studyinfo service, joint application rounds run in January for the autumn intake, and non-EU applicants pay a EUR 100 application fee. From Bangladesh, the residence permit is applied for online in Enter Finland, identity is proven at the Embassy of Finland in New Delhi or a VFS centre in India, and Bangladeshi documents that need legalising must first be verified through VFS.",
+      "universities": [
+        {
+          "name": "University of Helsinki",
+          "city": "Helsinki",
+          "note": "Finland's oldest and largest university, founded in 1640, with a broad research base"
+        },
+        {
+          "name": "Aalto University",
+          "city": "Espoo",
+          "note": "Technology, business, and art and design; formed in 2010 by merging three Helsinki universities"
+        },
+        {
+          "name": "Tampere University",
+          "city": "Tampere",
+          "note": "Formed in 2019 from the University of Tampere and Tampere University of Technology"
+        },
+        {
+          "name": "University of Oulu",
+          "city": "Oulu",
+          "note": "Northern university with strong ICT and wireless communications research"
+        },
+        {
+          "name": "LUT University",
+          "city": "Lappeenranta",
+          "note": "Technology and business, with campuses in Lappeenranta and Lahti"
+        },
+        {
+          "name": "Metropolia University of Applied Sciences",
+          "city": "Helsinki",
+          "note": "Practical bachelor's degrees in engineering, IT, business and health care"
+        }
+      ],
+      "opportunities": [
+        "Students with a study residence permit may work in any field for an average of 30 hours a week, which the Finnish Immigration Service also expresses as 120 hours a month or 1,560 hours a year. Weeks above 30 hours are allowed if the yearly average stays within the limit, and practical training or a thesis that is part of the degree is not limited. This rule has applied since 2022; confirm with Migri before relying on extra hours in holidays.",
+        "After graduating you can apply for a residence permit to look for work for up to two years, which can be taken in up to three parts of at least six months each, and you can apply within five years of graduating. It carries an unrestricted right to work. You must show at least EUR 800 a month in funds for the period.",
+        "Since 8 January 2026, permanent residence normally requires six years of continuous residence, but a graduate with a university bachelor's, master's, licentiate or doctorate completed in Finland can apply without a minimum residence period if their Finnish or Swedish is developing, for example through 15 credits of language study. A bachelor's from a university of applied sciences does not qualify for this route. Check Migri's conditions, including which permit you must hold, before applying.",
+        "Further tightening was before Parliament in 2026: a bill (HE 79/2026) to let the authorities cancel a student's permit if the student receives social assistance, and a proposal for a one-year wait before a student's family can join them. Neither had been confirmed as in force when this was written on 1 December 2026, so check Migri's website before applying."
+      ],
+      "benefits": [
+        "The study residence permit is granted for the whole length of the degree, so there is no mid-course renewal.",
+        "The two-year job-search permit is long by European standards and can be split into parts and claimed up to five years after graduating.",
+        "Most universities offer their own tuition scholarships for non-EU students, and doctoral study is free.",
+        "A Finnish university degree now gives a direct route to permanent residence for graduates who learn some Finnish or Swedish."
+      ],
+      "economy": "Finland's labour market has been weak: Statistics Finland put unemployment at 9.8 percent in the third quarter of 2026, up from 9.2 percent a year earlier. International graduates are hired mostly in ICT and software, engineering, health technology and research, concentrated in the Helsinki region, Tampere and Oulu. English is enough in parts of the tech sector and at universities, but most other jobs, including much of the part-time work students rely on, require Finnish. Students who plan to stay should start Finnish in their first year.",
+      "intakes": "August or September, and January",
+      "cost": {
+        "tuitionLow": 9000,
+        "tuitionHigh": 20000,
+        "livingLow": 9600,
+        "livingHigh": 14400,
+        "currency": "EUR",
+        "note": "Indicative only. The tuition band is the one published by the official Study in Finland service for English-taught bachelor's and master's programmes; scholarships, usually partial or full tuition waivers, bring the real cost down for many students, but they rarely cover living costs and there are no Finnish government scholarships for degree students. For the residence permit the Finnish Immigration Service requires EUR 800 a month, or EUR 9,600 for a programme of a year or more, in the student's own bank account when applying, plus the first year's tuition unless a scholarship covers it; money from a sponsor must already be in the student's account. The requirement is lower if the university provides free accommodation. Study in Finland suggests budgeting EUR 900 to 1,200 a month, with Helsinki at the top of that range. Confirm the fee with the university."
+      },
+      "photo": "/images/country/finland.jpg",
+      "cardPhoto": "/images/country/card/finland.jpg"
+    },
+    {
+      "slug": "lithuania",
+      "name": "Lithuania",
+      "flag": "🇱🇹",
+      "capital": "Vilnius",
+      "language": "Lithuanian, with English-taught degree programmes at most universities",
+      "tagline": "Low EU tuition, with tighter permit rules since 2026",
+      "summary": "Lithuania offers EU degrees taught in English at fees that are low by European standards: at Kaunas University of Technology, most bachelor's programmes cost EUR 3,250 to 4,201 a year for 2026-27, although medicine costs more than EUR 12,000. Non-EU students need a temporary residence permit rather than a visa, and the rules were tightened twice in 2026. Since 22 May 2026, first- and second-year bachelor's students on new permits may work only 20 hours a week, and since 1 November 2026 most bachelor's applicants can no longer apply from inside Lithuania after arriving on a Schengen visa. It suits a student who wants a low-cost EU degree and accepts a small job market where Lithuanian matters.",
+      "culture": "Winters are long, dark and cold, with frost and snow normal from December to February, and the short daylight is often a harder adjustment for students from Bangladesh than the temperature itself. Summers are mild and bright. The Bangladeshi and wider South Asian community is small and concentrated in Vilnius and Kaunas, so students should not expect the community support available in London or Toronto. Halal meat is sold in a limited number of specialist shops in the larger cities rather than in ordinary supermarkets, and most students cook for themselves. Younger people commonly speak English, but official paperwork and most part-time jobs are in Lithuanian.",
+      "educationSystem": "Higher education is divided between universities, which award academic bachelor's, master's and doctoral degrees, and colleges (kolegijos), which award professional bachelor's degrees. A bachelor's degree takes three to four years and a master's one to two; medicine is an integrated six-year programme. Both state and private institutions teach in English, mostly in Vilnius and Kaunas. Foreign school-leaving certificates are assessed against the Lithuanian standard through the Centre for Quality Assessment in Higher Education (SKVC), and the residence permit application needs a mediation letter from the university, so admission comes first. Since 22 May 2026 the total time a student can spend on study-based residence permits is capped at eight years.",
+      "universities": [
+        {
+          "name": "Vilnius University",
+          "city": "Vilnius",
+          "note": "Founded in 1579; the country's oldest and largest university"
+        },
+        {
+          "name": "Kaunas University of Technology",
+          "city": "Kaunas",
+          "note": "Engineering, informatics and technology; 2026-27 bachelor's fees of EUR 3,250 to 5,676 for foreign students"
+        },
+        {
+          "name": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+          "city": "Vilnius",
+          "note": "Engineering, architecture and aviation"
+        },
+        {
+          "name": "Lithuanian University of Health Sciences",
+          "city": "Kaunas",
+          "note": "Medicine, dentistry, pharmacy and veterinary medicine taught in English"
+        },
+        {
+          "name": "Vytautas Magnus University",
+          "city": "Kaunas",
+          "note": "Broad university organised on a liberal-arts model"
+        },
+        {
+          "name": "Klaipėda University",
+          "city": "Klaipėda",
+          "note": "In the country's port city; marine and coastal sciences"
+        }
+      ],
+      "opportunities": [
+        "Since 22 May 2026, non-EU students in the first and second year of a bachelor's degree may work up to 20 hours a week, not counting holidays and placements. Third- and fourth-year bachelor's students, master's and doctoral students may work up to 40 hours a week. The 20-hour limit applies to permits issued on or after that date.",
+        "Graduates may apply for a 12-month temporary residence permit to look for work or become self-employed, without a separate work permit. During the final year, the study permit can also be extended by three months beyond the end of studies. Confirm the current length of that extension with the Migration Department, because some sources cite a longer period.",
+        "Since 1 November 2026, foreigners who arrive on a Schengen visa issued by any country, or on another country's national visa, can no longer apply inside Lithuania for a first permit for bachelor's study; they must apply through a VFS Global centre abroad. Renewals of an existing permit are not affected.",
+        "Lithuania has no embassy and no residence permit centre in Bangladesh. The Migration Department's listing for the VFS Global centres in New Delhi and Mumbai shows that they accept student permit applications regardless of nationality (page updated January 2026). Ask the university to confirm where a Bangladeshi applicant should submit before paying tuition, and allow time and money for an Indian visa and the trip."
+      ],
+      "benefits": [
+        "Tuition is low for an EU country: the national study portal lists bachelor's fees from EUR 1,300 a year, and many English-taught technology and business programmes cost EUR 3,000 to 4,500.",
+        "Living costs are modest by EU standards, estimated at EUR 500 to 800 a month by the European Commission's Study in Europe service.",
+        "A graduate can stay for 12 months to look for work without needing an employer to sponsor the permit first.",
+        "A Lithuanian residence permit allows short visits to other Schengen countries during the degree."
+      ],
+      "economy": "Graduates who stay are hired mainly in information technology, financial technology, business-services centres, engineering and life sciences, and these jobs are concentrated in Vilnius and, to a lesser extent, Kaunas. They are also the sectors where English can be the working language. Outside them, most jobs, including much student part-time work, require Lithuanian, and the labour market is small, so a graduate who wants to stay should start learning the language early and expect a real search.",
+      "intakes": "September",
+      "cost": {
+        "tuitionLow": 3000,
+        "tuitionHigh": 13300,
+        "livingLow": 6000,
+        "livingHigh": 9600,
+        "currency": "EUR",
+        "note": "Indicative only. The national study portal lists bachelor's fees from EUR 1,300 a year and master's fees from EUR 2,300, but most English-taught programmes for non-EU students cost more: at Kaunas University of Technology the 2026-27 bachelor's fee is EUR 3,250 for business and social sciences, EUR 4,201 for engineering and informatics and EUR 5,676 for architecture, and medicine at the Lithuanian University of Health Sciences costs EUR 12,800 to 13,300 a year. Some universities ask non-EU students to pay a deposit equal to the first year's tuition, or half of it for medicine, to confirm the place before the permit process starts. For the residence permit, a student must show subsistence funds of half the minimum monthly wage for each month; universities put this at EUR 8,077 for one year in 2026, including money for the journey home, and health insurance is also required. Confirm the fee with the university."
+      },
+      "photo": "/images/country/lithuania.jpg",
+      "cardPhoto": "/images/country/card/lithuania.jpg"
+    },
+    {
+      "slug": "malaysia",
+      "name": "Malaysia",
+      "flag": "🇲🇾",
+      "capital": "Kuala Lumpur",
+      "language": "English at private universities and in many public-university programmes; Malay is the national language",
+      "tagline": "Close to home and halal by default, but few post-study routes",
+      "summary": "Malaysia is a short flight from Dhaka, has a Muslim-majority society, and offers English-taught degrees at public universities, private universities and branch campuses of Australian and British universities. Fees are well below those in the UK or Australia, and many private universities admit students several times a year. The limits are on work: students may work only during semester breaks, and Bangladesh is not on the list of nationalities eligible for the one-year Graduate Pass. Since 1 July 2025, international students at private universities also pay a 6% service tax on tuition and related fees.",
+      "culture": "The climate is hot and humid all year, with heavy rain in the monsoon seasons, so the weather is familiar to students from Bangladesh. Halal food is the norm rather than the exception, and mosques and prayer rooms are found on almost every campus and in every town. There is a large Bangladeshi population in the country, most of it migrant workers, so Bengali groceries and restaurants are easy to find in and around Kuala Lumpur, although the student community is smaller. The adjustment is about rules rather than culture: immigration conditions are strictly enforced, and an international student may not work at all during term.",
+      "educationSystem": "Malaysia has public universities, private universities and university colleges, and branch campuses of foreign universities such as Monash, Nottingham and Heriot-Watt. A bachelor's degree usually takes three to four years; some universities admit Bangladeshi HSC holders straight into the degree, while others require a foundation year first. Programmes are accredited by the Malaysian Qualifications Agency and listed on the Malaysian Qualifications Register, and an applicant should check that the exact programme is accredited, not only the institution. Every international student needs a Student Pass, applied for by the institution through Education Malaysia Global Services (EMGS), and must not travel until the electronic Visa Approval Letter (eVAL) has been issued. The Student Pass is usually issued for up to a year at a time and renewed for the length of the course.",
+      "universities": [
+        {
+          "name": "Universiti Malaya",
+          "city": "Kuala Lumpur",
+          "note": "Public research university; international fees are charged per programme"
+        },
+        {
+          "name": "Universiti Sains Malaysia",
+          "city": "Penang",
+          "note": "Public university with its main campus in Penang and a separate engineering campus"
+        },
+        {
+          "name": "Universiti Teknologi Malaysia",
+          "city": "Johor Bahru",
+          "note": "Public university focused on engineering and technology"
+        },
+        {
+          "name": "Monash University Malaysia",
+          "city": "Bandar Sunway, Selangor",
+          "note": "Branch campus of Australia's Monash University; engineering, IT, business and medicine"
+        },
+        {
+          "name": "Taylor's University",
+          "city": "Subang Jaya, Selangor",
+          "note": "Private university with a lakeside campus; hospitality, business, design and computing"
+        },
+        {
+          "name": "Asia Pacific University of Technology & Innovation",
+          "city": "Kuala Lumpur",
+          "note": "Private university focused on computing, technology and engineering"
+        }
+      ],
+      "opportunities": [
+        "International students may work up to 20 hours a week only during semester breaks or holidays of more than seven days, in restaurants, petrol kiosks, mini markets and hotels, with prior approval from the Immigration Department applied for through the institution. Work during term is not allowed, and students may not work as cashiers.",
+        "The Graduate Pass lets graduates with a bachelor's degree or higher stay in Malaysia for 12 months after graduation, but it is open only to listed nationalities, and Bangladesh is not on the EMGS list as of December 2026. Check the list again before relying on it, because it has been extended before.",
+        "Since 16 March 2026, MIDA has accepted applications for an Employment Pass for Foreign Graduates of Malaysian universities. It lasts up to 24 months with no extension, is limited to five manufacturing areas (electrical and electronics, specialty chemicals, aerospace, pharmaceuticals and medical devices), and requires a bachelor's CGPA of at least 3.50 (or a master's or PhD) and a basic salary of at least RM4,000 a month.",
+        "Otherwise a graduate needs an employer to sponsor an ordinary Employment Pass. Under rules in force from 1 June 2026, the minimum monthly salary for the lowest category is RM5,000. Confirm the current figure with the employer before accepting an offer."
+      ],
+      "benefits": [
+        "A Muslim-majority country where halal food and prayer facilities are standard.",
+        "Fees are lower than in the UK or Australia, and branch campuses such as Monash University Malaysia award the parent university's degree.",
+        "Malaysia is two hours ahead of Bangladesh and a short flight from Dhaka, so visits home are realistic.",
+        "Many private universities run several intakes a year, so a student does not have to wait for September."
+      ],
+      "economy": "International graduates are hired mainly in electrical and electronics manufacturing, information technology, engineering and global business services, but the immigration rules are the main barrier rather than the job market: an Employment Pass needs a sponsoring employer and a minimum salary, and the new graduate route needs a high CGPA and a job in one of five manufacturing areas. Multinational employers work in English, while many local firms prefer Malay or Mandarin speakers. Most Bangladeshi students should plan on a Malaysian degree as a qualification to take home or onward, and treat a job in Malaysia as a possibility rather than the plan.",
+      "intakes": "January or February, May and September",
+      "cost": {
+        "tuitionLow": 20000,
+        "tuitionHigh": 70000,
+        "livingLow": 18000,
+        "livingHigh": 31000,
+        "currency": "MYR",
+        "note": "Indicative only. Public universities charge international students per programme: Universiti Malaya's 2025-26 schedule runs from about RM61,000 for a full arts degree to RM132,100 for engineering, roughly RM20,000 to RM33,000 a year, while medicine and dentistry cost far more than this band. Private and branch-campus fees are higher, for example RM64,800 a year for civil engineering at Monash University Malaysia in 2026, and since 1 July 2025 a 6% service tax applies to tuition for international students at private universities. Living costs depend on the city and the housing; Universiti Malaya estimates RM1,500 to RM2,600 a month in Kuala Lumpur. EMGS does not publish a single proof-of-funds figure, but the institution collects a refundable personal bond on the Immigration Department's behalf, and students pay EMGS processing, medical screening and insurance fees. Confirm the fee with the university."
+      },
+      "photo": "/images/country/malaysia.jpg",
+      "cardPhoto": "/images/country/card/malaysia.jpg"
+    },
+    {
+      "slug": "usa",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "capital": "Washington, D.C.",
+      "language": "English",
+      "tagline": "Wide choice and strong OPT, but student rules are in flux",
+      "summary": "The United States offers a very wide choice of universities, flexible undergraduate degrees, and Optional Practical Training that lets graduates work for a year after the degree, or up to three years in STEM fields. It is also the most expensive option for most families, and the one where the rules changed most in 2025 and 2026: almost every visa applicant now has an in-person interview, applicants' online presence is reviewed, and several new limits on students were issued and then blocked or vacated in court. A student should plan on the rules in force today and expect some of them to change during the degree.",
+      "culture": "The climate depends entirely on the state: winters in Boston, Chicago or Michigan are far colder than anything in Bangladesh, while Texas, Florida and Arizona are hot. New York (especially Jackson Heights and Jamaica in Queens), Detroit and neighbouring Hamtramck, Atlanta and Los Angeles have established Bangladeshi communities with mosques and Bengali groceries. Halal food is easy to find in large cities and harder in small college towns. The harder adjustments are the cost, the need for a car outside the big cities, and health insurance, which universities generally require and which is expensive.",
+      "educationSystem": "A bachelor's degree normally takes four years and includes general education courses before the major, and community colleges offer two-year associate degrees that can transfer into a bachelor's. A master's usually takes one to two years. Universities are public (run by the states), private non-profit, or in a few cases for-profit. There is no national ministry approval: quality is checked by accrediting agencies, so a Bangladeshi applicant should confirm two things, that the institution is accredited by an agency recognised by the US Department of Education, and that it is certified by the Student and Exchange Visitor Program (SEVP), because only an SEVP-certified school can issue the Form I-20 needed for an F-1 visa. The STEM OPT extension also requires a degree in a field on the DHS STEM list from an accredited, SEVP-certified school.",
+      "universities": [
+        {
+          "name": "Massachusetts Institute of Technology",
+          "city": "Cambridge, Massachusetts",
+          "note": "Private research university in engineering, science and computing; undergraduate tuition is USD 66,720 for 2026-27"
+        },
+        {
+          "name": "New York University",
+          "city": "New York City",
+          "note": "Private university in Manhattan; high tuition and living costs, close to New York's Bangladeshi community"
+        },
+        {
+          "name": "University of Michigan",
+          "city": "Ann Arbor, Michigan",
+          "note": "Public research university with a broad range of subjects and cold winters"
+        },
+        {
+          "name": "Purdue University",
+          "city": "West Lafayette, Indiana",
+          "note": "Public university known for engineering, agriculture and aviation"
+        },
+        {
+          "name": "Arizona State University",
+          "city": "Tempe, Arizona",
+          "note": "Large public university; engineering, business and sustainability; hot desert climate"
+        },
+        {
+          "name": "University of North Texas",
+          "city": "Denton, Texas",
+          "note": "Public university; non-resident undergraduate tuition of about USD 21,000 a year in its 2026-27 estimate"
+        }
+      ],
+      "opportunities": [
+        "F-1 students may work on campus up to 20 hours a week while school is in session. Off-campus work during the degree is allowed only as Curricular Practical Training (CPT) that is an integral part of the curriculum, which normally needs one full academic year of study first, or with USCIS approval in cases of severe economic hardship.",
+        "After the degree, Optional Practical Training (OPT) allows up to 12 months of work related to the field at each degree level, and graduates with a degree on the DHS STEM list can apply for a further 24 months with an employer enrolled in E-Verify.",
+        "In August 2026 SEVP told schools that CPT is available only where the training is required of every student in the programme; on 17 November 2026 a federal court stayed that guidance nationwide while the case continues, and the government may appeal. Ask the university how it is handling CPT before counting on an elective internship.",
+        "A DHS rule replacing open-ended admission for the length of studies ('duration of status') with fixed periods capped at four years was published in July 2026, blocked on 14 September and vacated by a federal court on 16 November 2026; the government is appealing. In October 2026 DHS also proposed that schools pay USD 70,000 for each student's initial OPT and USD 30,000 for any later OPT. This is a proposal, not a rule in force.",
+        "Since June 2025 student visa applicants have been told to set their social media profiles to public so their online presence can be reviewed, and since September 2025 almost every applicant must attend an in-person interview and should apply in their country of nationality or residence. The USD 100,000 H-1B payment introduced in September 2025 does not apply to graduates changing status inside the United States, and USCIS stopped collecting it after a court order in 2026; a separate USD 103,265 fee on all cap-subject H-1B petitions is only proposed."
+      ],
+      "benefits": [
+        "OPT lets a graduate work without an employer sponsor for 12 months, or up to 36 months in total for STEM graduates.",
+        "Undergraduate degrees are flexible: students can take courses in several subjects before choosing a major.",
+        "Many universities offer merit scholarships to international undergraduates, and funded PhD places usually cover tuition and pay a stipend.",
+        "Bangladesh is not among the 39 countries whose nationals face visa restrictions under the presidential proclamation in force since 1 January 2026."
+      ],
+      "economy": "Most international graduates who stay are hired in software and IT, engineering, data and finance roles, and in research, which is why a STEM degree matters: STEM OPT gives up to three years of work, enough for several attempts at the H-1B lottery. Since the rule that took effect on 27 February 2026, the H-1B selection is weighted towards higher-paid jobs, which favours graduates with strong offers. Language is not a barrier, but the competition is national, so internships during the degree make the biggest difference.",
+      "intakes": "August or September, and January",
+      "cost": {
+        "tuitionLow": 20000,
+        "tuitionHigh": 67000,
+        "livingLow": 17000,
+        "livingHigh": 28000,
+        "currency": "USD",
+        "note": "Indicative only. The College Board puts average published tuition and fees for 2026-27 at USD 32,730 for out-of-state students at public four-year universities, which is the rate international students usually pay, and USD 46,350 at private non-profit universities; MIT's undergraduate tuition is USD 66,720. Some public universities charge less, for example about USD 21,000 in tuition and fees for a non-resident undergraduate at the University of North Texas in 2026-27. University estimates of living costs run from about USD 17,000 for an academic year in cheaper areas, and are higher in New York, Boston and the San Francisco Bay Area. The Form I-20 states the university's estimated cost for one year, and the student must show funds for at least that amount; on top come the USD 350 SEVIS fee and the USD 185 visa application fee. A 2025 law also created a USD 250 visa integrity fee charged when a visa is issued; ask the embassy whether it is being collected when you apply. Confirm the fee with the university."
+      },
+      "photo": "/images/country/usa.jpg",
+      "cardPhoto": "/images/country/card/usa.jpg"
     }
   ],
   "successStories": [
@@ -1685,8 +2088,8 @@
   },
   "destinationsPage": {
     "heroTitle": "Study abroad in",
-    "heroHighlight": "ten countries",
-    "heroSubtitle": "Compare costs, intakes, universities and visa rules across the ten countries Study Hub BD files applications for, then open each country's full guide.",
+    "heroHighlight": "sixteen countries",
+    "heroSubtitle": "Compare costs, intakes, universities and visa rules across the sixteen countries Study Hub BD files applications for, then open each country's full guide.",
     "whyTitle": "How we help you",
     "whyHighlight": "choose a country",
     "whyCards": [
@@ -2036,7 +2439,7 @@
               "We share only what a particular organisation needs, and only to move your case forward. We do not sell your data. We do not give your contact details to anyone for marketing."
             ],
             "list": [
-              "The universities and colleges you apply to, in the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia and Denmark, and their admissions and verification teams",
+              "The universities and colleges you apply to, in the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia, Denmark, Germany, France, Finland, Lithuania, Malaysia and the United States, and their admissions and verification teams",
               "Embassies, high commissions and the visa application centres they appoint",
               "Courier companies, when a physical document has to travel",
               "Our email provider and our messaging channels, because that is how documents reach you and us",
@@ -2048,7 +2451,7 @@
             "id": "your-data-leaving-bangladesh",
             "heading": "Your information leaving Bangladesh",
             "body": [
-              "If you apply abroad, your information has to go abroad. That is the service. When you ask us to apply to a university in the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia or Denmark, your application goes to that country.",
+              "If you apply abroad, your information has to go abroad. That is the service. When you ask us to apply to a university in the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia, Denmark, Germany, France, Finland, Lithuania, Malaysia or the United States, your application goes to that country.",
               "We send only what the university or the embassy asks for. Once it arrives, that university or that embassy decides what happens to it under its own rules and its own country's law. We cannot control that part, and we will tell you so honestly rather than promise otherwise.",
               "Where a university in the United Kingdom or the European Economic Area asks us to sign a formal transfer agreement before data flows back to us, we are ready to do so."
             ]
@@ -2190,7 +2593,7 @@
             "id": "what-we-do",
             "heading": "What we do",
             "body": [
-              "We guide students from Bangladesh to universities in ten countries: the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia and Denmark.",
+              "We guide students from Bangladesh to universities in sixteen countries: the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia, Denmark, Germany, France, Finland, Lithuania, Malaysia and the United States.",
               "The service you buy is written in your service agreement. It will be some or all of the following."
             ],
             "list": [
@@ -2741,7 +3144,7 @@
             "heading": "International transfers",
             "body": [
               "Study Hub BD is established in Bangladesh. Bangladesh is not the subject of a UK or EU adequacy decision.",
-              "Applicant data is transferred from Bangladesh to the destination institution and, where relevant, to the destination embassy or high commission, at the student's explicit request and for the performance of the student's own application. Destinations are the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia and Denmark.",
+              "Applicant data is transferred from Bangladesh to the destination institution and, where relevant, to the destination embassy or high commission, at the student's explicit request and for the performance of the student's own application. Destinations are the United Kingdom, Canada, Australia, Italy, Malta, South Korea, Japan, Cyprus, Russia, Denmark, Germany, France, Finland, Lithuania, Malaysia and the United States.",
               "Where an institution requires a formal transfer mechanism for data flowing to or from Study Hub BD, we are ready to execute the European Commission Standard Contractual Clauses, the UK International Data Transfer Agreement, or the UK Addendum to the Standard Contractual Clauses, in the version and with the schedules the institution's legal team prefers, and to complete a transfer risk assessment on request."
             ]
           },

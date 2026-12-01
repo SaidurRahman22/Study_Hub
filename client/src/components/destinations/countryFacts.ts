@@ -42,9 +42,12 @@ export function teachesInEnglish(c: Country): boolean {
   return /^english\b/i.test(c.language.trim());
 }
 
-/** "the UK" reads in a sentence where "UK" does not. */
-export function placeName(c: Country): string {
-  return c.slug === "united-kingdom" ? "the UK" : c.name;
+/** "the UK" and "the United States" read in a sentence ("Study in ...")
+ *  where "UK" and "United States" do not. */
+export function placeName(c: Pick<Country, "slug" | "name">): string {
+  if (c.slug === "united-kingdom") return "the UK";
+  const name = c.name.trim();
+  return /^(United\s|US$|USA$|UK$)/.test(name) ? `the ${name}` : name;
 }
 
 /** A currency code typed wrongly in the admin must not take the page down:

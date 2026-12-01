@@ -74,7 +74,7 @@ function buildHeroConfig(): Record<string, unknown> {
 
 /**
  * The hero globe: a turnable, clickable Earth with flight arcs from Tangail
- * to the ten destinations, orbiting study props, and a card for whatever
+ * to every destination, orbiting study props, and a card for whatever
  * pin you pick.
  *
  * The scene itself is `lib/hero/interactive.js`, loaded by dynamic import so
@@ -254,7 +254,7 @@ export default function HeroGlobe() {
           first thing a visitor does is swipe up, get a rotating globe
           instead of the page moving, and conclude the site is broken.
           Decorative to assistive tech: the globe is an enhancement and the
-          same ten destinations are a real list further down the page. */}
+          same destinations are a real list further down the page. */}
       <p className="globe-draghint" aria-hidden="true">
         Drag to spin
       </p>

@@ -25,7 +25,7 @@ import "@/styles/home.css";
  *    hero          the globe, and what we do in one line                 *
  *    figures       the office's published figures, as a slim floor       *
  *    what we do    three stages as a bento of photo tiles                *
- *    destinations  an index of the ten countries with a live preview     *
+ *    destinations  an index of the countries with a live preview         *
  *    Speakeasy     the in-house IELTS centre, on a navy field            *
  *    how it works  four steps down a line that fills as you scroll       *
  *    why us        a numbered list beside the arch                       *

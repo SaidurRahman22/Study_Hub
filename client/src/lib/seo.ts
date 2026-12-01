@@ -44,6 +44,38 @@ export type PageSeo = {
   unlisted?: boolean;
 };
 
+/** The country pages, which share a shape. A slug is a route: add one here
+ *  and it is in the sitemap and the page titles on the next build. Declared
+ *  above PAGES because the descriptions below count it. */
+export const COUNTRY_SLUGS = [
+  "australia",
+  "canada",
+  "cyprus",
+  "denmark",
+  "finland",
+  "france",
+  "germany",
+  "italy",
+  "japan",
+  "lithuania",
+  "malaysia",
+  "malta",
+  "russia",
+  "south-korea",
+  "united-kingdom",
+  "usa",
+] as const;
+
+/** "sixteen" for 16. The same words as countWord() in lib/countries.ts,
+ *  repeated here because that module imports React and the CMS context,
+ *  and this one also runs in Node at build time (vite.config.ts). */
+const COUNT_WORDS = [
+  "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+  "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+  "eighteen", "nineteen", "twenty",
+];
+export const COUNTRY_COUNT_WORD = COUNT_WORDS[COUNTRY_SLUGS.length] ?? String(COUNTRY_SLUGS.length);
+
 /* Descriptions are written to be read in a result list, not stuffed: one
  * sentence saying what is on the page and where the office is, around
  * 150 characters, because that is roughly what Google shows. */
@@ -51,7 +83,7 @@ export const PAGES: Record<string, PageSeo> = {
   "/": {
     title: "Study abroad consultants in Bangladesh | Study Hub BD",
     description:
-      "Study abroad with one team: course and country advice, university applications, IELTS at Speakeasy, the visa file and bank papers, for ten countries.",
+      `Study abroad with one team: course and country advice, university applications, IELTS at Speakeasy, the visa file and bank papers, for ${COUNTRY_COUNT_WORD} countries.`,
   },
   "/about": {
     title: "About Study Hub BD | Study abroad and Speakeasy IELTS",
@@ -71,7 +103,7 @@ export const PAGES: Record<string, PageSeo> = {
   "/destinations": {
     title: "Study abroad destinations from Bangladesh | Study Hub BD",
     description:
-      "Compare ten study abroad destinations by intake month, teaching language, tuition and living costs, with a full guide to each country's visa and work rules.",
+      `Compare ${COUNTRY_COUNT_WORD} study abroad destinations by intake month, teaching language, tuition and living costs, with a full guide to each country's visa and work rules.`,
   },
   "/success-stories": {
     title: "Student success stories | Study Hub BD",
@@ -132,31 +164,23 @@ export const PAGES: Record<string, PageSeo> = {
   "/student/notifications": { title: "Your notifications | Study Hub BD", description: "", noindex: true, unlisted: true },
 };
 
-/** The ten country pages, which share a shape. */
-export const COUNTRY_SLUGS = [
-  "australia",
-  "canada",
-  "cyprus",
-  "denmark",
-  "italy",
-  "japan",
-  "malta",
-  "russia",
-  "south-korea",
-  "united-kingdom",
-] as const;
-
 const COUNTRY_NAME: Record<string, string> = {
   australia: "Australia",
   canada: "Canada",
   cyprus: "Cyprus",
   denmark: "Denmark",
+  finland: "Finland",
+  france: "France",
+  germany: "Germany",
   italy: "Italy",
   japan: "Japan",
+  lithuania: "Lithuania",
+  malaysia: "Malaysia",
   malta: "Malta",
   russia: "Russia",
   "south-korea": "South Korea",
   "united-kingdom": "the United Kingdom",
+  usa: "the United States",
 };
 
 /** Metadata for a path, including the dynamic country routes. */

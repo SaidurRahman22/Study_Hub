@@ -1,4 +1,4 @@
-import { SITE_URL } from "./seo";
+import { COUNTRY_COUNT_WORD, SITE_URL } from "./seo";
 import { cleanSchedule, openDayNames, type OfficeSchedule } from "./officeHours";
 
 /* ====================================================================== *
@@ -56,7 +56,7 @@ export function siteGraph(contact: ContactLike) {
         logo: `${SITE_URL}/images/logo-mark.png`,
         image: `${SITE_URL}/images/og-cover.jpg`,
         description:
-          "A study-abroad consultancy in Tangail, Bangladesh: IELTS preparation, university admissions, student visa filing and bank documentation for ten countries.",
+          `A study-abroad consultancy in Tangail, Bangladesh: IELTS preparation, university admissions, student visa filing and bank documentation for ${COUNTRY_COUNT_WORD} countries.`,
         ...(contact.email ? { email: contact.email } : {}),
         ...(phones.length ? { telephone: phones[0] } : {}),
         address: {

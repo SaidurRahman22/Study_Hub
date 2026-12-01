@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import WordRise from "@/components/WordRise";
+import { countWord, useCountries } from "@/lib/countries";
 import "@/styles/legal.css";
 
 /* ====================================================================== *
@@ -23,7 +24,7 @@ import "@/styles/legal.css";
 
 const PLACES = [
   { href: "/services", title: "Services", sub: "Admissions, visas and bank papers", icon: Compass },
-  { href: "/destinations", title: "Destinations", sub: "Ten countries, compared", icon: Globe2 },
+  { href: "/destinations", title: "Destinations", sub: "{Count} countries, compared", icon: Globe2 },
   { href: "/ielts", title: "IELTS at Speakeasy", sub: "Our in-house English centre", icon: BookOpenCheck },
   { href: "/success-stories", title: "Success stories", sub: "Where our students went", icon: GraduationCap },
   { href: "/about", title: "About us", sub: "The team on your file", icon: Users },
@@ -33,6 +34,8 @@ const PLACES = [
 const fade = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 export default function NotFound() {
+  const count = countWord(useCountries().length);
+  const Count = count.charAt(0).toUpperCase() + count.slice(1);
   return (
     <div className="lp">
       <section className="lp-field-ink nf" aria-labelledby="nf-title">
@@ -110,7 +113,7 @@ export default function NotFound() {
                     </span>
                     <span className="nf-link-text">
                       <span className="nf-link-title">{p.title}</span>
-                      <span className="nf-link-sub">{p.sub}</span>
+                      <span className="nf-link-sub">{p.sub.replace("{Count}", Count)}</span>
                     </span>
                     <ArrowRight size={17} aria-hidden="true" />
                   </Link>

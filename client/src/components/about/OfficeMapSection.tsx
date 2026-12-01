@@ -9,12 +9,12 @@ import { LAND_DOTS, MAP_H, MAP_W, project } from "./worldDots";
 import "@/styles/about-sections.css";
 
 /* ====================================================================== *
- *  FIND US: one office, ten routes                                       *
+ *  FIND US: one office, a route to every destination                     *
  *                                                                        *
  *  This section used to be four photographs of Tangail. They made the    *
  *  district the subject. The business case is the opposite: you get      *
- *  face-to-face advice locally, and your application goes out to ten     *
- *  countries. So the picture is now that sentence drawn: a dotted world, *
+ *  face-to-face advice locally, and your application goes out to every   *
+ *  country we file for. So the picture is that sentence drawn: a dotted world, *
  *  the office as a gold beacon, and a flight arc drawing out from it to  *
  *  each destination in turn.                                             *
  *                                                                        *
@@ -51,8 +51,6 @@ function arcPath(ax: number, ay: number, bx: number, by: number) {
   const len = Math.hypot(bx - ax, by - ay);
   return `M${ax.toFixed(1)} ${ay.toFixed(1)}Q${mx.toFixed(1)} ${(my - len * 0.32).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
 }
-
-const slugOf = (label: string) => label.toLowerCase().replace(/\s+/g, "-");
 
 export default function OfficeMapSection({
   title,
@@ -166,7 +164,7 @@ export default function OfficeMapSection({
                     <circle key={r.code} r="3.2" className="om-comet">
                       <animateMotion
                         dur="3.2s"
-                        begin={`${(i * 0.32).toFixed(2)}s`}
+                        begin={`${((i * 3.2) / routes.length).toFixed(2)}s`}
                         repeatCount="indefinite"
                         calcMode="spline"
                         keyTimes="0;1"
@@ -223,7 +221,7 @@ export default function OfficeMapSection({
             {routes.map((r, i) => (
               <li key={r.code}>
                 <Link
-                  href={`/destinations/${slugOf(r.label)}`}
+                  href={`/destinations/${r.slug}`}
                   className="om-country"
                   data-active={i === active ? "true" : undefined}
                   onMouseEnter={() => {

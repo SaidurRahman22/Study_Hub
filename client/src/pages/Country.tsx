@@ -20,7 +20,7 @@ import { useActiveSection } from "@/components/country/useActiveSection";
 import "@/styles/country.css";
 
 /* ====================================================================== *
- *  ONE COUNTRY (the template for all ten)                                *
+ *  ONE COUNTRY (the template for every destination)                     *
  *                                                                        *
  *  Rebuilt 2026-11-27 as a guide someone can scan: the navy hero with    *
  *  the search it answers as its headline ("Study in Canada from          *

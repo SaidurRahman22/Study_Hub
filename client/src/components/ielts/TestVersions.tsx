@@ -3,6 +3,7 @@ import { ArrowRight, GraduationCap, Plane } from "lucide-react";
 import Picture from "@/components/Picture";
 import { useInView } from "@/components/about/useInView";
 import { asset } from "@/lib/asset";
+import { countWord, useCountries } from "@/lib/countries";
 import "@/styles/about-sections.css";
 import "@/styles/ielts.css";
 
@@ -104,6 +105,7 @@ export function TestVersions() {
 
 export function BandOpens() {
   const view = useInView<HTMLDivElement>(0.15);
+  const countries = useCountries();
   return (
     <section className="lp-section lp-field-step" aria-labelledby="ielts-where">
       <div ref={view.ref} {...view.stateProps} className="lp-frame">
@@ -148,7 +150,7 @@ export function BandOpens() {
 
         <p className="mt-8">
           <Link href="/destinations" className="lp-link inline-flex items-center gap-2 font-semibold">
-            Compare all ten study destinations
+            Compare all {countWord(countries.length)} study destinations
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>

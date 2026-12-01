@@ -109,7 +109,9 @@ const SCHEMA = {
   'origin.lon':      { type: 'number', class: 'cold', control: 'number', min: -180, max: 180, label: 'Origin longitude', reexport: true },
 
   'destinations':    { type: 'array',  class: 'cold', control: 'destinations', label: 'Destinations',
-                       min: 1, max: 12, reexport: true,
+                       // was 12: Study Hub BD files for sixteen countries, and
+                       // anything past the cap is dropped with only a warning
+                       min: 1, max: 24, reexport: true,
                        item: {
                          code:     { type: 'string' },
                          label:    { type: 'string' },
@@ -400,7 +402,10 @@ const TUNING = {
     arcBoostPulse: 2.1,
     documentLift: 0.16,
     documentSpin: 0.35,
-    deflectionDeg: 12
+    deflectionDeg: 12,
+    // a label is ~0.46 high and up to ~1.9 wide on a 1.72 globe, i.e. some
+    // 15 by 30 degrees of arc: closer than this, two labels overlap
+    labelClearDeg: 22
   },
 
   drag: {
@@ -3207,6 +3212,12 @@ function updateScene(dt, deterministic = false) {
 
   /* ---- pins: hover spring, label fade -------------------------------- */
   let pinsDirty = false;
+  /* Two labels can be up at once: the selected pin keeps its label while
+   * another is hovered or focused. With Berlin, Copenhagen, Vilnius,
+   * Helsinki, Paris and London a few degrees apart, those two land on top
+   * of each other, so the selected one steps aside while a NEARBY pin is
+   * hot. Far apart (Sydney selected, Toronto hovered) both stay up. */
+  const clearRad = TUNING.hover.labelClearDeg * DEG;
   for (const m of markers) {
     const target = deterministic ? 1 : m.scaleTarget;
     const nextScale = ease(m.scale, target, TUNING.hover.springK, dt);
@@ -3214,7 +3225,10 @@ function updateScene(dt, deterministic = false) {
     _m4.compose(m.base, m.quat, _s.setScalar(m.scale));
     pinMesh.setMatrixAt(m.index, _m4);
 
-    const lt = deterministic ? 0 : m.labelTarget;
+    // (the selected pin stays `hot` while selected, so test selection, not hot)
+    const crowded = m === input.selected &&
+      markers.some(o => o !== m && o.hot && o.base.angleTo(m.base) < clearRad);
+    const lt = deterministic || crowded ? 0 : m.labelTarget;
     m.labelOpacity = ease(m.labelOpacity, lt, 0.18, dt);
     m.sprite.visible = m.labelOpacity > 0.01 && facesCamera(m.base);
     m.sprite.material.opacity = m.labelOpacity;

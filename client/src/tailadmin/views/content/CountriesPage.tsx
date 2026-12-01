@@ -16,7 +16,7 @@ import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
 import { Label } from 'src/components/ui/label';
 
-/* Countries editor, drives content.countries: every fact on the ten country
+/* Countries editor, drives content.countries: every fact on the country
  * guides ("/destinations/<country>") and on the Destinations page's finder,
  * comparison and postcards (costs, intakes, language, universities, visa
  * and work rules...). One country at a time. The web address of each guide

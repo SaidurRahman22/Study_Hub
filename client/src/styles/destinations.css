@@ -478,6 +478,33 @@
 .dc-swap:hover {
   rotate: 180deg;
 }
+/* On a phone, side by side left each select about 115px, and the longer
+   names were cut ("United S", "South K"). A smaller font would fit them
+   but iOS zooms the page into any control under 16px, so the two selects
+   stack instead, with the swap button beside both, its arrows turned to
+   point up and down. */
+@media (max-width: 30rem) {
+  .dc-pickers {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .dc-pick:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .dc-pick:last-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .dc-swap {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 1.4rem;
+  }
+  .dc-swap svg {
+    rotate: 90deg;
+  }
+}
 
 .dc-heads {
   display: grid;

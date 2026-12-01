@@ -12,7 +12,7 @@ import "@/styles/destinations.css";
  *  DESTINATIONS: the opening                                             *
  *                                                                        *
  *  The navy hero field shared with About, Contact and Services. The      *
- *  picture is the subject itself: six of the ten countries as tall       *
+ *  picture is the subject itself: six of the countries as tall          *
  *  postcards in three staggered columns, each one a link to its guide,  *
  *  rising into place and drifting apart with the pointer (columns move  *
  *  by `translate`, tiles rise by `transform`, so neither fights the      *

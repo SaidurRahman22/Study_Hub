@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Picture from "@/components/Picture";
 import { useCountries, type Country } from "@/lib/countries";
 import { asset } from "@/lib/asset";
+import { placeName } from "@/components/destinations/countryFacts";
 
 /* ====================================================================== *
  *  THE ABOUT OPENING                                                     *
@@ -28,7 +29,7 @@ import { asset } from "@/lib/asset";
  *                                                                        *
  *  PAGE WEIGHT: these use 440x550 crops from /images/country/card, not   *
  *  the full-width destination photographs. The full set is ~1.2 MB; the  *
- *  crops are ~210 KB for all ten. This audience opens the site on a      *
+ *  crops were ~210 KB for the first ten. This audience opens the site on a*
  *  phone, on mobile data, so the hero does not get to spend a megabyte   *
  *  on scenery.                                                           *
  * ====================================================================== */
@@ -123,7 +124,7 @@ function Card({ c, ghost }: { c: Country; ghost: boolean }) {
     <Link
       href={`/destinations/${c.slug}`}
       className="ab-card"
-      aria-label={`Studying in ${c.name}`}
+      aria-label={`Studying in ${placeName(c)}`}
     >
       {inner}
     </Link>
@@ -291,8 +292,11 @@ export default function AboutHero({
               outer box, the pointer owns the inner one. */}
           <div className="ab-fade" style={fade(520)}>
             <div className="ab-rails">
-              <Rail items={RAIL_A} dir="fwd" seconds={46} />
-              <Rail items={RAIL_B} dir="rev" seconds={56} />
+              {/* The run time grows with the rail, so the cards keep the
+                  pace they had at five a rail (46 s and 56 s) instead of
+                  speeding up as countries are added. */}
+              <Rail items={RAIL_A} dir="fwd" seconds={Math.round(9.2 * Math.max(5, RAIL_A.length))} />
+              <Rail items={RAIL_B} dir="rev" seconds={Math.round(11.2 * Math.max(5, RAIL_B.length))} />
             </div>
           </div>
           <p className="lp-small lp-soft ab-fade mt-4" style={fade(900)}>

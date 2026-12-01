@@ -53,7 +53,8 @@ export default function CountryCompare() {
         {n}
       </label>
       <select id={id} className="dc-select" value={value} onChange={(e) => set(e.target.value)}>
-        {COUNTRIES.map((c) => (
+        {/* A-Z: sixteen in the admin's order is a list to read, not scan. */}
+        {[...COUNTRIES].sort((x, y) => x.name.localeCompare(y.name)).map((c) => (
           <option key={c.slug} value={c.slug} disabled={c.slug === other}>
             {c.name}
           </option>

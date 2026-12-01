@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import { useInView } from "@/components/about/useInView";
 import { useCountries } from "@/lib/countries";
+import { placeName } from "@/components/destinations/countryFacts";
 import { asset } from "@/lib/asset";
 import { initials, ownPhoto, scenesFor, tintFor, type Story } from "./storyData";
 import "@/styles/about-sections.css";
@@ -215,7 +216,7 @@ export default function StoryExplorer({
                     href={`/destinations/${guide.slug}`}
                     className="lp-link st-guide"
                   >
-                    Studying in {guide.name}: the guide
+                    Studying in {placeName(guide)}: the guide
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 )}

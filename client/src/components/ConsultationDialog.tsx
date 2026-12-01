@@ -488,7 +488,8 @@ function Dialog({ onClose, source }: { onClose: () => void; source: string }) {
                     onChange={set("destination")}
                   >
                     <option value="">Not decided yet</option>
-                    {countries.map(c => (
+                    {/* A-Z, as sixteen in the admin's order is hard to scan */}
+                    {[...countries].sort((a, b) => a.name.localeCompare(b.name)).map(c => (
                       <option key={c.slug} value={c.name}>
                         {c.name}
                       </option>

@@ -209,7 +209,9 @@ export default function About() {
             </Reveal>
           </div>
 
-          <ul className="lp-swap mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {/* Sixteen countries: 2, 4 or 8 across, so every row is full
+              (5 across, sized for ten, left one card alone on a row). */}
+          <ul className="lp-swap mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
             {COUNTRIES.map((c, i) => (
               <Reveal as="li" key={c.slug} delay={Math.min(i, 9) * 35} y={12}>
                 <Link
@@ -237,7 +239,7 @@ export default function About() {
       </section>
 
       {/* ============ FIND US ============ */}
-      {/* An animated route map from the office to the ten destinations,
+      {/* An animated route map from the office to every destination,
           in place of four photographs of the district. See
           OfficeMapSection.tsx. */}
       <OfficeMapSection

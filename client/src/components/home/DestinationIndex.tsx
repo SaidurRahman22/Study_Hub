@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Languages } from "lucide-react"
 import Picture from "@/components/Picture";
 import { useInView } from "@/components/about/useInView";
 import { useCountries } from "@/lib/countries";
+import { placeName } from "@/components/destinations/countryFacts";
 import { asset } from "@/lib/asset";
 import "@/styles/about-sections.css";
 import "@/styles/home.css";
@@ -11,8 +12,8 @@ import "@/styles/home.css";
 /* ====================================================================== *
  *  HOME: where students go                                               *
  *                                                                        *
- *  An index, not a wall of ten equal cards. On a desktop the ten         *
- *  countries are a numbered list and the picture beside it follows       *
+ *  An index, not a wall of equal cards. On a desktop the countries       *
+ *  (sixteen now) are a numbered list and the picture beside it follows   *
  *  whichever one you point at or tab to, with that country's line, its   *
  *  language and its intakes. On a phone there is no hover to follow, so  *
  *  each row carries its own small picture instead, and every country is  *
@@ -84,7 +85,7 @@ export default function DestinationIndex({
                   </span>
                   <span className="hm-dest-text">
                     <span className="hm-dest-name">
-                      Study in {country.name === "UK" ? "the UK" : country.name}
+                      Study in {placeName(country)}
                     </span>
                     <span className="hm-dest-intake">
                       Intakes: {country.intakes}

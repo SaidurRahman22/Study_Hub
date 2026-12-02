@@ -105,8 +105,14 @@ export default function SuccessPage() {
               <ImageField
                 label="Student photo (optional)"
                 path={`${base}.image`}
-                ratio="1 / 1"
-                hint="The small round face beside the quote. Only add a photo the office owns and the student has agreed to; without one, the student's initials are shown."
+                ratio="4 / 3"
+                hint="Shown large beside the quote and as the small round face under it. Only add a photo the office owns and the student has agreed to; without one, the destination picture below is shown and the student's initials replace the face."
+              />
+              <ImageField
+                label="Destination picture"
+                path={`${base}.destinationImage`}
+                ratio="4 / 3"
+                hint="A photo of the country or city, shown beside the quote when there is no student photo. It is labelled with the country name."
               />
             </>
           )}

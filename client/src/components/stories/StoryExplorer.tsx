@@ -5,6 +5,7 @@ import { useInView } from "@/components/about/useInView";
 import { useCountries } from "@/lib/countries";
 import { placeName } from "@/components/destinations/countryFacts";
 import { asset } from "@/lib/asset";
+import Picture from "@/components/Picture";
 import { initials, ownPhoto, scenesFor, tintFor, type Story } from "./storyData";
 import "@/styles/about-sections.css";
 import "@/styles/stories.css";
@@ -23,6 +24,12 @@ import "@/styles/stories.css";
  *                                                                        *
  *  A quote is shown as a quote: the words, then who said them and where  *
  *  they went. Nothing here is added to what the CMS holds.               *
+ *                                                                        *
+ *  The picture beside the quote, in order of preference: the student's   *
+ *  own photo (only a first-party one, see ownPhoto), else a photograph   *
+ *  of the country they went to (destinationImage), else a drawn scene.   *
+ *  A place photo is labelled with the place, so it never reads as the    *
+ *  student.                                                              *
  * ====================================================================== */
 
 export default function StoryExplorer({
@@ -66,6 +73,7 @@ export default function StoryExplorer({
   if (!n) return null;
   const s = stories[active];
   const photo = ownPhoto(s.image);
+  const place = photo ? null : ownPhoto(s.destinationImage);
   const tint = tintFor(s.name);
   const guide = COUNTRIES.find(
     (c) => c.name.toLowerCase() === s.country.toLowerCase(),
@@ -113,13 +121,25 @@ export default function StoryExplorer({
                     style={{ "--i": i } as React.CSSProperties}
                     onClick={() => select(i)}
                   >
-                    <span
-                      className="st-tab-mono"
-                      aria-hidden="true"
-                      style={{ background: t.bg, color: t.fg }}
-                    >
-                      {initials(st.name)}
-                    </span>
+                    {ownPhoto(st.image) ? (
+                      <img
+                        src={asset(ownPhoto(st.image) as string)}
+                        alt=""
+                        width={36}
+                        height={36}
+                        loading="lazy"
+                        decoding="async"
+                        className="st-tab-mono st-tab-face"
+                      />
+                    ) : (
+                      <span
+                        className="st-tab-mono"
+                        aria-hidden="true"
+                        style={{ background: t.bg, color: t.fg }}
+                      >
+                        {initials(st.name)}
+                      </span>
+                    )}
                     <span className="st-tab-text">
                       <span className="st-tab-name">{st.name}</span>
                       <span className="st-tab-where">{st.country}</span>
@@ -137,15 +157,37 @@ export default function StoryExplorer({
               tabIndex={0}
             >
               <figure key={s.id} className="st-story">
-                <div className="st-scene" aria-hidden="true">
-                  <img
-                    src={asset(`/images/illustrations/${scenes[active]}.svg`)}
-                    alt=""
-                    width={720}
-                    height={405}
-                    decoding="async"
-                  />
-                </div>
+                {photo || place ? (
+                  <div
+                    className="st-scene st-scene-photo"
+                    data-kind={photo ? "student" : "place"}
+                  >
+                    <Picture
+                      src={asset((photo ?? place) as string)}
+                      alt={
+                        photo
+                          ? `${s.name} with the visa for ${s.country}`
+                          : `${guide ? placeName(guide) : s.country}, where ${s.name} went to study`
+                      }
+                      width={720}
+                      height={540}
+                      decoding="async"
+                    />
+                    <span className="st-scene-tag" aria-hidden="true">
+                      {photo ? "Visa day" : guide ? placeName(guide) : s.country}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="st-scene" aria-hidden="true">
+                    <img
+                      src={asset(`/images/illustrations/${scenes[active]}.svg`)}
+                      alt=""
+                      width={720}
+                      height={405}
+                      decoding="async"
+                    />
+                  </div>
+                )}
                 <div className="st-story-body">
                   <Quote
                     size={30}

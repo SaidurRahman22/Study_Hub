@@ -19,6 +19,8 @@ export type Story = {
   country: string;
   quote: string;
   image?: string;
+  /** A photograph of the destination, shown when there is no student photo. */
+  destinationImage?: string;
 };
 
 /** Pale tint plus dark ink of the same hue; every pair clears 8:1. */

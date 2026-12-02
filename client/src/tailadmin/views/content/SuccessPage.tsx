@@ -20,7 +20,7 @@ export default function SuccessPage() {
     <>
       <PageHead
         title="Success stories page"
-        subtitle="The page header, the student stories, the short testimonials, where the students went, and the closing banner."
+        subtitle="The page header, the visa day photos, the student stories, the short testimonials, where the students went, and the closing banner."
         previewUrl="/success-stories"
       />
 
@@ -36,6 +36,36 @@ export default function SuccessPage() {
           />
         </Row>
         <TextAreaField label="Subtitle" path="successPage.heroSubtitle" rows={2} />
+      </Section>
+
+      <Section
+        title="Visa day photos"
+        note="The office's own photos of students with their visa or offer, straight under the page header. The first photo is shown large; the rest fill in around it, and the last one or two may be widened to finish the row, so put a landscape photo last. Visitors can filter by country, so spell the country as in the country list. Only add a photo the office owns and the student has agreed to."
+      >
+        <TextField label="Title" path="successPage.visaWall.title" />
+        <TextAreaField label="Lead" path="successPage.visaWall.lead" rows={2} />
+        <ObjectListField
+          label="Photos"
+          path="successPage.visaWall.items"
+          noun="photo"
+          newItem={() => ({ id: newId('visa'), image: '', name: '', country: '', caption: '' })}
+          titleOf={(p) => [p.name, p.country, p.caption].filter(Boolean).join(', ') || 'Photo'}
+          render={(base) => (
+            <>
+              <ImageField
+                label="Photo"
+                path={`${base}.image`}
+                ratio="4 / 5"
+                hint="A portrait or square photo works best. Faces sit near the top of the tile."
+              />
+              <Row>
+                <TextField label="Student name (optional)" path={`${base}.name`} hint="Leave empty if the student should not be named." />
+                <TextField label="Country" path={`${base}.country`} hint="For example Malta. Used for the country filter." />
+              </Row>
+              <TextField label="Caption" path={`${base}.caption`} hint='Short, for example "Visa granted" or the university.' />
+            </>
+          )}
+        />
       </Section>
 
       <Section

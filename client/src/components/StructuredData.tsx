@@ -19,6 +19,7 @@ import { seoFor } from "@/lib/seo";
  * already says all of this to people, which is the rule that keeps it the
  * right side of cloaking. */
 const TAG_ID = "shb-structured-data";
+const STATIC_SITE_ID = "ld-site";
 
 export default function StructuredData() {
   const [path] = useLocation();
@@ -34,14 +35,24 @@ export default function StructuredData() {
       return;
     }
 
-    const blocks: unknown[] = [siteGraph({
+    const graph = siteGraph({
       ...(content.contact ?? {}),
       // one set of contact details, edited in Settings
       phone1: content.global.phone1,
       phone2: content.global.phone2,
       email: content.global.email,
       address: content.global.address,
-    })];
+    });
+
+    /* The built HTML of every public page already carries the site graph
+     * as <script id="ld-site"> (see "studyhub-static-route-heads" in
+     * vite.config.ts), written from the content as it was at build time.
+     * Refresh that tag from the live CMS content instead of adding a second
+     * copy; only without it (the dev server) does the graph go in our own. */
+    const blocks: unknown[] = [];
+    const staticSite = document.getElementById(STATIC_SITE_ID);
+    if (staticSite) staticSite.textContent = JSON.stringify(graph);
+    else blocks.push(graph);
 
     if (clean === "/ielts") blocks.push(ieltsCourse());
 
@@ -64,6 +75,12 @@ export default function StructuredData() {
         .map(f => ({ q: String(f.question), a: String(f.answer) }));
       const block = faq(items);
       if (block) blocks.push(block);
+    }
+
+    // The home page with the static graph in place has nothing else to add.
+    if (!blocks.length) {
+      document.getElementById(TAG_ID)?.remove();
+      return;
     }
 
     let tag = document.getElementById(TAG_ID) as HTMLScriptElement | null;

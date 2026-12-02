@@ -5,15 +5,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Study Hub BD, study abroad from Tangail</title>
+    <title>Study abroad consultants in Bangladesh | Study Hub BD</title>
     <meta
       name="description"
-      content="Study Hub BD prepares students in Tangail for university abroad: IELTS and English training, admissions, visa filing and bank support for sixteen countries." />
+      content="Study abroad with one team: course and country advice, university applications, IELTS at Speakeasy, the visa file and bank papers, for sixteen countries." />
+    <meta name="application-name" content="Study Hub BD" />
     <meta name="theme-color" content="#0E0D0B" />
 
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="canonical" href="https://studyhubbd.com/" />
 
@@ -21,11 +23,14 @@
       These are the values a crawler that does not run JavaScript sees, and
       the ones a link preview uses: Facebook, WhatsApp and LinkedIn read the
       raw HTML and never execute the app, so the per-route tags that
-      lib/useSeo.ts sets are invisible to them. index.html therefore has to
-      carry a correct site-level default of its own.
+      lib/useSeo.ts sets are invisible to them. The build therefore writes a
+      copy of this file for every public route with these tags rewritten
+      from lib/seo.ts ("studyhub-static-route-heads" in vite.config.ts), and
+      each tag below must stay present for that rewrite to find. The values
+      here are the home page's, which is also the fallback for any other path.
 
       og:image MUST be absolute. It was "/images/logo.png", and a relative
-      Open Graph image is simply dropped — every share of this site rendered
+      Open Graph image is simply dropped: every share of this site rendered
       with no picture at all. It must also be a real landscape image, not a
       logo: the card is 1.91:1 and a square logo is letterboxed or cropped.
     -->
@@ -33,19 +38,19 @@
     <meta property="og:site_name" content="Study Hub BD" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content="https://studyhubbd.com/" />
-    <meta property="og:title" content="Study Hub BD, study abroad from Tangail" />
+    <meta property="og:title" content="Study abroad consultants in Bangladesh | Study Hub BD" />
     <meta
       property="og:description"
-      content="A study-abroad consultancy in Tangail: IELTS preparation, university admissions, visa filing and bank support for sixteen countries." />
+      content="Study abroad with one team: course and country advice, university applications, IELTS at Speakeasy, the visa file and bank papers, for sixteen countries." />
     <meta property="og:image" content="https://studyhubbd.com/images/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Study Hub BD, study abroad consultancy in Tangail" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Study Hub BD, study abroad from Tangail" />
+    <meta name="twitter:title" content="Study abroad consultants in Bangladesh | Study Hub BD" />
     <meta
       name="twitter:description"
-      content="A study-abroad consultancy in Tangail: IELTS preparation, university admissions, visa filing and bank support for sixteen countries." />
+      content="Study abroad with one team: course and country advice, university applications, IELTS at Speakeasy, the visa file and bank papers, for sixteen countries." />
     <meta name="twitter:image" content="https://studyhubbd.com/images/og-cover.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

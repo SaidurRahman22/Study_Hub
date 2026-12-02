@@ -88,6 +88,118 @@ plugins.push({
   },
 });
 
+/* A real HTML document per public route, for crawlers that do not run
+ * JavaScript.
+ *
+ * The app is a single-page app, so every route used to be answered with the
+ * one index.html and its one site-wide <title>. The per-route title,
+ * description, canonical and JSON-LD were only applied at runtime (useSeo.ts
+ * and StructuredData.tsx), which a link preview never sees and Google sees
+ * only on its delayed rendering pass, if at all.
+ *
+ * For every path publicPaths() lists, this writes <path>/index.html: the
+ * built index.html with the head rewritten for that route. Everything else
+ * (the script and style tags Vite produced, the body) is left byte for byte,
+ * so the app boots exactly as before. A static server finds
+ * dist/public/about/index.html for /about (nginx through `$uri/`, Cloudflare
+ * Pages natively); any path not written here still falls back to the SPA
+ * index.html, where the 404 page sets its own noindex at runtime.
+ *
+ * The site-level JSON-LD graph (the organisation and the website) goes in
+ * every one of these documents as <script id="ld-site">. StructuredData.tsx
+ * finds that tag and refreshes it from the live CMS content rather than
+ * adding a second copy; the per-page extras (breadcrumbs, the IELTS course
+ * and FAQ) stay runtime-only. */
+plugins.push({
+  name: "studyhub-static-route-heads",
+  apply: "build",
+  enforce: "post",
+  async generateBundle(_options, bundle) {
+    const { SITE_URL, OG_IMAGE, publicPaths, seoFor } = await import("./client/src/lib/seo");
+    const { siteGraph } = await import("./client/src/lib/structuredData");
+
+    const shell = bundle["index.html"];
+    if (!shell || shell.type !== "asset" || typeof shell.source !== "string") {
+      return this.error("studyhub-static-route-heads: the built index.html was not found in the bundle");
+    }
+    const template = shell.source;
+
+    const content = JSON.parse(
+      fs.readFileSync(path.resolve(import.meta.dirname, "content", "site-content.json"), "utf8"),
+    );
+    // The same merge StructuredData.tsx makes: one set of contact details,
+    // edited in Settings, over the Contact page's own block.
+    const graph = siteGraph({
+      ...(content.contact ?? {}),
+      phone1: content.global?.phone1,
+      phone2: content.global?.phone2,
+      email: content.global?.email,
+      address: content.global?.address,
+    });
+    // "<" escaped so no string in the content can close the script early.
+    const ldSite =
+      `<script type="application/ld+json" id="ld-site">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;
+
+    const esc = (s: string) =>
+      s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    /* Each rewrite must find its tag. If index.html is ever edited and a tag
+     * disappears, the build fails here instead of quietly shipping pages
+     * that all claim to be the home page. */
+    const swap = (html: string, pattern: RegExp, replacement: string, what: string) => {
+      if (!pattern.test(html)) {
+        this.error(`studyhub-static-route-heads: index.html has no ${what} to rewrite`);
+      }
+      return html.replace(pattern, replacement);
+    };
+    const setMeta = (html: string, attr: "name" | "property", key: string, value: string) =>
+      swap(
+        html,
+        new RegExp(`<meta\\b[^>]*\\b${attr}="${key}"[^>]*>`),
+        `<meta ${attr}="${key}" content="${esc(value)}" />`,
+        `<meta ${attr}="${key}">`,
+      );
+
+    const render = (route: string) => {
+      const page = seoFor(route);
+      const url = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+      let html = template;
+      html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`, "<title>");
+      html = setMeta(html, "name", "description", page.description);
+      html = swap(
+        html,
+        /<link\b[^>]*\brel="canonical"[^>]*>/,
+        `<link rel="canonical" href="${esc(url)}" />`,
+        '<link rel="canonical">',
+      );
+      html = setMeta(html, "property", "og:url", url);
+      html = setMeta(html, "property", "og:title", page.title);
+      html = setMeta(html, "property", "og:description", page.description);
+      html = setMeta(html, "property", "og:image", OG_IMAGE);
+      html = setMeta(html, "name", "twitter:title", page.title);
+      html = setMeta(html, "name", "twitter:description", page.description);
+      html = setMeta(html, "name", "twitter:image", OG_IMAGE);
+      if (html.includes('id="ld-site"')) {
+        this.error("studyhub-static-route-heads: index.html already carries an ld-site script");
+      }
+      return swap(html, /<\/head>/, `  ${ldSite}\n  </head>`, "</head>");
+    };
+
+    for (const route of publicPaths()) {
+      if (route === "/") {
+        // The home page is also the SPA fallback for every other path.
+        shell.source = render("/");
+      } else {
+        this.emitFile({
+          type: "asset",
+          fileName: `${route.replace(/^\/+/, "")}/index.html`,
+          source: render(route),
+        });
+      }
+    }
+  },
+});
+
 /**
  * Where the site will be served from.
  *

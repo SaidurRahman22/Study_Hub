@@ -53,7 +53,12 @@ export function siteGraph(contact: ContactLike) {
         "@id": org,
         name: "Study Hub BD",
         url: SITE_URL,
-        logo: `${SITE_URL}/images/logo-mark.png`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/logo-mark.png`,
+          width: 512,
+          height: 512,
+        },
         image: `${SITE_URL}/images/og-cover.jpg`,
         description:
           `A study-abroad consultancy in Tangail, Bangladesh: IELTS preparation, university admissions, student visa filing and bank documentation for ${COUNTRY_COUNT_WORD} countries.`,
@@ -85,8 +90,12 @@ export function siteGraph(contact: ContactLike) {
       {
         "@type": "WebSite",
         "@id": site,
-        url: SITE_URL,
+        // With the slash, to match the home page's canonical exactly.
+        url: `${SITE_URL}/`,
         name: "Study Hub BD",
+        /* The names people actually type, so the result can carry the
+         * brand as its site name rather than a bare domain. */
+        alternateName: ["StudyHub BD", "Study Hub Bangladesh"],
         publisher: { "@id": org },
         inLanguage: "en",
       },

@@ -7,6 +7,7 @@ import { useInView } from "@/components/about/useInView";
 import StoriesHero, { type Placement } from "@/components/stories/StoriesHero";
 import StoryExplorer from "@/components/stories/StoryExplorer";
 import QuoteWall from "@/components/stories/QuoteWall";
+import VisaWall from "@/components/stories/VisaWall";
 import WhereTheyWent from "@/components/stories/WhereTheyWent";
 import { COUNTRIES } from "@/lib/countries";
 import { whatsappHref } from "@/lib/phone";
@@ -19,6 +20,7 @@ import "@/styles/stories.css";
  *  Renovated 2026-11-27 in the language of About, Contact and Services.  *
  *                                                                        *
  *    1. the hero: a departures board of where these students went;      *
+ *    1b. visa day: the office's own photos, filterable by country;      *
  *    2. one story at a time, every student listed beside it as tabs;     *
  *    3. the unnamed testimonials, as a wall of quotes;                   *
  *    4. the same students by country, each linked to its guide;          *
@@ -77,6 +79,12 @@ export default function SuccessStories() {
         placements={placements}
         figures={figures}
         onBook={() => openConsultation("SuccessStories")}
+      />
+
+      <VisaWall
+        title={page.visaWall.title}
+        lead={page.visaWall.lead}
+        items={page.visaWall.items}
       />
 
       <StoryExplorer

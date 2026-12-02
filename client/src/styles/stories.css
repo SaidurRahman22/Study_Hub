@@ -710,3 +710,312 @@ a.st-place:hover .st-place-more svg {
   font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.3rem);
   line-height: 1.5;
 }
+
+/* ====================================================================== *
+ *  Visa day: the office's own photos on the navy field                   *
+ *                                                                        *
+ *  Navy is the ground of the office's own visa posters, so the photos    *
+ *  read as the same family. Gold on navy is 8.3:1, white 17.4:1.         *
+ * ====================================================================== */
+.st-visa {
+  background: var(--color-ink);
+  color: #fff;
+}
+.st-visa .lp-meta {
+  color: var(--color-golden);
+}
+.st-visa-head {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .st-visa-head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.st-visa-lead {
+  color: rgb(255 255 255 / 80%);
+  max-width: 46ch;
+}
+
+/* the one live thing: filter by country */
+.st-visa-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.st-visa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  color: #fff;
+  font-size: var(--text-small);
+  font-weight: 600;
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+.st-visa-chip:hover {
+  border-color: var(--color-golden);
+}
+.st-visa-chip[aria-pressed="true"] {
+  background: var(--color-golden);
+  border-color: var(--color-golden);
+  color: var(--color-ink);
+}
+.st-visa-chip:focus-visible {
+  outline: 3px solid var(--color-golden);
+  outline-offset: 3px;
+}
+.st-visa-chip-n {
+  min-width: 1.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.st-visa-chip[aria-pressed="true"] .st-visa-chip-n {
+  background: rgb(15 26 46 / 14%);
+}
+
+/* the bento wall: 2 columns on a phone, 4 from 900px */
+.st-visa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(190px, 46vw, 260px);
+  grid-auto-flow: dense;
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+@media (min-width: 900px) {
+  .st-visa-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(230px, 21vw, 300px);
+  }
+}
+.st-visa-grid[data-featured="true"] > .st-visa-tile:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.st-visa-tile[data-wide2] {
+  grid-column: span 2;
+}
+@media (min-width: 900px) {
+  .st-visa-tile[data-wide2] {
+    grid-column: auto;
+  }
+  .st-visa-tile[data-wide4] {
+    grid-column: span 2;
+  }
+}
+/* a widened tile shows a short band of its photo: frame the people and
+   the passport, not the sign above their heads */
+.st-visa-tile[data-wide2] .st-visa-img {
+  object-position: 50% 62%;
+}
+@media (min-width: 900px) {
+  .st-visa-tile[data-wide2] .st-visa-img {
+    object-position: 50% 22%;
+  }
+  .st-visa-tile[data-wide4] .st-visa-img {
+    object-position: 50% 62%;
+  }
+}
+.st-visa-tile {
+  position: relative;
+  min-width: 0;
+}
+.st-visa-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1b2b47;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+.st-visa-open:focus-visible {
+  outline: 3px solid var(--color-golden);
+  outline-offset: 3px;
+}
+.st-visa-open picture,
+.st-visa-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.st-visa-img {
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: scale 900ms var(--ease-expo);
+}
+.st-visa-open:hover .st-visa-img {
+  scale: 1.045;
+}
+.st-visa-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding: 2.6rem 0.9rem 0.85rem;
+  background: linear-gradient(to top, rgb(10 18 33 / 92%), rgb(10 18 33 / 0%));
+  text-align: left;
+  line-height: 1.3;
+}
+.st-visa-country {
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-golden);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.st-visa-name {
+  flex-basis: 100%;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #fff;
+}
+.st-visa-note {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 82%);
+}
+.st-visa-grid[data-featured="true"] > .st-visa-tile:first-child .st-visa-name {
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* one mechanism for both moments: the wall arriving on scroll, and a
+     filter change (the list re-mounts, so the tiles play in again) */
+  [data-armed="true"]:not([data-in="true"]) .st-visa-tile {
+    opacity: 0;
+  }
+  [data-armed="true"][data-in="true"] .st-visa-tile {
+    animation: st-visa-in 720ms var(--ease-expo) both;
+    animation-delay: calc(80ms + var(--i, 0) * 65ms);
+  }
+}
+@keyframes st-visa-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-visa-img {
+    transition: none;
+  }
+  .st-visa-open:hover .st-visa-img {
+    scale: none;
+  }
+}
+
+/* the lightbox: a native modal dialog */
+.st-lightbox {
+  width: min(100vw - 2rem, 1100px);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #0a1221;
+  color: #fff;
+  overflow: visible;
+}
+.st-lightbox::backdrop {
+  background: rgb(6 11 20 / 82%);
+  backdrop-filter: blur(4px);
+}
+.st-lightbox-fig {
+  display: grid;
+  margin: 0;
+}
+.st-lightbox-img {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 7.5rem);
+  object-fit: contain;
+  border-radius: 20px 20px 0 0;
+  background: #0a1221;
+}
+.st-lightbox-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  font-size: var(--text-small);
+  color: rgb(255 255 255 / 85%);
+}
+.st-lightbox-cap strong {
+  margin-right: 0.6rem;
+  color: #fff;
+}
+.st-lightbox-count {
+  flex: none;
+  color: var(--color-golden);
+  font-variant-numeric: tabular-nums;
+}
+.st-lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: rgb(15 26 46 / 78%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  color: #fff;
+  transition: background-color 200ms var(--ease-out);
+}
+.st-lightbox-btn:hover {
+  background: var(--color-golden);
+  color: var(--color-ink);
+}
+.st-lightbox-btn:focus-visible {
+  outline: 3px solid var(--color-golden);
+  outline-offset: 2px;
+}
+.st-lightbox-prev,
+.st-lightbox-next {
+  top: 50%;
+  translate: 0 -50%;
+}
+.st-lightbox-prev {
+  left: 0.75rem;
+}
+.st-lightbox-next {
+  right: 0.75rem;
+}
+.st-lightbox-close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-lightbox[open] {
+    animation: st-lightbox-in 320ms var(--ease-expo);
+  }
+}
+@keyframes st-lightbox-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}

@@ -231,6 +231,12 @@
           "role": "Manager",
           "photo": "/images/team/mehedi-hasan-rudro.jpg",
           "bio": "Manages the Study Hub BD office and the team that handles each student's file."
+        },
+        {
+          "name": "Md Jahidul Islam",
+          "role": "Office Assistant",
+          "photo": "/images/team/md-jahidul-islam.jpg",
+          "bio": "Looks after the front desk at our Tangail office: welcomes students and parents, books consultations and keeps every file's papers in order."
         }
       ]
     },
@@ -1785,7 +1791,7 @@
       "country": "Malaysia",
       "program": "",
       "year": "",
-      "image": "",
+      "image": "/images/stories/visa/malaysia-farhad-hossain.jpg",
       "quote": "From admission to visa, Study Hub BD handled everything professionally. I'm grateful!",
       "destinationImage": "/images/stories/malaysia.jpg"
     },
@@ -1862,7 +1868,69 @@
     ],
     "ctaTitle": "Start your own application",
     "ctaSubtitle": "Tell us your results and the country you have in mind. We will tell you honestly what it would take, and what we can prepare for you.",
-    "ctaButton": "Book a consultation"
+    "ctaButton": "Book a consultation",
+    "visaWall": {
+      "title": "The day the visa comes through",
+      "lead": "Our own photos of students holding the visa or offer we filed for them, most taken at the Tangail office the day the passport came back.",
+      "items": [
+        {
+          "id": "visa-2",
+          "image": "/images/stories/visa/china-abdur-rahman-samir.jpg",
+          "name": "Abdur Rahman Samir",
+          "country": "China",
+          "caption": "Visa granted for the March intake"
+        },
+        {
+          "id": "visa-3",
+          "image": "/images/stories/visa/malta-handover-1.jpg",
+          "name": "",
+          "country": "Malta",
+          "caption": "Visa granted"
+        },
+        {
+          "id": "visa-4",
+          "image": "/images/stories/visa/malaysia-farhad-hossain.jpg",
+          "name": "Md. Farhad Hossain",
+          "country": "Malaysia",
+          "caption": "MAHSA University"
+        },
+        {
+          "id": "visa-5",
+          "image": "/images/stories/visa/office-passport.jpg",
+          "name": "",
+          "country": "",
+          "caption": "Visa in hand"
+        },
+        {
+          "id": "visa-6",
+          "image": "/images/stories/visa/malta-visa-2.jpg",
+          "name": "",
+          "country": "Malta",
+          "caption": "Visa granted"
+        },
+        {
+          "id": "visa-7",
+          "image": "/images/stories/visa/russia-visa-1.jpg",
+          "name": "",
+          "country": "Russia",
+          "caption": "Visa granted"
+        },
+        {
+          "id": "visa-8",
+          "image": "/images/stories/visa/russia-visa-2.jpg",
+          "name": "",
+          "country": "Russia",
+          "caption": "Visa granted"
+        },
+        {
+          "id": "visa-1",
+          "image": "/images/stories/visa/office-handover.jpg",
+          "name": "",
+          "country": "",
+          "caption": "Passport handed over at the office"
+        }
+      ]
+    }
   },
   "ielts": {
     "hero": {
